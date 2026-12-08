@@ -56,11 +56,43 @@
  *     body: [],                            // optional extra prose after the above
  *   }
  */
+/**
+ * The hand-drawn SVG diagrams in components/post-diagrams.tsx. Each one is
+ * argument made visual - no client facts, no figures - so it can sit in any
+ * insight without needing a source.
+ */
+export type DiagramName =
+  | "folder-to-layer"
+  | "exports-vs-events"
+  | "data-agents-people"
+  | "four-units"
+  | "credit-vs-cause"
+  | "leadership-spectrum";
+
 export type PostBlock =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
   | { type: "ul"; items: string[] }
-  | { type: "quote"; text: string; attribution?: string };
+  | { type: "quote"; text: string; attribution?: string }
+  /** A diagram, with a caption that says what to look at. `alt` is the full
+      text alternative - the diagram's argument in a sentence or two. */
+  | { type: "diagram"; name: DiagramName; caption: string; alt: string }
+  /** A boxed, numbered list - the "do this on Monday" part of a piece. */
+  | { type: "checklist"; title: string; items: string[] };
+
+/** Plain text of a block, for word counts and the llms-full.txt dump. */
+export const blockText = (b: PostBlock): string => {
+  switch (b.type) {
+    case "ul":
+      return b.items.join(" ");
+    case "checklist":
+      return [b.title, ...b.items].join(" ");
+    case "diagram":
+      return b.alt;
+    default:
+      return b.text;
+  }
+};
 
 export type PostStat = { figure: string; label: string };
 
@@ -115,12 +147,21 @@ export type Post = {
    * and Mojo CX went up after The Digital DRA, which stays the lead).
    */
   featured?: boolean;
+  /**
+   * Insight only. The glyph on the post's card on /blog - a small abstract of
+   * its main diagram. Case studies get the client's name instead.
+   */
+  art?: DiagramName;
+  /** Optional "where next" panel at the foot of the article. */
+  next?: { href: string; label: string; text: string };
 };
 
 /**
  * Thought-leadership pieces. Each one argues a position Acta Data already takes
  * publicly elsewhere on the site, at length - the shared-drive folder, the
- * spreadsheet trap, data before agents, and the four atomic units. No client
+ * spreadsheet trap, data before agents, the four atomic units, attribution
+ * against mix modelling, and data leadership before a data team. Since Dec 2026
+ * each carries a diagram (components/post-diagrams.tsx) and a checklist. No client
  * facts and no figures appear in any of them, deliberately: everything here is
  * argument, so nothing needs a source we cannot show.
  *
@@ -139,9 +180,10 @@ const insightPosts: Post[] = [
     metaDescription:
       "It is called Reports and has 240 files in it. That folder on your shared drive is not a failure of your data team - it is the specification for one.",
     published: "2026-08-10",
-    readingMinutes: 4,
+    readingMinutes: 5,
     author: "Shaun Adams",
     sector: "wholesale",
+    art: "folder-to-layer",
     body: [
       {
         type: "p",
@@ -218,8 +260,25 @@ const insightPosts: Post[] = [
         text: "Not a dashboard. The eight questions in that folder become one layer: every source connected, every activity recorded once with the time it happened, and the definitions written down as code rather than remembered. After that the questions are queries against one thing, instead of eight files that have to be reconciled before anyone can answer anything.",
       },
       {
+        type: "diagram",
+        name: "folder-to-layer",
+        caption: "Eight files that each answer one question, replaced by one layer that answers all of them - and can be acted on.",
+        alt: "Eight spreadsheet files from a shared Reports folder - stock take, debtors, margin by branch, quotes, price list, van costs, credit limits and rebates - all feed down into a single data layer holding every source, every event and the definitions as code. From that one layer come queries, alerts and agents.",
+      },
+      {
         type: "p",
         text: "The person who currently maintains the folder does not lose their job. They stop being the pipeline and start being the person who says what to do about what the numbers show - which is what you hired them for in the first place.",
+      },
+      {
+        type: "checklist",
+        title: "Start with the folder, on Monday",
+        items: [
+          "List every file in it, and write next to each one the question it answers.",
+          "Note who maintains each file, how often, and what happens when they are on holiday.",
+          "Rank the questions by what a wrong answer costs - not by how often they get asked.",
+          "Find the three at the top that share the most sources. That is the first version of the layer.",
+          "Keep the files running until the layer agrees with them, then switch them off one at a time.",
+        ],
       },
       { type: "h2", text: "And you are not too small" },
       {
@@ -252,8 +311,9 @@ const insightPosts: Post[] = [
     excerpt:
       "Month-end isn't slow because the numbers are hard. It's slow because five people are proving to each other that their versions agree.",
     published: "2026-08-08",
-    readingMinutes: 4,
+    readingMinutes: 5,
     author: "Shaun Adams",
+    art: "exports-vs-events",
     body: [
       {
         type: "p",
@@ -283,6 +343,12 @@ const insightPosts: Post[] = [
         text: "You define the events once - a customer was created, an application was submitted, a payment was taken, a call was answered - and you store them immutably, with the time they happened. Then every report, every dashboard and every agent reads the same events.",
       },
       {
+        type: "diagram",
+        name: "exports-vs-events",
+        caption: "Before: every report re-argues what happened. After: it is settled once, in the event log, and everything reads from there.",
+        alt: "Before: the loan book, CRM and payments system are each exported to a spreadsheet, producing three versions of the same number that do not agree. After: the same three sources write events - created, submitted, paid, answered - into one log with timestamps, and reports, dashboards and agents all read from that log.",
+      },
+      {
         type: "quote",
         text: "Two people can still disagree about what to do. They can no longer disagree about what happened.",
       },
@@ -305,6 +371,25 @@ const insightPosts: Post[] = [
         type: "p",
         text: "If three of those are true, the reporting is not your bottleneck - the absence of an agreed layer underneath it is. Remove the manual reporting entirely and the analyst you already employ becomes the person telling you what to do about the numbers.",
       },
+      { type: "h2", text: "Where the argument actually ends" },
+      {
+        type: "p",
+        text: "The hard part is never the plumbing. It is the half-hour meeting where sales, finance and operations agree what “a customer” means, and somebody writes it down. Every week that meeting does not happen, the workbook decides instead - quietly, differently each time.",
+      },
+      {
+        type: "checklist",
+        title: "What the first month looks like",
+        items: [
+          "Week one: list every source, and every number that gets argued about at month-end.",
+          "Week two: write one definition per disputed term, and get it signed off by the people who argue about it.",
+          "Week three: land the events from the first two or three sources, each with the time it happened.",
+          "Week four: rebuild the most contested report from the events, and run it beside the old one until every difference is explained.",
+        ],
+      },
+      {
+        type: "p",
+        text: "At the end of that month nobody has a new dashboard. They have something better: one number for the thing they used to argue about, and the reason it is that number written down where anyone can read it.",
+      },
     ],
   },
   {
@@ -314,8 +399,9 @@ const insightPosts: Post[] = [
     excerpt:
       "An AI output is only ever as good as what sits underneath it. Most failed AI projects are data projects that got skipped.",
     published: "2026-08-08",
-    readingMinutes: 3,
+    readingMinutes: 4,
     author: "Shaun Adams",
+    art: "data-agents-people",
     body: [
       {
         type: "p",
@@ -348,6 +434,12 @@ const insightPosts: Post[] = [
         text: "We build the data layer first, every time, including when the client came to us for the AI. That is sequence, not caution. The layer is what makes the agents trustworthy, and it is also the part that keeps paying off when you change your mind about which model or which vendor to use.",
       },
       {
+        type: "diagram",
+        name: "data-agents-people",
+        caption: "Built in order, each layer carries the one above it. Skip the base and the agents are guessing - and every output needs a person to check it.",
+        alt: "Two stacks compared. In order: quality data at the base, agents on top of it, people at the top doing the judgement - a stable stack. Agents first: agents placed straight onto unchecked data, with people propping them up by checking every output - an unstable stack.",
+      },
+      {
         type: "quote",
         text: "Models will keep changing. A clean, well-defined event history will not.",
       },
@@ -360,6 +452,19 @@ const insightPosts: Post[] = [
         type: "p",
         text: "So the sequence is: quality data first, then agents on top of it, then your people deployed where a human genuinely does it better. That last part is not the consolation prize. It is the whole return - nobody ever won a customer because their reporting reconciled.",
       },
+      {
+        type: "checklist",
+        title: "Three questions before you buy the licences",
+        items: [
+          "Ask the same question twice, a month apart. Do you get the same answer, for the same reason?",
+          "Can you say what changed this week without someone rebuilding a spreadsheet to find out?",
+          "Do you know which fields hold personal data, and who - or what - is allowed to see them?",
+        ],
+      },
+      {
+        type: "p",
+        text: "If any answer is no, your first AI project is not an AI project. It is the one that makes the AI project work - and it is a lot cheaper than finding that out after the rollout.",
+      },
     ],
   },
   {
@@ -369,8 +474,9 @@ const insightPosts: Post[] = [
     excerpt:
       "Four atomic units are enough to describe almost any operation - and to show you where the value is leaking out of it.",
     published: "2026-08-08",
-    readingMinutes: 3,
+    readingMinutes: 5,
     author: "Shaun Adams",
+    art: "four-units",
     body: [
       {
         type: "p",
@@ -393,6 +499,12 @@ const insightPosts: Post[] = [
         type: "p",
         text: "Those are the atomic units. Everything else - channel, product, region, underwriter, adviser, tier, cohort - is context layered on top. It sounds like a simplification and it is the opposite: once every activity carries those four measures plus its context, you can cut the entire business the same way and the totals still agree.",
       },
+      {
+        type: "diagram",
+        name: "four-units",
+        caption: "Each department's report is right about its own stage. The leak is in the hand-off, where none of them is looking.",
+        alt: "A value stream running through four departments - marketing, sales, operations and finance. Every stage carries the same four measures: cost, revenue, conversion and time. Between sales and operations, value leaks out at the hand-off, where no departmental report looks.",
+      },
       { type: "h2", text: "Why this finds the leaks" },
       {
         type: "p",
@@ -402,15 +514,225 @@ const insightPosts: Post[] = [
         type: "p",
         text: "You can only see those when cost, revenue, conversion and time are measured on the same activities, in the same units, against the same definition of what progressed. That is what the layer is for.",
       },
-      { type: "h2", text: "What you do with it" },
+      { type: "h2", text: "A worked example: quote to cash" },
       {
         type: "p",
-        text: "The output is not a bigger dashboard. It is a shortlist. When the whole stream is visible in one place, the argument stops being whose number is right and becomes which of these three things we fix this quarter - and you can put a value on each one before committing anybody to it.",
+        text: "Take any business that quotes, wins, delivers and invoices. Marketing reports cost per lead. Sales reports win rate. Operations reports jobs completed. Finance reports margin. All four are accurate, and all four can look healthy in the same month the business is losing money on its best customers.",
       },
+      {
+        type: "p",
+        text: "Now record each quote as one activity, carrying all four measures from the moment it is raised:",
+      },
+      {
+        type: "ul",
+        items: [
+          "Cost - the marketing that produced it, the time to price it, the delivery and the returns.",
+          "Revenue - what was quoted, what was invoiced, and what was actually collected.",
+          "Conversion - quoted, won, delivered, paid. Every step, not just the first one.",
+          "Time - how long it took at each step, and how long it sat waiting between them.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Cut that by customer, product or branch and the questions answer themselves. Which quotes win easily and then cost the most to deliver? Which customers pay late enough to wipe out the margin they look like they earn? Which step has work sitting in it, waiting, with nobody's name on it? None of those is visible in any one department's report. All of them are visible the moment the activities carry all four measures.",
+      },
+      { type: "h2", text: "What you do with it" },
       { type: "quote", text: "The output is not a bigger dashboard. It is a shortlist." },
       {
         type: "p",
+        text: "When the whole stream is visible in one place, the argument stops being whose number is right and becomes which of these three things we fix this quarter - and you can put a value on each one before committing anybody to it.",
+      },
+      {
+        type: "p",
         text: "It also gives you somewhere sensible to point the agents. Something chasing the documents that hold up a fifth of your cases is worth more than a chatbot on the front page - and you only know that is the bottleneck because you took time as seriously as you took revenue.",
+      },
+    ],
+  },
+
+  /* Dec 2026 additions. Both are argument only, like the four above: no client
+     facts and no figures. The attribution piece explains the methods in general
+     terms - Ruler's own use of them lives in its case study, not here. */
+  {
+    slug: "attribution-versus-marketing-mix-modelling",
+    kind: "insight",
+    title: "Attribution tells you who got the credit. A mix model tells you what moved the number.",
+    seoTitle: "Attribution vs marketing mix modelling",
+    excerpt:
+      "They sound like two ways of answering one question. They answer two different questions - and most marketing teams only ever measure the first.",
+    metaDescription:
+      "Attribution and marketing mix modelling answer different questions: which touch got the credit, and which spend moved revenue. When to use each, and what both need first.",
+    published: "2026-12-08",
+    readingMinutes: 6,
+    author: "Shaun Adams",
+    art: "credit-vs-cause",
+    next: {
+      href: "/blog/ruler-analytics-fractional-cdo",
+      label: "Read the Ruler Analytics case study →",
+      text: "We supported Ruler Analytics, as fractional CDO, through the technical implementation of both - a Marketing Mix Model and a data-driven attribution process.",
+    },
+    body: [
+      {
+        type: "p",
+        text: "Sooner or later every marketing director is asked the same question by the finance director: if we cut this budget, what happens? It is a fair question, and most marketing reporting cannot answer it - not because the data is bad, but because the reporting was built to answer a different question.",
+      },
+      {
+        type: "p",
+        text: "That different question is attribution: of the things a customer touched before they bought, which one gets the credit? It is useful. It is just not the same as asking what caused the sale, and confusing the two is how budgets get moved in the wrong direction with total confidence.",
+      },
+      { type: "h2", text: "What attribution is good at" },
+      {
+        type: "p",
+        text: "Attribution works at the level of the journey. It follows the tracked touches - an ad click, an email, a visit from search - and shares the credit for each conversion among them.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Rule-based attribution shares the credit by a fixed rule: all of it to the first click, all of it to the last, or an even split.",
+          "Data-driven attribution learns the split from the journeys themselves. A Markov chain model, for example, asks how many conversions would be lost if a touchpoint were removed from every path, and gives credit in proportion.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Either way it is the right tool for decisions inside your digital channels: which campaigns, which keywords, which emails earn their place in the journey.",
+      },
+      { type: "h2", text: "What it cannot see" },
+      {
+        type: "ul",
+        items: [
+          "Channels that never produce a click. Television, radio, posters, sponsorship, word of mouth - none of them leaves a touchpoint on the path.",
+          "The touches tracking misses: declined cookies, a second device, a phone call, a conversation in a showroom.",
+          "The sale that would have happened anyway. Credit always adds up to every tracked conversion, so attribution can never say that a channel did nothing.",
+        ],
+      },
+      {
+        type: "diagram",
+        name: "credit-vs-cause",
+        caption: "Attribution divides up the conversions it can see. A mix model asks which spend, in any channel, actually moved revenue.",
+        alt: "Top: a customer journey of tracked touches - search ad, email, social, direct visit - ending in a sale, with the credit split three ways: last click gives it all to the last touch, an even split shares it equally, and data-driven attribution learns an uneven split. Bottom: spend in TV, search, social and radio feeding a revenue curve that flattens as spend rises - the mix model view, which includes channels that never produce a click.",
+      },
+      { type: "h2", text: "What a mix model does instead" },
+      {
+        type: "p",
+        text: "A Marketing Mix Model starts from the other end. Instead of following individuals, it takes spend in every channel over time, alongside the outcome - sales, revenue, sign-ups - and the things that move it that are not marketing: the season, price changes, promotions, what competitors did. Then it estimates how much of the outcome each channel's spend explains.",
+      },
+      {
+        type: "p",
+        text: "Two ideas do most of the work. Carryover: spend this week keeps working for weeks afterwards, which matters for anything brand-shaped. Saturation: each extra pound in a channel does less than the one before it, so a channel can be excellent and still over-funded.",
+      },
+      {
+        type: "quote",
+        text: "Credit and cause are different questions. Most marketing teams only measure the first.",
+      },
+      {
+        type: "p",
+        text: "A mix model will not tell you which keyword to bid on - it works on totals, not journeys, and it needs a real run of history before it says anything useful. But it is the tool for the finance director's question: if we move budget from here to there, what happens to the number?",
+      },
+      { type: "h2", text: "Use both, for different decisions" },
+      {
+        type: "ul",
+        items: [
+          "Optimising within digital channels - campaigns, creatives, keywords: attribution.",
+          "Splitting the budget across channels, including the offline ones: the mix model.",
+          "Checking both where you can: switch a channel off in one region, or hold out a group, and see whether the number moves the way the models said it would.",
+        ],
+      },
+      { type: "h2", text: "Before either: the data" },
+      {
+        type: "p",
+        text: "Both methods fail the same way. If leads, sales and revenue cannot be tied back to their source, attribution has nothing to follow. If spend sits in five platforms and an invoice folder, a mix model has nothing to regress. The modelling is the interesting part. The data underneath it is the part that decides whether the answer is any good.",
+      },
+      {
+        type: "checklist",
+        title: "Ready for a mix model?",
+        items: [
+          "Spend by channel, at a consistent weekly grain, going back long enough to cover a few seasons.",
+          "The outcome you care about, at the same grain - one agreed definition of a conversion, not three.",
+          "A record of everything else that moved demand: price changes, promotions, stock-outs, launches.",
+          "Someone who will act on the answer, including when it says to cut the channel everybody likes.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "data-leader-before-data-team",
+    kind: "insight",
+    title: "You need a data leader before you need a data team",
+    seoTitle: "A data leader before a data team",
+    excerpt:
+      "The usual first data hire is an analyst, and the usual result is dashboards nobody opens. The first thing a growing business needs is the judgement - and it rarely needs it full time.",
+    metaDescription:
+      "Why a growing business needs data leadership before a data team, and when advisory, a fractional leader or a full-time hire is the right way to get it.",
+    published: "2026-12-08",
+    readingMinutes: 5,
+    author: "Shaun Adams",
+    art: "leadership-spectrum",
+    next: {
+      href: "/advisory",
+      label: "Coaching and advisory, by the day →",
+      text: "Tell us the problem and we pair you with the advisor whose background fits it - data and AI, technology, operations, marketing or product.",
+    },
+    body: [
+      {
+        type: "p",
+        text: "The pattern is familiar. A business grows past the point where the founders can see everything, decides it needs to be “more data-driven”, and hires an analyst. The analyst is good. Six months later there are a dozen dashboards, two of which anyone opens, and a growing list of requests that each take a week because the data has to be pulled together by hand every time.",
+      },
+      {
+        type: "p",
+        text: "Nothing went wrong with the hire. The business hired for the work before anyone had decided what the work was.",
+      },
+      { type: "h2", text: "What the leader does that the team cannot" },
+      {
+        type: "ul",
+        items: [
+          "Decides which questions matter - and, harder, which ones do not get answered this year.",
+          "Gets the definitions agreed, so a customer, a sale and a churned account mean one thing across the business.",
+          "Chooses the architecture, once, before three people build three incompatible versions of it.",
+          "Sequences the work so each piece pays for the next, rather than starting everything at once.",
+          "Makes the case for the money - the budget, the business case, sometimes a grant - and owns the return on it.",
+          "Hires the team, and knows what good looks like when they arrive.",
+        ],
+      },
+      {
+        type: "p",
+        text: "None of that is analysis. It is judgement, and it is the part a first junior hire is least equipped to supply and most likely to be blamed for not supplying.",
+      },
+      { type: "h2", text: "It rarely needs to be full time" },
+      {
+        type: "p",
+        text: "The judgement is front-loaded. The decisions that shape everything else - what to measure, how to structure it, what to build first - get made in the first few months, and then the work becomes delivery. A full-time senior hire at that stage is often a year of salary for a few months of decisions, followed by someone over-qualified for what comes next.",
+      },
+      {
+        type: "diagram",
+        name: "leadership-spectrum",
+        caption: "Three ways to get the judgement. The right one depends on how much of it you need, and for how long - not on the job title.",
+        alt: "Three options on a scale of commitment. Advisory by the day: a decision, a review or a second opinion - the judgement, when you need it. A fractional leader: part-time, owns the agenda and the delivery. A full-time hire: once there is a team to lead and the work is steady state.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Advisory by the day, when you have people doing the work and need someone who has done it before in the room for the decisions.",
+          "A fractional leader, when nobody owns the data agenda and somebody needs to - for a few days a month, not five days a week.",
+          "A full-time hire, once there is a team to lead and the work has settled into a steady state. By then you will know exactly who to hire.",
+        ],
+      },
+      {
+        type: "quote",
+        text: "Good fractional leadership is working towards the day you no longer need it.",
+      },
+      { type: "h2", text: "Getting the most from it" },
+      {
+        type: "checklist",
+        title: "If you bring in part-time leadership",
+        items: [
+          "Give it a mandate to decide, not just a seat at the meeting. Advice nobody is allowed to act on is expensive conversation.",
+          "Name one owner inside the business who carries the work between visits.",
+          "Agree at the start what “handed over” looks like - who runs what, and when.",
+          "Judge it by the decisions made and the things that now run without help, not by hours logged.",
+        ],
+      },
+      {
+        type: "p",
+        text: "Done that way, the leadership comes first, the team follows with a brief worth having, and the first analyst you hire spends their time on analysis rather than on rebuilding the same spreadsheet every Monday.",
       },
     ],
   },

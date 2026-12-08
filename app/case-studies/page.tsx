@@ -42,7 +42,7 @@ export default function CaseStudiesPage() {
           {studies.length > 0 ? (
             /* Three across only when the count fills the rows - four studies in
                threes left one orphaned on its own row. */
-            <PostCards posts={studies} columns={studies.length % 3 === 0 ? 3 : 2} headingLevel={2} />
+            <PostCards posts={studies} columns={studies.length % 3 === 0 ? 3 : 2} headingLevel={2} covers />
           ) : (
             /* No placeholder cards - an empty list says so plainly and points at
                the writing and the sector pages, which are full of substance. */

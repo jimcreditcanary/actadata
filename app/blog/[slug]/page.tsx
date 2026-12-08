@@ -6,7 +6,8 @@ import { Eyebrow } from "@/components/eyebrow";
 import { Card, CardContent } from "@/components/ui/card";
 import { PostCards } from "@/components/post-cards";
 import { ContactFooter } from "@/components/sections/contact-footer";
-import { allPosts, getPost, posts, formatDate, KIND_LABEL, type PostBlock } from "@/lib/posts";
+import { allPosts, getPost, posts, formatDate, KIND_LABEL, blockText, type PostBlock } from "@/lib/posts";
+import { PostDiagram } from "@/components/post-diagrams";
 import { getSector } from "@/lib/sectors";
 import { JsonLd } from "@/components/json-ld";
 import { graph, breadcrumbs, ORG_ID, SITE } from "@/lib/seo";
@@ -36,7 +37,7 @@ export async function generateMetadata({
   };
 }
 
-/** Prose blocks. Kept small on purpose - four types cover everything we write. */
+/** Prose blocks. Kept small on purpose - six types cover everything we write. */
 function Block({ block }: { block: PostBlock }) {
   switch (block.type) {
     case "h2":
@@ -67,6 +68,27 @@ function Block({ block }: { block: PostBlock }) {
           )}
         </blockquote>
       );
+    case "diagram":
+      return <PostDiagram name={block.name} caption={block.caption} alt={block.alt} />;
+    case "checklist":
+      return (
+        <div className="my-2 rounded-2xl border border-electric/25 bg-electric/[0.04] p-6 md:p-8">
+          <h3 className="font-display text-xl md:text-2xl tracking-tight leading-tight">{block.title}</h3>
+          <ol className="mt-5 space-y-4">
+            {block.items.map((item, i) => (
+              <li key={item} className="flex gap-4 text-foreground/90 leading-relaxed">
+                <span
+                  aria-hidden
+                  className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-electric text-xs font-semibold text-white"
+                >
+                  {i + 1}
+                </span>
+                {item}
+              </li>
+            ))}
+          </ol>
+        </div>
+      );
     default:
       return <p className="text-lg text-foreground/85 leading-relaxed">{block.text}</p>;
   }
@@ -96,7 +118,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   /* A case study is an Article; an insight is a BlogPosting. Both carry the
      author, the dates and the publisher, which is what makes a piece quotable
      with attribution rather than an anonymous page. */
-  const words = [post.excerpt, ...post.body.map(b => ("text" in b ? b.text : b.items.join(" ")))]
+  const words = [post.excerpt, ...post.body.map(blockText)]
     .join(" ")
     .split(/\s+/).length;
 
@@ -245,6 +267,21 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             </div>
           )}
 
+          {/* Where next, when the piece has an obvious next step - the study
+              behind the argument, or the service it describes. */}
+          {post.next && (
+            <Link
+              href={post.next.href}
+              className="group mt-14 block rounded-2xl border border-ink/[0.08] bg-card/50 p-7 md:p-8 transition-colors hover:border-electric/30"
+            >
+              <Eyebrow className="mb-3">Where next</Eyebrow>
+              <p className="text-foreground/85 leading-relaxed">{post.next.text}</p>
+              <span className="mt-4 inline-block text-sm font-medium text-electric group-hover:underline">
+                {post.next.label}
+              </span>
+            </Link>
+          )}
+
           {/* The quote now sits above the article, so what belongs at the end is
               the thing a convinced reader wants next: the page on paper. */}
           {post.pdf && (
@@ -281,7 +318,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
         <section className="py-14 md:py-16 border-t border-ink/[0.04]">
           <div className="container">
             <Eyebrow className="mb-8">Keep reading</Eyebrow>
-            <PostCards posts={more} columns={more.length >= 3 ? 3 : 2} />
+            <PostCards posts={more} columns={more.length >= 3 ? 3 : 2} covers />
           </div>
         </section>
       )}

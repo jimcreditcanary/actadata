@@ -31,6 +31,10 @@ function blockToText(b: PostBlock): string {
       return b.items.map(i => `- ${i}`).join("\n");
     case "quote":
       return `> ${b.text}${b.attribution ? ` - ${b.attribution}` : ""}`;
+    case "diagram":
+      return `[Diagram: ${b.alt}]`;
+    case "checklist":
+      return `**${b.title}**\n${b.items.map((i, n) => `${n + 1}. ${i}`).join("\n")}`;
     default:
       return b.text;
   }
