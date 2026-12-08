@@ -14,6 +14,7 @@ import { PHONE_DISPLAY, PHONE_E164 } from "@/lib/seo";
  * without it the visitor reads the identical line twice.
  */
 const footerLinks = [
+  { href: "/advisory", label: "Coaching and advisory" },
   { href: "/blog", label: "Writing" },
   { href: "/faq", label: "FAQ" },
   { href: "/what-we-build#data-protection", label: "Data protection" },

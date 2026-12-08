@@ -95,7 +95,7 @@ export function HomeEngagements() {
 
         {/* The way in without a build, kept to one strip: the full section
             (components/sections/advisory.tsx) is ~1,470px on a phone and home
-            has a mobile height budget, so this links to it on /pricing. */}
+            has a mobile height budget, so this links to the /advisory page. */}
         <div className="relative isolate mt-5 overflow-hidden rounded-2xl border border-ink/[0.08] p-5 md:p-8">
           <div aria-hidden className="absolute inset-0 -z-10 opal opal-full" />
           <div aria-hidden className="absolute inset-0 -z-10 opal-play opal-full" />
@@ -112,7 +112,7 @@ export function HomeEngagements() {
               </p>
             </div>
             <Link
-              href="/pricing#advisory"
+              href="/advisory"
               className="shrink-0 text-sm font-medium text-electric hover:underline md:inline-flex md:items-center md:justify-center md:rounded-lg md:border md:border-ink/[0.12] md:bg-background/80 md:px-5 md:py-3 md:text-foreground md:no-underline md:hover:border-electric/40 md:hover:text-electric md:transition-colors"
             >
               How advisory works →

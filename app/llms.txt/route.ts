@@ -58,6 +58,7 @@ Priced by how much of the business is in scope, not by feature tier.
 - [Sectors](${SITE}/sectors): the value streams we already know.
 - [Pricing](${SITE}/pricing): the four tiers, and the DIY Discovery option, against the cost of hiring a team.
 - [Questions](${SITE}/faq): cost, timelines, ownership, personal data, and whether this replaces a data team.
+- [Coaching and advisory](${SITE}/advisory): ${advisoryDayRateLabel} a day, flat, paired with the advisor whose background fits the problem.
 - [About](${SITE}/about): the crew, where they have worked, and how we work.
 - [Writing](${SITE}/blog): case studies and thought leadership.
 - [Contact](${SITE}/contact): info@actadata.co.uk.

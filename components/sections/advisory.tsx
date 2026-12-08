@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/eyebrow";
 import { Check } from "lucide-react";
@@ -8,16 +9,39 @@ import { advisoryDayRateLabel } from "@/lib/economics";
  * without a build. One flat day rate (lib/economics.ts), and we pair the client
  * with the advisor whose background fits the problem.
  *
- * The disciplines listed are the ones the site already evidences (the Crew
- * section: data and AI people who have held C-suite seats in marketing,
- * operations, technology and product). Do not add one we cannot staff.
+ * Three places show it, all from the lists below so they cannot drift:
+ *   - /advisory            the landing page (app/advisory/page.tsx)
+ *   - /pricing             this section, alongside the tiers, linking through
+ *   - home                 one strip under the priced ways in
  *
- * Sits on the opal panel so it reads as part of the Dec 2026 material rather
- * than as another bordered card under the tiers.
+ * The disciplines are the ones the site already evidences (the Crew section:
+ * data and AI people who have held C-suite seats in marketing, operations,
+ * technology and product). Do not add one we cannot staff.
  */
-const disciplines = ["Data and AI", "Technology", "Operations", "Marketing", "Product"];
+export const advisoryDisciplines = [
+  {
+    t: "Data and AI",
+    d: "What your data can support today, where AI is safe to point, and the plan to get there.",
+  },
+  {
+    t: "Technology",
+    d: "Architecture, build versus buy, and the tool and vendor decisions that are hard to undo.",
+  },
+  {
+    t: "Operations",
+    d: "Where time and cost actually leak, and fixing the process before buying software for it.",
+  },
+  {
+    t: "Marketing",
+    d: "Acquisition, attribution and customer value - which spend and which customers earn their keep.",
+  },
+  {
+    t: "Product",
+    d: "What to build next, and how you will know whether it worked.",
+  },
+];
 
-const steps = [
+export const advisorySteps = [
   {
     n: "01",
     t: "Tell us the problem",
@@ -35,13 +59,46 @@ const steps = [
   },
 ];
 
-const uses = [
+export const advisoryUses = [
   "A second opinion on a data or AI plan before you commit the budget",
   "Coaching your own team while they do the build themselves",
   "Sitting in on tool, vendor and hiring decisions",
   "Getting a board or investor case for data and AI ready to present",
 ];
 
+export function AdvisorySteps() {
+  return (
+    <ol className="space-y-3">
+      {advisorySteps.map(s => (
+        <li
+          key={s.n}
+          className="rounded-xl border border-ink/[0.08] bg-background/80 backdrop-blur p-5"
+        >
+          <div className="flex items-baseline gap-3">
+            <span className="font-display text-sm tabular-nums text-electric">{s.n}</span>
+            <span className="font-semibold tracking-tight">{s.t}</span>
+          </div>
+          <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{s.d}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function AdvisoryUses() {
+  return (
+    <ul className="space-y-2.5">
+      {advisoryUses.map(u => (
+        <li key={u} className="flex gap-2.5 text-sm text-muted-foreground">
+          <Check className="mt-0.5 h-4 w-4 shrink-0 text-electric" aria-hidden />
+          {u}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** The /pricing version: the whole offer on one opal panel, linking to /advisory. */
 export function Advisory() {
   return (
     <section id="advisory" className="relative pb-16 md:pb-20 scroll-mt-20">
@@ -65,46 +122,31 @@ export function Advisory() {
               </p>
 
               <ul className="mt-6 flex flex-wrap gap-2" aria-label="Advisor disciplines">
-                {disciplines.map(d => (
+                {advisoryDisciplines.map(d => (
                   <li
-                    key={d}
+                    key={d.t}
                     className="rounded-full border border-ink/[0.1] bg-background/80 px-3 py-1 text-xs font-medium text-foreground/80"
                   >
-                    {d}
+                    {d.t}
                   </li>
                 ))}
               </ul>
 
-              <ul className="mt-7 space-y-2.5">
-                {uses.map(u => (
-                  <li key={u} className="flex gap-2.5 text-sm text-muted-foreground">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-electric" aria-hidden />
-                    {u}
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-7">
+                <AdvisoryUses />
+              </div>
 
-              <div className="mt-8">
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <Button asChild variant="electric" size="lg">
                   <a href="#contact">Book an advisor →</a>
                 </Button>
+                <Link href="/advisory" className="text-sm font-medium text-electric hover:underline">
+                  More on coaching and advisory →
+                </Link>
               </div>
             </div>
 
-            <ol className="space-y-3">
-              {steps.map(s => (
-                <li
-                  key={s.n}
-                  className="rounded-xl border border-ink/[0.08] bg-background/80 backdrop-blur p-5"
-                >
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-display text-sm tabular-nums text-electric">{s.n}</span>
-                    <span className="font-semibold tracking-tight">{s.t}</span>
-                  </div>
-                  <p className="mt-2 text-sm text-muted-foreground leading-relaxed">{s.d}</p>
-                </li>
-              ))}
-            </ol>
+            <AdvisorySteps />
           </div>
         </div>
       </div>

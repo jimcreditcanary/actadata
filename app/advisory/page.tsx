@@ -1,0 +1,162 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { PageHeader } from "@/components/page-header";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { Button } from "@/components/ui/button";
+import { Eyebrow } from "@/components/eyebrow";
+import { ContactFooter } from "@/components/sections/contact-footer";
+import {
+  advisoryDisciplines,
+  AdvisorySteps,
+  AdvisoryUses,
+} from "@/components/sections/advisory";
+import { advisoryDayRateLabel, discoveryOneOffK, discoveryCreditNote } from "@/lib/economics";
+
+export const metadata: Metadata = {
+  title: `Coaching and advisory: ${advisoryDayRateLabel} a day, flat`,
+  description: `Data and AI coaching and advisory by the day. Tell us the problem and we pair you with the advisor whose background fits it - data and AI, technology, operations, marketing or product. ${advisoryDayRateLabel} a day, flat.`,
+  alternates: { canonical: "/advisory" },
+};
+
+/**
+ * The landing page for coaching and advisory (Dec 2026) - a URL to put in a
+ * post, an email or an ad. Not in the top nav (the 8-link ceiling); reached
+ * from the home strip, the /pricing section, the footer and the sitemap.
+ *
+ * Order: the offer and the price; who you get; how it works and what people
+ * book it for; then advisory against a build, so a reader whose problem is
+ * bigger than a few days can see the next step without leaving the page.
+ *
+ * All content comes from components/sections/advisory.tsx and the rate from
+ * lib/economics.ts, shared with /pricing and home.
+ */
+export default function AdvisoryPage() {
+  return (
+    <>
+      <Breadcrumbs trail={[{ name: "Coaching and advisory", path: "/advisory" }]} />
+      <PageHeader
+        eyebrow="Coaching and advisory"
+        title="Borrow the judgement."
+        accent={`${advisoryDayRateLabel} a day, flat.`}
+        lede="Not every problem needs a build. Sometimes the work is yours to do and you want someone in the room who has done it before. Tell us what you are facing and we pair you with the advisor whose background fits it - one flat day rate, whoever it is."
+      >
+        <div className="flex flex-wrap gap-3">
+          <Button asChild variant="electric" size="lg">
+            <a href="#contact">Book an advisor →</a>
+          </Button>
+          <Button asChild variant="outline" size="lg">
+            <Link href="/pricing">See all pricing</Link>
+          </Button>
+        </div>
+      </PageHeader>
+
+      {/* Who you get. */}
+      <section className="relative py-16 md:py-20">
+        <div className="container">
+          <div className="max-w-3xl">
+            <Eyebrow className="mb-5">The advisors</Eyebrow>
+            <h2 className="font-display text-4xl md:text-5xl tracking-tight leading-[1.05]">
+              Matched to the problem.
+              <span className="block text-electric">Not a generalist.</span>
+            </h2>
+            <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
+              Our advisors are data and AI people who have held C-suite seats, so whoever you
+              are paired with has owned the number from your side of the table, not just
+              reported on it.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {advisoryDisciplines.map(d => (
+              <div
+                key={d.t}
+                className="rounded-2xl border border-ink/[0.09] bg-background p-6 shadow-[0_16px_36px_-24px_rgb(7_10_26/0.12)]"
+              >
+                <div className="text-[11px] uppercase tracking-[0.18em] text-electric">{d.t}</div>
+                <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{d.d}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How it works, on the opal panel. */}
+      <section className="relative pb-16 md:pb-20">
+        <div className="container">
+          <div className="relative isolate overflow-hidden rounded-2xl border border-ink/[0.08] p-7 md:p-10 shadow-[0_16px_36px_-24px_rgb(7_10_26/0.12)]">
+            <div aria-hidden className="absolute inset-0 -z-10 opal opal-full" />
+            <div aria-hidden className="absolute inset-0 -z-10 opal-play opal-full" />
+            <div aria-hidden className="absolute inset-0 -z-10 opal-sheen opal-full" />
+            <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+              <div>
+                <Eyebrow accent className="mb-5">How it works</Eyebrow>
+                <h2 className="font-display text-3xl md:text-4xl tracking-tight leading-[1.08]">
+                  Three steps, one rate.
+                </h2>
+                <h3 className="mt-8 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                  What people book us for
+                </h3>
+                <div className="mt-4">
+                  <AdvisoryUses />
+                </div>
+              </div>
+              <AdvisorySteps />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Advisory against a build - the breakout alongside the pricing. */}
+      <section className="relative py-16 md:py-20 border-t border-ink/[0.04]">
+        <div className="container">
+          <div className="max-w-3xl">
+            <Eyebrow className="mb-5">Advisory or a build?</Eyebrow>
+            <h2 className="font-display text-4xl md:text-5xl tracking-tight leading-[1.05]">
+              You do the work,
+              <span className="block text-electric">or we do it for you.</span>
+            </h2>
+          </div>
+
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            <div className="rounded-2xl border border-electric/30 bg-electric/[0.05] p-7 md:p-8">
+              <div className="text-[11px] uppercase tracking-[0.18em] text-electric">
+                Coaching and advisory
+              </div>
+              <div className="mt-3 font-display text-3xl tracking-tight">
+                {advisoryDayRateLabel}{" "}
+                <span className="font-sans text-base font-normal text-muted-foreground">a day</span>
+              </div>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                Your team does the work; we bring the judgement. Right when you have the people
+                and need someone who has done it before in the room.
+              </p>
+            </div>
+            <div className="rounded-2xl border border-ink/[0.09] bg-background p-7 md:p-8">
+              <div className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+                A build
+              </div>
+              <div className="mt-3 font-display text-3xl tracking-tight">
+                From £{discoveryOneOffK}k{" "}
+                <span className="font-sans text-base font-normal text-muted-foreground">
+                  to start
+                </span>
+              </div>
+              <p className="mt-4 text-muted-foreground leading-relaxed">
+                We do the work and hand you everything we build. It starts with Discovery, the map
+                and the plan. {discoveryCreditNote}.
+              </p>
+              <Link
+                href="/pricing"
+                className="mt-5 inline-block text-sm font-medium text-electric hover:underline"
+              >
+                See the build tiers →
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <ContactFooter />
+    </>
+  );
+}
