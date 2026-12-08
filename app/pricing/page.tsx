@@ -1,11 +1,19 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import { Button } from "@/components/ui/button";
 import { Pricing } from "@/components/sections/pricing";
 import { Problem } from "@/components/sections/problem";
 import { TestimonialCard } from "@/components/sections/testimonial";
 import { ContactFooter } from "@/components/sections/contact-footer";
-import { discoveryOneOffK, entryYearK, wholeBusinessYearK } from "@/lib/economics";
+import {
+  discoveryOneOffK,
+  entryYearK,
+  wholeBusinessYearK,
+  headcountWord,
+  inHouseTimeToFirstOutput,
+} from "@/lib/economics";
 
 export const metadata: Metadata = {
   title: `Pricing: £${discoveryOneOffK}k for the map, £${entryYearK}k to solve an area`,
@@ -14,27 +22,46 @@ export const metadata: Metadata = {
   alternates: { canonical: "/pricing" },
 };
 
+/**
+ * Pricing opens with the decision the buyer is actually making - build a data
+ * team, or have one built - and only then shows the price list. (It used to
+ * open "£15k for the map. £60k to solve an area. Neither is a discount.", which
+ * Shaun flagged in Dec 2026 as not making sense on its own.)
+ *
+ * Order: the build-vs-we-build comparison, the client saying it arrived, then
+ * the tiers. The quote is the approved Digital DRA one, used once and in full.
+ */
 export default function PricingPage() {
   return (
     <>
-      <Breadcrumbs trail={[{name: "Pricing",path: "/pricing"}]} />
+      <Breadcrumbs trail={[{ name: "Pricing", path: "/pricing" }]} />
       <PageHeader
         eyebrow="Pricing"
-        title={`£${discoveryOneOffK}k for the map. £${entryYearK}k to solve an area.`}
-        /* Was "All of it cheaper than hiring", which the section headline 500px below
-           now says better. This sets that argument up rather than repeating it. */
-        accent="Neither is a discount."
-        lede="Priced by how much of the business is in scope, not by which features you unlock. No lock-in, and you own everything we build as we build it - including the Discovery report, which you are free to take elsewhere, and which is credited in full if you go ahead with a build."
-      />
-      <Pricing />
-      {/* Directly under the tiers, because the objection a price list creates is
-          "and does it actually arrive?" - answered here by somebody who paid. */}
-      <section className="pb-4">
+        title="Don't hire a data team."
+        accent="We get it done for you."
+        lede={`Building it in-house means recruiting ${headcountWord} people and waiting ${inHouseTimeToFirstOutput} for the first output. We bring a senior team that has done it before, deliver the first live output in your first week, and hand you everything we build. Priced by how much of the business is in scope - not by seats.`}
+      >
+        <div className="flex flex-wrap gap-3">
+          <Button asChild variant="electric" size="lg">
+            <Link href="#tiers">See the prices</Link>
+          </Button>
+          <Button asChild variant="outline" size="lg">
+            <Link href="/contact">Talk to us →</Link>
+          </Button>
+        </div>
+      </PageHeader>
+
+      <Problem />
+      {/* Straight after the comparison: the right-hand column is our claim, and
+          this is the client who paid for it saying it arrived. */}
+      <section className="pb-16 md:pb-20">
         <div className="container">
           <TestimonialCard className="max-w-3xl" />
         </div>
       </section>
-      <Problem />
+      <div id="tiers" className="scroll-mt-20">
+        <Pricing />
+      </div>
       <ContactFooter />
     </>
   );

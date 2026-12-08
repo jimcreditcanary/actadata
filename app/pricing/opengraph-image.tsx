@@ -13,14 +13,14 @@ import {
  */
 export const size = OG_SIZE;
 export const contentType = "image/png";
-export const alt = `Acta Data pricing - £${discoveryOneOffK}k for the map, £${entryYearK}k to solve an area, £${wholeBusinessYearK}k for the whole business.`;
+export const alt = `Acta Data pricing - don't hire a data team, we get it done for you. £${discoveryOneOffK}k for the map, £${entryYearK}k to solve an area, £${wholeBusinessYearK}k for the whole business.`;
 
 export default function Image() {
   return new ImageResponse(
     (
       <OgCard
         kicker="Pricing"
-        lines={[`£${discoveryOneOffK}k for the map.`, `£${entryYearK}k to solve an area.`]}
+        lines={["Don't hire a data team.", "We get it done for you."]}
         titleSize={72}
         sub="Priced by how much of the business is in scope - and the map is credited in full if you go ahead."
         chips={[

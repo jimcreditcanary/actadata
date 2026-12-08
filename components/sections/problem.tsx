@@ -16,15 +16,15 @@ export function Problem() {
     <section id="problem" className="relative py-16 md:py-20">
       <div className="container">
         <div className="max-w-3xl">
-          <Eyebrow className="mb-5">The problem</Eyebrow>
+          <Eyebrow accent className="mb-5">Build vs. we build</Eyebrow>
           <h2 className="font-display text-4xl md:text-5xl tracking-tight leading-[1.05]">
             Building a data team is expensive,{" "}
             <span className="text-electric">slow</span>, and usually wrong.
           </h2>
           <p className="mt-5 text-lg text-muted-foreground">
-            By the time you&apos;ve hired {headcountWord} people, scoped a stack, picked vendors and
-            shipped your first dashboards, your competitors have already made the next
-            three decisions. There&apos;s a faster way in.
+            The same data function, two ways to get it. Hire {headcountWord} people, scope a
+            stack and pick vendors yourself - or have a team that has done it before build
+            it in your own Google Cloud and hand it over.
           </p>
         </div>
 
@@ -32,8 +32,8 @@ export function Problem() {
           {/* Internal team */}
           <div>
             <div className="mb-3 flex items-center gap-2">
-              <Eyebrow>Build it yourself</Eyebrow>
-              <span className="text-xs text-muted-foreground">Typical UK fully-loaded</span>
+              <Eyebrow>You build it</Eyebrow>
+              <span className="text-xs text-muted-foreground">An internal team, typical UK fully-loaded</span>
             </div>
             <Table>
               <TableHeader>
@@ -73,8 +73,8 @@ export function Problem() {
             <div className="absolute -inset-px rounded-xl bg-gradient-to-b from-electric/40 to-transparent opacity-60 blur-xl pointer-events-none" />
             <div className="relative rounded-xl border border-electric/30 bg-card/80 backdrop-blur p-6 md:p-8 glow-ring">
               <div className="flex items-center gap-2 mb-4">
-                <Eyebrow accent>Acta Data</Eyebrow>
-                <span className="text-xs text-muted-foreground">From day one</span>
+                <Eyebrow accent>We build it</Eyebrow>
+                <span className="text-xs text-muted-foreground">Acta Data, from day one</span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">
                 {[
