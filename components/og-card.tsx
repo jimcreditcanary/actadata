@@ -13,9 +13,13 @@ import { join } from "path";
  */
 export const OG_SIZE = { width: 1200, height: 630 };
 
-const NAVY = "#060B14";
-const ELECTRIC = "#A855F7";
-const INK = "#F2F4F8";
+/* Light, to match the site since the Dec 2026 rebuild: white card, navy ink,
+   and the light-theme violet (#7C3AED), which holds AA on white where the
+   brighter #A855F7 used on navy does not. */
+const PAPER = "#FFFFFF";
+const ELECTRIC = "#7C3AED";
+const INK = "#070A1A";
+const ink = (a: number) => `rgba(7,10,26,${a})`;
 
 /** The three source bands from the flow diagram on the site. */
 const BANDS = ["#4F46E5", "#A855F7", "#E835D8"];
@@ -74,7 +78,7 @@ function GridMotif({ rowsPerBand = 4, cols = 9 }: { rowsPerBand?: number; cols?:
           height: rowsPerBand * 3 * 16 + 20,
           borderRadius: 8,
           background: `linear-gradient(180deg, ${ELECTRIC} 0%, #7C3AED 100%)`,
-          boxShadow: `0 0 40px ${ELECTRIC}`,
+          boxShadow: "0 0 30px rgba(124,58,237,0.45)",
         }}
       />
     </div>
@@ -107,11 +111,12 @@ export function OgCard({
         display: "flex",
         flexDirection: "column",
         position: "relative",
-        background: NAVY,
+        background: PAPER,
         fontFamily: "Archivo",
       }}
     >
-      {/* Aurora glows, as on the site */}
+      {/* Soft violet washes - quieter than the old navy aurora, just enough that
+          the card is not flat white in a feed. */}
       <div
         style={{
           position: "absolute",
@@ -120,7 +125,7 @@ export function OgCard({
           width: 760,
           height: 620,
           borderRadius: 999,
-          background: "radial-gradient(circle, rgba(124,58,237,0.5) 0%, rgba(6,11,20,0) 70%)",
+          background: "radial-gradient(circle, rgba(124,58,237,0.13) 0%, rgba(255,255,255,0) 70%)",
         }}
       />
       <div
@@ -131,7 +136,7 @@ export function OgCard({
           width: 720,
           height: 620,
           borderRadius: 999,
-          background: "radial-gradient(circle, rgba(232,53,216,0.28) 0%, rgba(6,11,20,0) 70%)",
+          background: "radial-gradient(circle, rgba(232,53,216,0.08) 0%, rgba(255,255,255,0) 70%)",
         }}
       />
       {/* Top rule, so the card still has an edge on a white background */}
@@ -182,7 +187,7 @@ export function OgCard({
               </div>
             )}
           </div>
-          <div style={{ display: "flex", fontSize: 22, color: "rgba(242,244,248,0.55)" }}>
+          <div style={{ display: "flex", fontSize: 22, color: ink(0.55) }}>
             actadata.co.uk
           </div>
         </div>
@@ -220,7 +225,7 @@ export function OgCard({
             <GridMotif rowsPerBand={lines.length > 2 ? 3 : 4} cols={lines.length > 2 ? 6 : 9} />
           </div>
 
-          <div style={{ display: "flex", fontSize: 27, color: "rgba(242,244,248,0.72)" }}>{sub}</div>
+          <div style={{ display: "flex", fontSize: 27, color: ink(0.68) }}>{sub}</div>
         </div>
 
         {chips.length > 0 && (
@@ -235,11 +240,9 @@ export function OgCard({
                     padding: "9px 18px",
                     borderRadius: 10,
                     fontSize: 20,
-                    border: accent
-                      ? "1px solid rgba(168,85,247,0.45)"
-                      : "1px solid rgba(242,244,248,0.14)",
-                    background: accent ? "rgba(168,85,247,0.14)" : "rgba(242,244,248,0.04)",
-                    color: accent ? ELECTRIC : "rgba(242,244,248,0.82)",
+                    border: accent ? "1px solid rgba(124,58,237,0.4)" : `1px solid ${ink(0.12)}`,
+                    background: accent ? "rgba(124,58,237,0.08)" : ink(0.025),
+                    color: accent ? ELECTRIC : ink(0.8),
                   }}
                 >
                   {chip}

@@ -14,7 +14,7 @@ import { ExperienceMarquee } from "@/components/experience-marquee";
  */
 export function ExperienceStrip() {
   return (
-    <section className="relative py-10 md:py-14 border-y border-white/[0.04] bg-navy-100/30">
+    <section className="relative py-10 md:py-14 border-y border-ink/[0.04] bg-surface-100/30">
       <div className="container">
         <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
           <div className="text-[11px] uppercase tracking-[0.2em] text-electric">

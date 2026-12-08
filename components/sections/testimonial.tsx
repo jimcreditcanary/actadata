@@ -35,7 +35,7 @@ export function Testimonial({
 
   return (
     <section
-      className={`relative border-t border-white/[0.04] ${
+      className={`relative border-t border-ink/[0.04] ${
         compact ? "py-14 md:py-16" : "py-16 md:py-24"
       }`}
     >

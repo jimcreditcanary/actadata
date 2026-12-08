@@ -67,7 +67,7 @@ export function LeadForm() {
   }
 
   const field =
-    "w-full rounded-lg border border-white/[0.08] bg-navy-100/60 px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-colors focus:border-electric/50";
+    "w-full rounded-lg border border-ink/[0.08] bg-surface-100/60 px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/60 outline-none transition-colors focus:border-electric/50";
 
   return (
     <form onSubmit={onSubmit} className="mx-auto mt-9 max-w-md text-left" noValidate>

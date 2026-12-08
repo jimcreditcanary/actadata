@@ -53,7 +53,7 @@ export function SecondBrain({ compact = false }: { compact?: boolean }) {
   return (
     <section
       id="second-brain"
-      className={`relative border-t border-white/[0.04] ${compact ? "py-16 md:py-20" : "py-16 md:py-20"}`}
+      className={`relative border-t border-ink/[0.04] ${compact ? "py-16 md:py-20" : "py-16 md:py-20"}`}
     >
       <div className="container">
         {/* The heading gets max-w-4xl rather than the usual 3xl: at 3xl it broke
@@ -130,7 +130,7 @@ export function SecondBrain({ compact = false }: { compact?: boolean }) {
             <div className="mt-10 grid gap-x-10 gap-y-9 md:grid-cols-3">
               {alignment.map(a => (
                 <div key={a.n}>
-                  <div className="font-display text-lg tabular-nums text-electric/50">{a.n}</div>
+                  <div className="font-display text-lg tabular-nums text-electric">{a.n}</div>
                   <h4 className="mt-2 text-lg font-semibold tracking-tight leading-snug">{a.t}</h4>
                   <p className="mt-2.5 text-muted-foreground leading-relaxed">{a.d}</p>
                 </div>

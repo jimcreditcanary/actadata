@@ -37,7 +37,7 @@ export function SummaryAlerts({
   persona: string;
 }) {
   return (
-    <div className="flex h-full flex-col rounded-xl border border-white/[0.06] bg-navy-100/40 p-5">
+    <div className="flex h-full flex-col rounded-xl border border-ink/[0.06] bg-surface-100/40 p-5">
       <div>
         <div className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
           Needs you now
@@ -54,7 +54,7 @@ export function SummaryAlerts({
             className={`rounded-lg border p-3.5 ${
               a.urgent
                 ? "border-amber-300/35 bg-amber-300/[0.05]"
-                : "border-white/[0.07] bg-navy-100/60"
+                : "border-ink/[0.07] bg-surface-100/60"
             }`}
           >
             <div className="flex items-start gap-3">
@@ -69,19 +69,19 @@ export function SummaryAlerts({
                 </div>
                 <p className="mt-1 text-xs text-muted-foreground leading-relaxed">{a.detail}</p>
                 <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span className="rounded-md border border-white/[0.08] bg-navy/60 px-2 py-0.5 text-[11px] tabular-nums text-foreground/80">
+                  <span className="rounded-md border border-ink/[0.08] bg-background/60 px-2 py-0.5 text-[11px] tabular-nums text-foreground/80">
                     {a.metric}
                   </span>
                   <span
                     className={`text-[11px] font-medium ${
-                      a.urgent ? "text-amber-300" : "text-electric"
+                      a.urgent ? "text-amber-300" : "text-electric-glow"
                     }`}
                   >
                     {a.action} →
                   </span>
                 </div>
               </div>
-              <span className="ml-auto shrink-0 text-[11px] tabular-nums text-muted-foreground/70">
+              <span className="ml-auto shrink-0 text-[11px] tabular-nums text-muted-foreground">
                 {String(i + 1).padStart(2, "0")}
               </span>
             </div>
@@ -89,15 +89,16 @@ export function SummaryAlerts({
         ))}
       </ol>
 
-      {/* The refill. Dimmed, so it reads as a worked queue rather than a backlog. */}
-      <div className="mt-5 border-t border-white/[0.06] pt-4">
+      {/* The refill. Quieter than the live alerts (smaller, no card), so it reads
+          as a worked queue - but not dimmed below AA contrast. */}
+      <div className="mt-5 border-t border-ink/[0.06] pt-4">
         <div className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
           Next up as these clear
         </div>
         <ul className="mt-3 space-y-2">
           {queued.map(q => (
-            <li key={q} className="flex items-center gap-2.5 text-xs text-muted-foreground/70">
-              <span aria-hidden className="h-1 w-1 shrink-0 rounded-full bg-white/25" />
+            <li key={q} className="flex items-center gap-2.5 text-xs text-muted-foreground">
+              <span aria-hidden className="h-1 w-1 shrink-0 rounded-full bg-ink/25" />
               <span className="truncate">{q}</span>
             </li>
           ))}

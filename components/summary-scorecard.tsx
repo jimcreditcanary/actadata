@@ -64,7 +64,7 @@ function Spark({ data, rag }: { data: number[]; rag: Rag }) {
 
 export function SummaryScorecard({ metrics }: { metrics: ScoreMetric[] }) {
   return (
-    <div className="rounded-xl border border-white/[0.06] bg-navy-100/40 p-5">
+    <div className="rounded-xl border border-ink/[0.06] bg-surface-100/40 p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <div>
           <div className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
@@ -94,7 +94,7 @@ export function SummaryScorecard({ metrics }: { metrics: ScoreMetric[] }) {
               : "green";
           return (
             <div key={p}>
-              <div className="flex items-center gap-2 border-b border-white/[0.07] pb-2">
+              <div className="flex items-center gap-2 border-b border-ink/[0.07] pb-2">
                 <span
                   aria-hidden
                   className="h-2 w-2 rounded-full"

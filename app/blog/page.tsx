@@ -95,7 +95,7 @@ export default function BlogPage() {
               {studies.length === 0 && (
                 /* Honest about the gap rather than silent about it - and it puts
                    the reference request in front of someone already reading. */
-                <div className="mt-14 rounded-2xl border border-white/[0.08] bg-card/40 p-7 md:p-8 max-w-3xl">
+                <div className="mt-14 rounded-2xl border border-ink/[0.08] bg-card/40 p-7 md:p-8 max-w-3xl">
                   <h2 className="text-lg font-semibold tracking-tight">
                     Case studies are written up on request
                   </h2>

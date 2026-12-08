@@ -45,7 +45,7 @@ export function Nav() {
   );
 
   return (
-    <header className="fixed top-0 inset-x-0 z-40 border-b border-white/[0.06] bg-navy/70 supports-[backdrop-filter]:bg-navy/60 backdrop-blur">
+    <header className="fixed top-0 inset-x-0 z-40 border-b border-ink/[0.06] bg-background/70 supports-[backdrop-filter]:bg-background/60 backdrop-blur">
       <div className="container flex h-16 items-center justify-between gap-4">
         <Link href="/" aria-label="Acta Data home" className="flex items-center shrink-0">
           <Logo />
@@ -80,7 +80,7 @@ export function Nav() {
             onClick={() => setOpen(o => !o)}
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
-            className="lg:hidden rounded-lg border border-white/[0.08] px-3 py-1.5 text-sm text-muted-foreground"
+            className="lg:hidden rounded-lg border border-ink/[0.08] px-3 py-1.5 text-sm text-muted-foreground"
           >
             {open ? "Close" : "Menu"}
           </button>
@@ -88,7 +88,7 @@ export function Nav() {
       </div>
 
       {open && (
-        <nav className="lg:hidden border-t border-white/[0.06] bg-navy/95 backdrop-blur">
+        <nav className="lg:hidden border-t border-ink/[0.06] bg-background/95 backdrop-blur">
           <div className="container py-3 flex flex-col">
             {visible.map(l => (
               <Link

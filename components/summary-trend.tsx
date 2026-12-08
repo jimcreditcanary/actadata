@@ -23,8 +23,14 @@ function niceTicks(min: number, max: number, count = 4) {
   const mag = Math.pow(10, Math.floor(Math.log10(raw)));
   const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw) ?? mag * 10;
   const lo = Math.floor(min / step) * step;
+  /* Keep stepping until a tick covers the max. Stopping at the last tick <= max
+     left the axis top below the peak, so the line ran flat along the top edge
+     wherever the data went above it. */
   const ticks: number[] = [];
-  for (let v = lo; v <= max + step * 0.001; v += step) ticks.push(v);
+  for (let v = lo; ; v += step) {
+    ticks.push(v);
+    if (v >= max - step * 0.001) break;
+  }
   return ticks;
 }
 
@@ -67,7 +73,7 @@ export function SummaryTrend({
               <span className="h-1.5 w-3 rounded bg-electric" /> Current
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="h-1.5 w-3 rounded bg-white/30" /> Prior 12 weeks
+              <span className="h-1.5 w-3 rounded bg-ink/30" /> Prior 12 weeks
             </span>
           </div>
         </div>
@@ -102,7 +108,7 @@ export function SummaryTrend({
                   x2={W}
                   y1={y(t)}
                   y2={y(t)}
-                  stroke="rgba(255,255,255,0.06)"
+                  className="stroke-ink/[0.08]"
                   strokeWidth="1"
                   vectorEffect="non-scaling-stroke"
                 />
@@ -112,7 +118,7 @@ export function SummaryTrend({
               <polyline
                 points={line("prior")}
                 fill="none"
-                stroke="rgba(255,255,255,0.35)"
+                className="stroke-ink/[0.35]"
                 strokeWidth="1.5"
                 strokeDasharray="4 4"
                 vectorEffect="non-scaling-stroke"

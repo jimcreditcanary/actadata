@@ -26,7 +26,7 @@ export const dynamic = "force-static";
 export function GET() {
   const body = `# Acta Data
 
-> Acta Data Ltd builds the operational data layer that AI needs, then the AI on top of it. Every system a business owns is landed in its own Google BigQuery environment as immutable events, with modelled metrics, board and regulatory reporting, a real-time balanced-scorecard Summary Page, safe PII-restricted self-service analytics through Claude, and AI agents on the repetitive operational work. Live in weeks, handed over Terraformed inside twelve months.
+> Acta Data Ltd delivers data and AI transformation for businesses without a data team: it builds the operational data layer that AI needs, then the AI on top of it, and hands both over. Every system a business owns is landed in its own Google BigQuery environment as immutable events, with modelled metrics, board and regulatory reporting, a real-time balanced-scorecard Summary Page, safe PII-restricted self-service analytics through Claude, and AI agents on the repetitive operational work. Live in weeks, handed over Terraformed inside twelve months.
 
 Acta Data Ltd is registered in England & Wales, company number 14182372, ICO registration ZB502441. Registered office: Chester House, Lloyd Drive, Cheshire Oaks Business Park, Ellesmere Port, Cheshire CH65 9HQ. Contact: info@actadata.co.uk. Serves the United Kingdom.
 

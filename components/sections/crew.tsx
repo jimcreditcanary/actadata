@@ -12,7 +12,7 @@ const stats = [
 
 export function Crew() {
   return (
-    <section id="crew" className="relative py-16 md:py-20 border-t border-white/[0.04]">
+    <section id="crew" className="relative py-16 md:py-20 border-t border-ink/[0.04]">
       <div className="container">
         <div className="max-w-3xl">
           <Eyebrow className="mb-5">The crew</Eyebrow>
@@ -44,7 +44,7 @@ Decades of data and AI experience.{" "}
 
         {/* Where we've worked - the argument for why SME judgement is the edge,
             evidenced by the brands that judgement was formed in. */}
-        <div className="mt-5 rounded-2xl border border-white/[0.06] bg-card/50 backdrop-blur p-6 md:p-10">
+        <div className="mt-5 rounded-2xl border border-ink/[0.06] bg-card/50 backdrop-blur p-6 md:p-10">
           <div className="max-w-3xl">
             <div className="text-[11px] uppercase tracking-[0.18em] text-electric">
               Where we&apos;ve worked
@@ -70,7 +70,7 @@ Decades of data and AI experience.{" "}
           </div>
         </div>
 
-        <div className="mt-5 rounded-2xl border border-white/[0.06] bg-card/50 backdrop-blur p-6 md:p-10">
+        <div className="mt-5 rounded-2xl border border-ink/[0.06] bg-card/50 backdrop-blur p-6 md:p-10">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-start">
             <div>
               <div className="text-[11px] uppercase tracking-[0.18em] text-electric">

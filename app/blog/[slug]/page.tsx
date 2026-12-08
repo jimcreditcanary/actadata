@@ -167,7 +167,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       </PageHeader>
 
       {isStudy && post.stats && post.stats.length > 0 && (
-        <section className="py-14 border-b border-white/[0.04]">
+        <section className="py-14 border-b border-ink/[0.04]">
           <div className="container grid grid-cols-2 lg:grid-cols-4 gap-5">
             {post.stats.map(s => (
               <Card key={s.label} className="p-6">
@@ -188,7 +188,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
           the figures, where the client corroborates them before we start
           explaining. */}
       {post.quote && (
-        <section className="py-14 md:py-16 border-b border-white/[0.04]">
+        <section className="py-14 md:py-16 border-b border-ink/[0.04]">
           <div className="container">
             <blockquote className="max-w-4xl">
               <span
@@ -265,7 +265,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             </a>
           )}
 
-          <div className="mt-14 pt-8 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-4 text-sm">
+          <div className="mt-14 pt-8 border-t border-ink/[0.06] flex flex-wrap items-center justify-between gap-4 text-sm">
             <Link href="/blog" className="text-electric hover:underline">
               ← All writing
             </Link>
@@ -278,7 +278,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
       </article>
 
       {more.length > 0 && (
-        <section className="py-14 md:py-16 border-t border-white/[0.04]">
+        <section className="py-14 md:py-16 border-t border-ink/[0.04]">
           <div className="container">
             <Eyebrow className="mb-8">Keep reading</Eyebrow>
             <PostCards posts={more} columns={more.length >= 3 ? 3 : 2} />

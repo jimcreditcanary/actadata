@@ -91,7 +91,7 @@ export function Problem() {
                   </div>
                 ))}
               </div>
-              <div className="mt-7 rounded-lg border border-white/[0.06] bg-navy-100/60 p-4 text-sm text-muted-foreground">
+              <div className="mt-7 rounded-lg border border-ink/[0.06] bg-surface-100/60 p-4 text-sm text-muted-foreground">
                 <span className="text-foreground font-medium">The deal:</span>{" "}
                 we build the whole data function for less than half the cost of one senior
                 hire (~£{seniorHireLoadedK}k fully loaded).

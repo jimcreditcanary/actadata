@@ -96,6 +96,12 @@ export type Post = {
   outcome?: string[];
   quote?: { text: string; name?: string; role?: string };
   /**
+   * Case-study only. The same facts as `situation` and `outcome`, set side by
+   * side for the home page's case-study band. Every row must trace to a bullet
+   * in those two lists - this is a re-arrangement, never a new claim.
+   */
+  beforeAfter?: { measure: string; before: string; after: string }[];
+  /**
    * Optional path under /public to a one-page PDF of the study. When present the
    * post page offers it as a download and the schema advertises it as
    * associatedMedia, so the leave-behind a salesperson emails and the page a
@@ -455,6 +461,14 @@ const caseStudyPosts: Post[] = [
       name: "Tom Hill",
       role: "Chief Operating Officer, The Digital DRA",
     },
+    beforeAfter: [
+      { measure: "Monthly packs", before: "Assembled by hand in Excel, over days", after: "Produced in minutes" },
+      { measure: "History", before: "“As of now” only", after: "Any figure, at any month-end" },
+      { measure: "Consumer Duty MI", before: "A once-a-year exercise", after: "~60 metrics per client, monthly" },
+      { measure: "Data feed", before: "SQL Server, pulled into Excel", after: "Nightly into BigQuery, in their own cloud" },
+      { measure: "New questions", before: "Started from scratch each time", after: "Answered in hours" },
+      { measure: "Changing a report", before: "Rebuilt by hand", after: "Changed by the team, by prompt" },
+    ],
     body: [
       { type: "h2", text: "“As of now” is not a reporting position" },
       {

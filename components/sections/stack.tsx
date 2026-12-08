@@ -42,7 +42,7 @@ const removed = [
 
 export function Stack() {
   return (
-    <section id="stack" className="relative py-16 md:py-20 border-t border-white/[0.04]">
+    <section id="stack" className="relative py-16 md:py-20 border-t border-ink/[0.04]">
       <div className="container">
         <div className="max-w-3xl">
           <Eyebrow accent className="mb-5">The stack</Eyebrow>
@@ -85,7 +85,7 @@ Three things.{" "}
                 {removed.map(item => (
                   <li
                     key={item}
-                    className="flex items-center gap-2.5 rounded-lg border border-white/[0.06] bg-navy-100/50 px-4 py-3 text-sm text-muted-foreground"
+                    className="flex items-center gap-2.5 rounded-lg border border-ink/[0.06] bg-surface-100/50 px-4 py-3 text-sm text-muted-foreground"
                   >
                     <span aria-hidden className="text-electric/70 font-semibold"> - </span>
                     <span className="line-through decoration-white/25">{item}</span>

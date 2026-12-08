@@ -37,7 +37,7 @@ const cellClass: Record<State, string> = {
 
 export function PipelineGrid() {
   return (
-    <div className="rounded-xl border border-white/[0.06] bg-navy-100/40 p-5">
+    <div className="rounded-xl border border-ink/[0.06] bg-surface-100/40 p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
         <div>
           <div className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">

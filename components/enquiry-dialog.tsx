@@ -44,7 +44,7 @@ export function EnquiryDialog() {
   }
 
   const field =
-    "w-full rounded-lg border border-white/[0.08] bg-navy-100/60 px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none focus:border-electric/50";
+    "w-full rounded-lg border border-ink/[0.08] bg-surface-100/60 px-3.5 py-2.5 text-sm text-foreground placeholder:text-muted-foreground/70 outline-none focus:border-electric/50";
 
   return (
     <>
@@ -59,7 +59,7 @@ export function EnquiryDialog() {
           if (e.target === ref.current) ref.current?.close();
         }}
         className="
-          m-auto w-[min(34rem,calc(100vw-2rem))] rounded-2xl border border-white/[0.08]
+          m-auto w-[min(34rem,calc(100vw-2rem))] rounded-2xl border border-ink/[0.08]
           bg-card p-0 text-left text-foreground backdrop:bg-black/70
           open:animate-in
         "
@@ -113,7 +113,7 @@ export function EnquiryDialog() {
             <button
               type="button"
               onClick={copyEnquiry}
-              className="inline-flex items-center gap-2 rounded-lg border border-white/[0.08] px-4 py-2.5 text-sm text-muted-foreground transition-colors hover:border-electric/30 hover:text-foreground"
+              className="inline-flex items-center gap-2 rounded-lg border border-ink/[0.08] px-4 py-2.5 text-sm text-muted-foreground transition-colors hover:border-electric/30 hover:text-foreground"
             >
               {copied ? (
                 <>

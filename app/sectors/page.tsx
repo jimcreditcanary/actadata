@@ -35,7 +35,7 @@ export default function SectorsPage() {
                   <Link
                     key={s.slug}
                     href={`/sectors/${s.slug}`}
-                    className="group flex flex-col rounded-2xl border border-white/[0.08] bg-card/50 p-6 transition-colors hover:border-electric/30"
+                    className="group flex flex-col rounded-2xl border border-ink/[0.08] bg-card/50 p-6 transition-colors hover:border-electric/30"
                   >
                     <h2 className="text-lg font-semibold tracking-tight group-hover:text-electric transition-colors">
                       {s.label}
@@ -47,7 +47,7 @@ export default function SectorsPage() {
                       {s.metrics.slice(0, 3).map(m => (
                         <span
                           key={m}
-                          className="rounded-md border border-white/[0.07] bg-navy-100/50 px-2 py-1 text-[11px] text-muted-foreground"
+                          className="rounded-md border border-ink/[0.07] bg-surface-100/50 px-2 py-1 text-[11px] text-muted-foreground"
                         >
                           {m}
                         </span>

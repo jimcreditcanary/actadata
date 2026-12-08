@@ -35,7 +35,7 @@ const units = [
 
 export function ValueStream() {
   return (
-    <section id="value-stream" className="relative py-16 md:py-20 border-t border-white/[0.04]">
+    <section id="value-stream" className="relative py-16 md:py-20 border-t border-ink/[0.04]">
       <div className="container">
         <div className="max-w-3xl">
           <Eyebrow accent className="mb-5">Operations, not dashboards</Eyebrow>
@@ -55,11 +55,11 @@ export function ValueStream() {
           {units.map((u, i) => (
             <div
               key={u.unit}
-              className="rounded-2xl border border-white/[0.08] bg-card/50 p-6 transition-colors hover:border-electric/30"
+              className="rounded-2xl border border-ink/[0.08] bg-card/50 p-6 transition-colors hover:border-electric/30"
             >
               <div className="flex items-baseline justify-between gap-3">
                 <div className="font-display text-2xl tracking-tight">{u.unit}</div>
-                <div className="text-[11px] tabular-nums text-electric/60">
+                <div className="text-[11px] tabular-nums text-electric">
                   {String(i + 1).padStart(2, "0")}
                 </div>
               </div>

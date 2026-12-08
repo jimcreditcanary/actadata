@@ -60,7 +60,7 @@ export default function FaqPage() {
 
       <section className="py-14 md:py-16">
         <div className="container">
-          <div className="max-w-3xl divide-y divide-white/[0.06]">
+          <div className="max-w-3xl divide-y divide-ink/[0.06]">
             {faqs.map(f => (
               <div key={f.q} className="py-7 first:pt-0">
                 <h2 className="faq-question text-xl md:text-2xl font-semibold tracking-tight leading-snug">

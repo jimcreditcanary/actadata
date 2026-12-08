@@ -12,7 +12,7 @@ const badgeVariants = cva(
         outline: "text-foreground",
         electric:
           "border-electric/40 bg-electric/10 text-electric",
-        muted: "border-white/10 bg-white/5 text-muted-foreground",
+        muted: "border-ink/10 bg-ink/5 text-muted-foreground",
       },
     },
     defaultVariants: { variant: "default" },

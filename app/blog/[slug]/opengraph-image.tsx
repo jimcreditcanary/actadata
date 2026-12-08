@@ -27,8 +27,9 @@ export default async function PostOgImage({ params }: { params: Promise<{ slug: 
     return new ImageResponse(
       (
         <OgCard
-          lines={["The data layer", "AI needs."]}
-          sub="Timely data, one source, agents that act - all on Google."
+          lines={["Your data and AI", "transformation.", "Handed over."]}
+          titleSize={72}
+          sub="One trusted data layer in your own Google Cloud, and agents on top."
         />
       ),
       { ...size, fonts: ogFonts() }

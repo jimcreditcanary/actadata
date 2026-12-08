@@ -45,7 +45,7 @@ export function HowWeWork({ compact = false }: { compact?: boolean }) {
   return (
     <section
       id="how-we-work"
-      className={`relative border-t border-white/[0.04] ${
+      className={`relative border-t border-ink/[0.04] ${
         compact ? "py-16 md:py-20" : "py-16 md:py-20"
       }`}
     >
@@ -70,7 +70,7 @@ export function HowWeWork({ compact = false }: { compact?: boolean }) {
             <ul className="mt-9 grid gap-x-10 gap-y-4 sm:grid-cols-2">
               {principles.map(p => (
                 <li key={p.n} className="flex gap-4 items-baseline">
-                  <span className="shrink-0 font-display text-sm tabular-nums text-electric/50">
+                  <span className="shrink-0 font-display text-sm tabular-nums text-electric">
                     {p.n}
                   </span>
                   <span className="text-lg font-semibold tracking-tight leading-snug">{p.t}</span>
@@ -95,7 +95,7 @@ export function HowWeWork({ compact = false }: { compact?: boolean }) {
         <div className="mt-12 grid gap-x-10 gap-y-9 md:grid-cols-2">
           {principles.map(p => (
             <div key={p.n} className="flex gap-5">
-              <div className="mt-1 shrink-0 font-display text-lg tabular-nums text-electric/50">
+              <div className="mt-1 shrink-0 font-display text-lg tabular-nums text-electric">
                 {p.n}
               </div>
               <div>

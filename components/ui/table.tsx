@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 const Table = React.forwardRef<HTMLTableElement, React.HTMLAttributes<HTMLTableElement>>(
   ({ className, ...props }, ref) => (
-    <div className="relative w-full overflow-auto rounded-xl border border-white/[0.06] bg-card/60 backdrop-blur">
+    <div className="relative w-full overflow-auto rounded-xl border border-ink/[0.06] bg-card/60 backdrop-blur">
       <table ref={ref} className={cn("w-full caption-bottom text-sm", className)} {...props} />
     </div>
   )
@@ -12,7 +12,7 @@ Table.displayName = "Table";
 
 const TableHeader = React.forwardRef<HTMLTableSectionElement, React.HTMLAttributes<HTMLTableSectionElement>>(
   ({ className, ...props }, ref) => (
-    <thead ref={ref} className={cn("[&_tr]:border-b border-white/[0.06]", className)} {...props} />
+    <thead ref={ref} className={cn("[&_tr]:border-b border-ink/[0.06]", className)} {...props} />
   )
 );
 TableHeader.displayName = "TableHeader";
@@ -26,7 +26,7 @@ TableBody.displayName = "TableBody";
 
 const TableRow = React.forwardRef<HTMLTableRowElement, React.HTMLAttributes<HTMLTableRowElement>>(
   ({ className, ...props }, ref) => (
-    <tr ref={ref} className={cn("border-b border-white/[0.06] transition-colors hover:bg-white/[0.02]", className)} {...props} />
+    <tr ref={ref} className={cn("border-b border-ink/[0.06] transition-colors hover:bg-ink/[0.02]", className)} {...props} />
   )
 );
 TableRow.displayName = "TableRow";

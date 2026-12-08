@@ -35,7 +35,7 @@ const symptoms = [
 
 export function SpreadsheetTrap() {
   return (
-    <section id="the-problem" className="relative py-16 md:py-20 border-t border-white/[0.04]">
+    <section id="the-problem" className="relative py-16 md:py-20 border-t border-ink/[0.04]">
       <div className="container">
         <div className="max-w-3xl">
           <Eyebrow className="mb-5">The trap</Eyebrow>
@@ -54,7 +54,7 @@ export function SpreadsheetTrap() {
         <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-9">
           {symptoms.map((s, i) => (
             <div key={s.t} className="flex gap-4">
-              <div className="mt-0.5 shrink-0 font-display text-lg text-electric/50 tabular-nums">
+              <div className="mt-0.5 shrink-0 font-display text-lg text-electric tabular-nums">
                 {String(i + 1).padStart(2, "0")}
               </div>
               <div>

@@ -43,7 +43,7 @@ export function DataProtection() {
   return (
     <section
       id="data-protection"
-      className="relative border-t border-white/[0.04] py-16 md:py-20"
+      className="relative border-t border-ink/[0.04] py-16 md:py-20"
     >
       <div className="container">
         <div className="max-w-3xl">
@@ -64,7 +64,7 @@ export function DataProtection() {
         <div className="mt-12 grid gap-x-10 gap-y-9 md:grid-cols-3">
           {pillars.map(p => (
             <div key={p.n}>
-              <div className="font-display text-lg tabular-nums text-electric/50">{p.n}</div>
+              <div className="font-display text-lg tabular-nums text-electric">{p.n}</div>
               <h3 className="mt-2 text-lg font-semibold tracking-tight leading-snug">{p.t}</h3>
               <p className="mt-2.5 text-muted-foreground leading-relaxed">{p.d}</p>
             </div>
@@ -73,7 +73,7 @@ export function DataProtection() {
 
         {/* Said plainly and up front, because the alternative reading of this
             section is one we would deserve. */}
-        <div className="mt-12 rounded-2xl border border-white/[0.08] bg-navy-100/40 p-7 md:p-9">
+        <div className="mt-12 rounded-2xl border border-ink/[0.08] bg-surface-100/40 p-7 md:p-9">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-start">
             <div>
               <Eyebrow className="mb-4">What we are not</Eyebrow>

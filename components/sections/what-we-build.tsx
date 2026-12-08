@@ -39,7 +39,7 @@ const tiles = [
 
 export function WhatWeBuild() {
   return (
-    <section id="what-we-build" className="relative py-16 md:py-20 border-t border-white/[0.04]">
+    <section id="what-we-build" className="relative py-16 md:py-20 border-t border-ink/[0.04]">
       <div className="container">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div className="max-w-2xl">
@@ -63,7 +63,7 @@ export function WhatWeBuild() {
             >
               <CardContent className="p-0">
                 <div className="flex items-center justify-between">
-                  <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${featured ? "bg-electric/15 text-electric" : "bg-white/5 text-foreground/80"}`}>
+                  <div className={`flex h-10 w-10 items-center justify-center rounded-lg ${featured ? "bg-electric/15 text-electric" : "bg-ink/5 text-foreground/80"}`}>
                     <Icon className="h-5 w-5" />
                   </div>
                   {badge && <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-electric">{badge}</span>}

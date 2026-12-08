@@ -6,7 +6,10 @@ const Card = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElemen
     <div
       ref={ref}
       className={cn(
-        "rounded-xl border border-white/[0.06] bg-card/70 backdrop-blur-sm text-card-foreground shadow-[0_1px_0_rgba(255,255,255,0.04)_inset,0_30px_60px_-30px_rgba(0,0,0,0.6)]",
+        /* On white the card is defined by its border, so that carries more weight
+           and the drop shadow is a hint rather than the long dark smudge that
+           suited the navy theme. */
+        "rounded-xl border border-ink/[0.09] bg-card/70 backdrop-blur-sm text-card-foreground shadow-[0_1px_0_rgb(var(--ink)/0.04)_inset,0_16px_36px_-24px_rgb(7_10_26/0.12)]",
         className
       )}
       {...props}

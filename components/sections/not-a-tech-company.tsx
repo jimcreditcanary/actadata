@@ -38,7 +38,7 @@ const workbooks = [
  */
 export function NotATechCompany({ compact = false }: { compact?: boolean }) {
   return (
-    <section id="not-a-tech-company" className="relative py-16 md:py-20 border-t border-white/[0.04]">
+    <section id="not-a-tech-company" className="relative py-16 md:py-20 border-t border-ink/[0.04]">
       <div className="container">
         <div className="max-w-4xl">
           {/* Dropped on the home page (compact) to break the every-section eyebrow
@@ -73,7 +73,7 @@ export function NotATechCompany({ compact = false }: { compact?: boolean }) {
           {/* Eight separate cards stacked to 2,670px on a phone. As rows inside
               one container it is a folder listing, which is both tighter and a
               better metaphor. */}
-          <div className="mt-5 rounded-2xl border border-white/[0.07] bg-navy-100/40 divide-y divide-white/[0.05]">
+          <div className="mt-5 rounded-2xl border border-ink/[0.07] bg-surface-100/40 divide-y divide-ink/[0.05]">
             {(compact ? workbooks.slice(0, 4) : workbooks).map(w => (
               <div
                 key={w.file}

@@ -26,7 +26,7 @@ export function CopyEmail({ email }: { email: string }) {
       type="button"
       onClick={copy}
       aria-label={`Copy ${email} to clipboard`}
-      className="group inline-flex items-center gap-2 rounded-lg border border-white/[0.08] bg-card/50 px-4 py-2.5 text-sm text-muted-foreground transition-colors hover:border-electric/30 hover:text-foreground"
+      className="group inline-flex items-center gap-2 rounded-lg border border-ink/[0.08] bg-card/50 px-4 py-2.5 text-sm text-muted-foreground transition-colors hover:border-electric/30 hover:text-foreground"
     >
       <span className="select-all font-medium text-foreground">{email}</span>
       {copied ? (

@@ -102,7 +102,7 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
       </PageHeader>
 
       {/* The metrics this sector argues about */}
-      <section className="py-12 md:py-16 border-b border-white/[0.04]">
+      <section className="py-12 md:py-16 border-b border-ink/[0.04]">
         <div className="container">
           <Eyebrow as="h2" className="mb-5">The numbers that matter here</Eyebrow>
           <div className="flex flex-wrap gap-2.5">
@@ -128,7 +128,7 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
             {sector.systems.map(sys => (
               <span
                 key={sys}
-                className="rounded-lg border border-white/[0.12] bg-white/[0.03] px-3.5 py-2 text-sm text-muted-foreground"
+                className="rounded-lg border border-ink/[0.12] bg-ink/[0.03] px-3.5 py-2 text-sm text-muted-foreground"
               >
                 {sys}
               </span>
@@ -191,7 +191,7 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
 
       {/* Sector-specific narrative - written per sector, so each page carries
           real depth and unique language rather than the shared wrapper. */}
-      <section className="py-14 md:py-16 border-t border-white/[0.04]">
+      <section className="py-14 md:py-16 border-t border-ink/[0.04]">
         <div className="container">
           <div className="max-w-3xl">
             <h2 className="font-display text-3xl md:text-4xl tracking-tight leading-[1.1]">
@@ -220,10 +220,10 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
 
       {/* Sector-specific Q&A. Matches the FAQPage schema above exactly - Google
           requires FAQ markup to be visible on the page it describes. */}
-      <section className="py-14 md:py-16 border-t border-white/[0.04]">
+      <section className="py-14 md:py-16 border-t border-ink/[0.04]">
         <div className="container">
           <Eyebrow as="h2" accent className="mb-8">Common questions</Eyebrow>
-          <div className="max-w-3xl divide-y divide-white/[0.06]">
+          <div className="max-w-3xl divide-y divide-ink/[0.06]">
             {sectorFaqs(sector).map(f => (
               <div key={f.q} className="py-6 first:pt-0">
                 <h3 className="text-lg font-semibold tracking-tight leading-snug">{f.q}</h3>
@@ -235,7 +235,7 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
       </section>
 
       {/* Cross-links, so a landing page is a route into the site rather than a dead end */}
-      <section className="py-14 md:py-16 border-t border-white/[0.04]">
+      <section className="py-14 md:py-16 border-t border-ink/[0.04]">
         <div className="container">
           <Eyebrow as="h2" className="mb-6">Other sectors</Eyebrow>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -243,7 +243,7 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
               <Link
                 key={s.slug}
                 href={`/sectors/${s.slug}`}
-                className="group rounded-xl border border-white/[0.07] bg-navy-100/40 p-5 transition-colors hover:border-electric/30"
+                className="group rounded-xl border border-ink/[0.07] bg-surface-100/40 p-5 transition-colors hover:border-electric/30"
               >
                 <div className="text-sm font-semibold tracking-tight group-hover:text-electric transition-colors">
                   {s.label}

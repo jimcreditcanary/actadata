@@ -70,7 +70,7 @@ export default function CaseStudiesPage() {
       {downloads.length > 0 && (
         <section className="pb-14 md:pb-16">
           <div className="container">
-            <div className="max-w-3xl rounded-2xl border border-white/[0.08] bg-card/50 p-7 md:p-8">
+            <div className="max-w-3xl rounded-2xl border border-ink/[0.08] bg-card/50 p-7 md:p-8">
               <h2 className="font-display text-2xl tracking-tight">Take one with you</h2>
               <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed">
                 Each study is also a single page you can forward to whoever else needs to see it.

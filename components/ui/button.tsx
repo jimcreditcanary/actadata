@@ -12,12 +12,15 @@ const buttonVariants = cva(
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
         /* border-input (rgb(32,39,60)) disappears against the hero's purple glow - 
            on a phone the secondary CTA read as a half-drawn box. */
-        outline: "border border-white/[0.16] bg-transparent hover:bg-accent hover:text-accent-foreground hover:border-white/25",
+        outline: "border border-ink/[0.16] bg-transparent hover:bg-accent hover:text-accent-foreground hover:border-ink/25",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        /* White text on #7C3AED is 5.7:1; on navy bands the theme flips to
+           navy text on #A855F7, as before. Hover goes DARKER on light (the
+           lighter violet fails contrast with white text) and lighter in a band. */
         electric:
-          "bg-electric text-navy hover:bg-electric-glow shadow-[0_0_30px_rgba(168,85,247,0.35)]",
+          "bg-electric text-primary-foreground hover:bg-electric-hover shadow-[0_10px_30px_-10px_rgb(var(--electric)/0.55)]",
       },
       size: {
         default: "h-10 px-4 py-2",

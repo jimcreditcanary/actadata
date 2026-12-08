@@ -40,7 +40,7 @@ export function PostCards({
           <Link
             key={p.slug}
             href={`/blog/${p.slug}`}
-            className={`group ${display} flex-col rounded-2xl border border-white/[0.08] bg-card/50 p-6 md:p-7 transition-colors hover:border-electric/30`}
+            className={`group ${display} flex-col rounded-2xl border border-ink/[0.08] bg-card/50 p-6 md:p-7 transition-colors hover:border-electric/30`}
           >
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
               <span className="text-electric">{KIND_LABEL[p.kind]}</span>
@@ -100,7 +100,7 @@ export function PostSection({
   if (posts.length === 0) return null;
 
   return (
-    <section className="relative py-16 md:py-20 border-t border-white/[0.04]">
+    <section className="relative py-16 md:py-20 border-t border-ink/[0.04]">
       <div className="container">
         <div className="max-w-3xl">
           <Eyebrow className="mb-5">{heading}</Eyebrow>

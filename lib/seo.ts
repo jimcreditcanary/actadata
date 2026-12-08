@@ -44,8 +44,8 @@ export const organisation = {
   logo: { "@type": "ImageObject", url: `${SITE}/opengraph-image`, width: 1200, height: 630 },
   image: `${SITE}/opengraph-image`,
   description:
-    "Acta Data builds the operational data layer that AI needs - event history in Google BigQuery, reporting people actually open, and Claude wired in for safe self-service analytics. Live in weeks, handed over inside a year.",
-  slogan: "The data layer AI needs.",
+    "Acta Data delivers data and AI transformation for businesses without a data team: the operational data layer AI needs, in Google BigQuery in the client's own cloud, reporting people actually open, Claude wired in for safe self-service analytics, and agents working the exceptions. Live in weeks, handed over inside a year.",
+  slogan: "Your data and AI transformation. Built, handed over, done.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Chester House, Lloyd Drive, Cheshire Oaks Business Park",
@@ -347,7 +347,7 @@ export const howItWorks = {
   "@id": `${SITE}/how-it-works#howto`,
   name: "How Acta Data builds your operational data layer",
   description:
-    "Clean, model, alert, act: how Acta Data takes every system you own into one place in Google BigQuery, then puts reporting, exceptions and agents on top of it.",
+    "Clean, model, alert, act, hand over: how Acta Data takes every system you own into one place in Google BigQuery, puts reporting, exceptions and agents on top of it, and hands it to your team.",
   totalTime: "P12M",
   supply: { "@type": "HowToSupply", name: "Read access to your source systems, with personal data excluded" },
   step: [
@@ -379,6 +379,13 @@ export const howItWorks = {
       text: "Agents work the exception off the back of it - chasing, flagging and routing - rather than just noticing it, keeping your people on the decisions.",
       url: `${SITE}/how-it-works#timeline`,
     },
+    {
+      "@type": "HowToStep",
+      position: 5,
+      name: "Hand over",
+      text: "A structured handover: everything Terraformed and documented, and your team trained to query, change and own it - the tools, the code and the reasoning.",
+      url: `${SITE}/how-it-works#timeline`,
+    },
   ],
 };
 
@@ -396,4 +403,28 @@ export const breadcrumbs = (trail: { name: string; path: string }[]) => ({
     name: c.name,
     item: `${SITE}${c.path}`,
   })),
+});
+
+/**
+ * The questions the home page answers, picked from `faqs` BY QUESTION so the
+ * wording can never drift from /faq. If one is renamed in `faqs` this throws at
+ * build time rather than silently dropping it from home.
+ *
+ * Home renders these without FAQPage markup: the schema lives on /faq, which
+ * shows all of them. (Schema must be a subset of what is visible, so the full
+ * list cannot be marked up on a page that shows six.)
+ */
+const HOME_FAQ_QUESTIONS = [
+  "What does Acta Data actually do?",
+  "Does this replace our data team?",
+  "Do we own the environment and the data?",
+  "How long before we see something?",
+  "What happens to personal data?",
+  "How much does it cost?",
+];
+
+export const homeFaqs = HOME_FAQ_QUESTIONS.map(q => {
+  const f = faqs.find(x => x.q === q);
+  if (!f) throw new Error(`homeFaqs: "${q}" is not in faqs (lib/seo.ts)`);
+  return f;
 });

@@ -33,7 +33,7 @@ function status(progress: number, pace: number) {
 
 export function SummaryOkrs({ okrs }: { okrs: Okr[] }) {
   return (
-    <div className="rounded-xl border border-white/[0.06] bg-navy-100/40 p-5">
+    <div className="rounded-xl border border-ink/[0.06] bg-surface-100/40 p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <div>
           <div className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
@@ -52,7 +52,7 @@ export function SummaryOkrs({ okrs }: { okrs: Okr[] }) {
             <span className="h-2 w-2 rounded-full" style={{ background: RED }} /> Behind
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-3 w-px bg-white/45" /> Pace
+            <span className="h-3 w-px bg-ink/45" /> Pace
           </span>
         </div>
       </div>
@@ -79,14 +79,14 @@ export function SummaryOkrs({ okrs }: { okrs: Okr[] }) {
               </div>
 
               {/* Track, fill, and the pace marker */}
-              <div className="relative mt-2.5 h-2 rounded-full bg-white/[0.07]">
+              <div className="relative mt-2.5 h-2 rounded-full bg-ink/[0.07]">
                 <div
                   className="absolute inset-y-0 left-0 rounded-full"
                   style={{ width: `${o.progress}%`, background: st.colour, opacity: 0.85 }}
                 />
                 <div
                   aria-hidden
-                  className="absolute -top-1 bottom-[-4px] w-px bg-white/50"
+                  className="absolute -top-1 bottom-[-4px] w-px bg-ink/50"
                   style={{ left: `${o.pace}%` }}
                 />
               </div>

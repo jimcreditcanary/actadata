@@ -44,24 +44,51 @@ const config: Config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        /* ------------------------------------------------------------------
+           THEME-AWARE TOKENS (Dec 2026 light rebuild).
+
+           The site is light by default, with navy "bands" for emphasis: any
+           element with class `dark` re-scopes every variable below (see
+           app/globals.css), so a component renders correctly on white or on
+           navy without knowing which it is on. Never hard-code `white/…` or
+           a navy hex for a border or fill - use these:
+
+             ink      the overlay colour: navy on light, white in a band.
+                      `border-ink/[0.08]` is a hairline on either.
+             surface  card fills: near-white tints on light, the old navy
+                      tints in a band (`bg-surface-100/40` etc).
+             electric violet accent: #7C3AED on light (#A855F7 fails
+                      contrast on white), #A855F7 in a band.
+             sky      lavender partner for electric gradients.
+             navy     the FIXED brand navy, for the few places that must be
+                      navy whatever the theme (bands, share cards).
+           ------------------------------------------------------------------ */
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        surface: {
+          DEFAULT: "rgb(var(--surface) / <alpha-value>)",
+          50: "rgb(var(--surface-50) / <alpha-value>)",
+          100: "rgb(var(--surface-100) / <alpha-value>)",
+          200: "rgb(var(--surface-200) / <alpha-value>)",
+          300: "rgb(var(--surface-300) / <alpha-value>)",
+          400: "rgb(var(--surface-400) / <alpha-value>)",
+        },
         navy: {
-          DEFAULT: "#070A1A",     /* slight purple-warm shift */
+          DEFAULT: "#070A1A",
           50: "#0C1428",
           100: "#121C36",
           200: "#1A2544",
           300: "#243054",
           400: "#324166",
         },
-        /* Brand accents — names retained for legacy class references.
-           Palette pivoted from blue to PURPLE tones in 2026-04. */
-        electric: {              /* primary accent (violet) */
-          DEFAULT: "#A855F7",
-          dim:     "#7C3AED",
-          glow:    "#C084FC",
+        electric: {
+          DEFAULT: "rgb(var(--electric) / <alpha-value>)",
+          dim: "rgb(var(--electric-dim) / <alpha-value>)",
+          glow: "rgb(var(--electric-glow) / <alpha-value>)",
+          hover: "rgb(var(--electric-hover) / <alpha-value>)",
         },
-        sky: {                    /* secondary accent (lavender), pairs with electric for gradients */
-          DEFAULT: "#A78BFA",
-          soft:    "#C4B5FD",
+        sky: {
+          DEFAULT: "rgb(var(--sky) / <alpha-value>)",
+          soft: "rgb(var(--sky-soft) / <alpha-value>)",
         },
       },
       borderRadius: {
@@ -76,9 +103,9 @@ const config: Config = {
       },
       backgroundImage: {
         "grid-fade":
-          "radial-gradient(ellipse at top, rgba(168,85,247,.10), transparent 60%)",
+          "radial-gradient(ellipse at top, rgb(var(--electric) / .10), transparent 60%)",
         "scan":
-          "linear-gradient(180deg, rgba(168,85,247,0) 0%, rgba(168,85,247,.04) 50%, rgba(168,85,247,0) 100%)",
+          "linear-gradient(180deg, rgb(var(--electric) / 0) 0%, rgb(var(--electric) / .04) 50%, rgb(var(--electric) / 0) 100%)",
       },
     },
   },

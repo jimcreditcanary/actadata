@@ -26,7 +26,8 @@ import {
  * and do it yourself - so it gets a dashed frame that reads as detachable rather
  * than as the cheap seat in a subscription ladder.
  */
-const plans = [
+/** Exported so the home page's engagement cards read the same features. */
+export const plans = [
   {
     name: "Discovery",
     audience: "Value stream map + AI readiness",
@@ -102,7 +103,7 @@ const plans = [
 
 export function Pricing() {
   return (
-    <section id="pricing" className="relative py-16 md:py-20 border-t border-white/[0.04]">
+    <section id="pricing" className="relative py-16 md:py-20 border-t border-ink/[0.04]">
       <div className="container">
         <div className="max-w-3xl">
           <Eyebrow className="mb-5">Pricing</Eyebrow>
@@ -140,14 +141,14 @@ export function Pricing() {
                   p.featured
                     ? "border border-electric/30 bg-gradient-to-b from-electric/[0.07] to-transparent glow-ring"
                     : p.diy
-                      ? "border border-dashed border-white/[0.18] bg-navy-100/30"
-                      : "border border-white/[0.08] bg-card/50"
+                      ? "border border-dashed border-ink/[0.18] bg-surface-100/30"
+                      : "border border-ink/[0.08] bg-card/50"
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
                   <Eyebrow accent={p.featured}>{p.name}</Eyebrow>
                   {p.diy && (
-                    <span className="shrink-0 rounded-md border border-white/[0.18] px-1.5 py-0.5 text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
+                    <span className="shrink-0 rounded-md border border-ink/[0.18] px-1.5 py-0.5 text-[10px] uppercase tracking-[0.16em] text-muted-foreground">
                       DIY
                     </span>
                   )}
@@ -183,15 +184,15 @@ export function Pricing() {
 
                 {/* mt-auto pins this and the CTA to the bottom, so the fit and
                     boundary line up across cards whatever the feature list does. */}
-                <dl className="mt-auto pt-7 space-y-2 text-xs border-t border-white/[0.06]">
+                <dl className="mt-auto pt-7 space-y-2 text-xs border-t border-ink/[0.06]">
                   <div className="flex gap-2.5">
-                    <dt className="w-[52px] shrink-0 uppercase tracking-[0.14em] text-muted-foreground/70">
+                    <dt className="w-[52px] shrink-0 uppercase tracking-[0.14em] text-muted-foreground">
                       Fits
                     </dt>
                     <dd className="text-foreground/80">{p.fit}</dd>
                   </div>
                   <div className="flex gap-2.5">
-                    <dt className="w-[52px] shrink-0 uppercase tracking-[0.14em] text-muted-foreground/70">
+                    <dt className="w-[52px] shrink-0 uppercase tracking-[0.14em] text-muted-foreground">
                       Covers
                     </dt>
                     <dd className="text-muted-foreground leading-relaxed">{p.bound}</dd>
@@ -210,7 +211,7 @@ export function Pricing() {
 
         {/* The DIY promise, said out loud. A discovery engagement that quietly
             assumes you will buy the build is a sales tactic; this one does not. */}
-        <div className="mt-5 rounded-2xl border border-dashed border-white/[0.18] bg-navy-100/30 p-7 md:p-9">
+        <div className="mt-5 rounded-2xl border border-dashed border-ink/[0.18] bg-surface-100/30 p-7 md:p-9">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-start">
             <div>
               <Eyebrow className="mb-4">Do it yourself</Eyebrow>
@@ -241,7 +242,7 @@ export function Pricing() {
 
         {/* After the build - deliberately open. Nobody signs a 12-month build
             without knowing what month 13 looks like. */}
-        <div className="mt-5 rounded-2xl border border-white/[0.06] bg-card/40 backdrop-blur p-7 md:p-9">
+        <div className="mt-5 rounded-2xl border border-ink/[0.06] bg-card/40 backdrop-blur p-7 md:p-9">
           <div className="max-w-3xl">
             <Eyebrow className="mb-4">After 12 months</Eyebrow>
             <h3 className="text-2xl md:text-3xl font-semibold tracking-tight leading-tight">
@@ -284,7 +285,7 @@ export function Pricing() {
                 className={`rounded-xl p-5 ${
                   o.featured
                     ? "border border-electric/30 bg-electric/[0.06]"
-                    : "border border-white/[0.06] bg-navy-100/50"
+                    : "border border-ink/[0.06] bg-surface-100/50"
                 }`}
               >
                 <div

@@ -20,14 +20,15 @@ import { summaryExamples } from "@/lib/summary-examples";
  */
 
 /**
- * The demo lives on the home page only. It used to take a `showPipelineHealth`
+ * The demo lives on /what-we-build only (it moved off home in the Dec 2026
+ * rebuild; home's hero has a miniature instead). It used to take a `showPipelineHealth`
  * flag for /how-it-works, but carrying a second copy of a 3,637px block made that
  * page the longest on the site while saying nothing home had not said - so the
  * pipeline grid moved to its own section there instead.
  */
 export function SummaryPageDemo() {
   return (
-    <section id="summary" className="relative py-16 md:py-20 border-t border-white/[0.04]">
+    <section id="summary" className="relative py-16 md:py-20 border-t border-ink/[0.04]">
       <div className="container">
         <div className="max-w-3xl">
           <Eyebrow accent className="mb-5">The Summary Page</Eyebrow>
@@ -52,8 +53,11 @@ export function SummaryPageDemo() {
 
             {summaryExamples.map(v => (
               <TabsContent key={v.id} value={v.id}>
-                <div className="rounded-2xl border border-white/[0.06] bg-card/40 backdrop-blur p-5 md:p-6">
-                  <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-white/[0.06]">
+                {/* A navy `band` panel: the demo is a product screen, and its RAG
+                    colours are tuned for navy - on white the greens and ambers
+                    fail contrast. Same treatment as the flow diagram. */}
+                <div className="band rounded-2xl border border-ink/[0.06] p-5 md:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-ink/[0.06]">
                     <div className="flex flex-wrap items-center gap-3">
                       <div className="text-sm text-foreground/90 font-medium">
                         {v.label} · Summary Page

@@ -19,8 +19,8 @@ export function PageHeader({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="relative isolate overflow-hidden border-b border-white/[0.04]">
-      <div className="absolute inset-0 bg-gradient-to-b from-navy-100 via-navy to-navy pointer-events-none" />
+    <section className="relative isolate overflow-hidden border-b border-ink/[0.04]">
+      <div className="absolute inset-0 bg-gradient-to-b from-surface-100 via-background to-background pointer-events-none" />
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-[-30%] left-[8%] h-[420px] w-[420px] rounded-full bg-electric/20 blur-[130px] mix-blend-screen" />
         <div className="absolute top-[-20%] right-[-4%] h-[360px] w-[360px] rounded-full bg-sky/20 blur-[140px] mix-blend-screen" />

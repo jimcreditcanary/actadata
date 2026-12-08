@@ -1,3 +1,5 @@
+import { drawnStages } from "@/lib/stages";
+
 /**
  * The whole proposition in one picture.
  *
@@ -379,8 +381,10 @@ function BackGrid() {
 export function FlowDiagram() {
   return (
     <div>
-      {/* Desktop diagram */}
-      <div className="hidden md:block overflow-x-auto">
+      {/* Desktop diagram. Drawn for navy - glowing cells only read on a dark
+          ground - so on the light site it sits in its own navy panel (`band`)
+          rather than being recoloured cell by cell. */}
+      <div className="band hidden md:block overflow-x-auto rounded-2xl border border-ink/[0.06] p-4 lg:p-6">
         <svg
           viewBox={`0 0 ${VB_W} ${VB_H}`}
           className="w-full min-w-[900px]"
@@ -605,39 +609,15 @@ export function FlowDiagram() {
         the captions are supposed to sit quietly underneath it.
       */}
       <div className="mt-7 grid grid-cols-1 gap-3 md:gap-5 flow-captions">
-        {[
-          {
-            n: "01",
-            label: "Clean",
-            d: "Every system in, deduplicated and reconciled.",
-            key: "pii" as const,
-            keyText: "Personal data obscured at ingest",
-          },
-          {
-            n: "02",
-            label: "Model",
-            d: "Recorded once in BigQuery and never rewritten - every activity with its cost, revenue, conversion and time.",
-          },
-          {
-            n: "03",
-            label: "Alert",
-            d: "A conscious, real-time view of the business, focused on the next best action.",
-            key: "amber" as const,
-            keyText: "The one thing that needs you now",
-          },
-          {
-            n: "04",
-            label: "Act",
-            d: "Agents work the exception off the back of it, rather than just noticing it.",
-          },
-        ].map(s => (
+        {/* Copy lives in lib/stages.ts, shared with the home page's 5-step strip. */}
+        {drawnStages.map(s => (
           <div
             key={s.n}
-            className="rounded-xl border border-white/[0.07] bg-navy-100/40 p-4 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:text-center"
+            className="rounded-xl border border-ink/[0.07] bg-surface-100/40 p-4 md:rounded-none md:border-0 md:bg-transparent md:p-0 md:text-center"
           >
             {/* Mobile-only heading - the SVG label carries it on desktop. */}
             <div className="md:hidden flex items-baseline gap-2.5">
-              <span className="font-display text-sm tabular-nums text-electric/45">{s.n}</span>
+              <span className="font-display text-sm tabular-nums text-electric">{s.n}</span>
               <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-electric">
                 {s.label}
               </span>
@@ -647,7 +627,7 @@ export function FlowDiagram() {
             </p>
 
             {s.key && (
-              <p className="mt-3 inline-flex items-center gap-2 rounded-lg border border-white/[0.07] bg-navy/70 px-2.5 py-1.5 text-xs text-muted-foreground md:mt-3 md:flex md:justify-center md:rounded-none md:border-0 md:bg-transparent md:px-0 md:py-0">
+              <p className="mt-3 inline-flex items-center gap-2 rounded-lg border border-ink/[0.07] bg-background/70 px-2.5 py-1.5 text-xs text-muted-foreground md:mt-3 md:flex md:justify-center md:rounded-none md:border-0 md:bg-transparent md:px-0 md:py-0">
                 {s.key === "pii" ? (
                   <svg width="11" height="11" aria-hidden className="shrink-0">
                     <rect

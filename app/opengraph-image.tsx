@@ -11,15 +11,16 @@ import { OgCard, OG_SIZE, ogFonts } from "@/components/og-card";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 export const alt =
-  "Acta Data - The data layer AI needs. Timely data, one source, agents that act, all on Google.";
+  "Acta Data - Your data and AI transformation. Built, handed over, done.";
 
 export default function OpengraphImage() {
   return new ImageResponse(
     (
       <OgCard
-        lines={["The data layer", "AI needs."]}
-        sub="Timely data, one source, agents that act - all on Google."
-        chips={["Google BigQuery", "shadcn", "Claude", "Live in weeks"]}
+        lines={["Your data and AI", "transformation.", "Handed over."]}
+        titleSize={72}
+        sub="One trusted data layer in your own Google Cloud, and agents on top."
+        chips={["Google BigQuery", "Claude", "Your own cloud", "Live in weeks"]}
       />
     ),
     { ...size, fonts: ogFonts() }

@@ -86,7 +86,7 @@ function Row({ names, reverse }: { names: string[]; reverse?: boolean }) {
           return (
             <span
               key={`${name}-${i}`}
-              className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[15px] font-semibold tracking-[0.06em] text-foreground/45 transition-colors hover:text-foreground/80"
+              className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[15px] font-semibold tracking-[0.06em] text-foreground/60 transition-colors hover:text-foreground/85"
             >
               {mark && (
                 <svg

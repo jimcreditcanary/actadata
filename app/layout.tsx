@@ -22,11 +22,11 @@ export const metadata: Metadata = {
     /* Kept under ~60 characters so it renders in full in the SERP rather than
        truncating - the fuller "Built, handed over, done." line lives in the OG
        and Twitter titles below, where length is not clipped. */
-    default: "Acta Data - The data layer AI needs, built and handed over",
+    default: "Data and AI transformation, handed over | Acta Data",
     template: "%s | Acta Data",
   },
   description:
-    "Acta Data builds the operational data layer AI needs - event history in BigQuery, reporting people open, and Claude for self-service. Live in weeks, not years.",
+    "Data and AI transformation for businesses without a data team: one trusted data layer in your own Google Cloud, a live view of the business, and agents.",
   metadataBase: new URL("https://www.actadata.co.uk"),
   alternates: { canonical: "/" },
   icons: {
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
   },
   openGraph: {
-    title: "Acta Data - The data layer AI needs. Built, handed over, done.",
+    title: "Acta Data - Your data and AI transformation. Built, handed over, done.",
     description:
-      "Timely data, recorded once and never rewritten, in a single source AI can work with. All on Google, in your own secure, scalable environment.",
+      "One trusted data layer in your own Google Cloud, one live view of the business, and agents working the exceptions. Then we hand it over.",
     url: "/",
     siteName: "Acta Data",
     locale: "en_GB",
@@ -65,9 +65,9 @@ export const metadata: Metadata = {
   category: "Data and AI consultancy",
   twitter: {
     card: "summary_large_image",
-    title: "Acta Data - The data layer AI needs. Built, handed over, done.",
+    title: "Acta Data - Your data and AI transformation. Built, handed over, done.",
     description:
-      "Timely data, recorded once and never rewritten, in a single source AI can work with. All on Google, in your own secure, scalable environment.",
+      "One trusted data layer in your own Google Cloud, one live view of the business, and agents working the exceptions. Then we hand it over.",
   },
 };
 
@@ -75,7 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en-GB"
-      className={`${GeistSans.variable} ${GeistMono.variable} ${archivoBlack.variable} dark`}
+      className={`${GeistSans.variable} ${GeistMono.variable} ${archivoBlack.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-dvh bg-background font-sans">

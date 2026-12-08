@@ -12,12 +12,13 @@ import { EngagementTimeline } from "@/components/sections/engagement-timeline";
 import { Testimonial } from "@/components/sections/testimonial";
 import { ContactFooter } from "@/components/sections/contact-footer";
 import { JsonLd } from "@/components/json-ld";
+import { stages } from "@/lib/stages";
 import { graph, howItWorks } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "How it works: a BigQuery data layer in weeks",
   description:
-    "Clean, model, alert, act. How we take every system you own into one place, then put reporting, exceptions and agents on top of it.",
+    "Clean, model, alert, act, hand over. Every system you own in one place, reporting and agents on top, then handed to your team to run.",
   alternates: { canonical: "/how-it-works" },
 };
 
@@ -28,8 +29,8 @@ export default function HowItWorksPage() {
       <JsonLd data={graph(howItWorks)} />
       <PageHeader
         eyebrow="How it works"
-        title="Clean. Model. Alert."
-        accent="Act."
+        title="Clean. Model. Alert. Act."
+        accent="Hand over."
         lede="We are an operations business, not a dashboard business. We map how value moves through your company end to end, record the cost, revenue, conversion and time of every activity along it, and then show you where effort returns most."
       >
         <div className="flex flex-wrap gap-3">
@@ -47,6 +48,21 @@ export default function HowItWorksPage() {
       <section className="py-14 md:py-16">
         <div className="container">
           <FlowDiagram />
+          {/* The diagram draws four stages; the fifth is not a machine, it is
+              your team owning the machine - so it sits under the picture as a
+              line of its own rather than as a fifth column in the drawing. */}
+          {stages.slice(4).map(s => (
+            <div
+              key={s.n}
+              className="mt-5 flex flex-col gap-2 rounded-xl border border-electric/25 bg-electric/[0.05] px-5 py-4 md:flex-row md:items-center md:gap-5"
+            >
+              <span className="flex items-baseline gap-2.5 shrink-0">
+                <span className="font-display text-sm tabular-nums text-electric">{s.n}</span>
+                <span className="text-[11px] font-medium uppercase tracking-[0.2em] text-electric">{s.label}</span>
+              </span>
+              <p className="text-sm text-muted-foreground leading-relaxed">{s.d}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -58,7 +74,7 @@ export default function HowItWorksPage() {
           than asserting it: one cell per source per day. It came off the Summary
           demo when that moved to home only, and it belongs here anyway - this is
           the page where the plumbing is the subject. */}
-      <section className="py-14 md:py-16 border-t border-white/[0.04]">
+      <section className="py-14 md:py-16 border-t border-ink/[0.04]">
         <div className="container">
           <PipelineGrid />
         </div>

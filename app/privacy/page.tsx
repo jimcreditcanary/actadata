@@ -153,7 +153,7 @@ export default function PrivacyPage() {
             </p>
           </Section>
 
-          <div className="mt-14 pt-8 border-t border-white/[0.06]">
+          <div className="mt-14 pt-8 border-t border-ink/[0.06]">
             <Link href="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">
               ← Back to actadata.co.uk
             </Link>

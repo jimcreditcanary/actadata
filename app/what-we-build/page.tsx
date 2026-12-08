@@ -5,6 +5,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { WhatWeBuild } from "@/components/sections/what-we-build";
 import { SecondBrain } from "@/components/sections/second-brain";
+import { SummaryPageDemo } from "@/components/sections/summary-page-demo";
 import { DataProtection } from "@/components/sections/data-protection";
 import { EngagementModels } from "@/components/sections/engagement-models";
 import { Testimonial } from "@/components/sections/testimonial";
@@ -38,6 +39,10 @@ export default function WhatWeBuildPage() {
       </PageHeader>
 
       <WhatWeBuild />
+      {/* The full Summary Page demo moved here from home in the Dec 2026
+          rebuild - home carries a miniature in its hero, and this is the page
+          where the product is the subject. */}
+      <SummaryPageDemo />
       <SecondBrain />
       {/* Straight after the AI layer, because that is exactly what the quote is
           about - the client running their own queries rather than asking us. */}

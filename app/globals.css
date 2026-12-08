@@ -3,7 +3,60 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
+  /* LIGHT is the default (Dec 2026 rebuild). Navy survives as emphasis bands:
+     put `dark` on any element and everything inside it re-themes, because
+     every token below is redefined under `.dark`. Contrast on white was
+     checked for each text token: foreground 19:1, muted-foreground 6.6:1,
+     electric (#7C3AED) 5.7:1, hero-eyebrow 7.4:1.
+     `.light` re-applies this palette inside a band - e.g. a white card on navy. */
+  :root,
+  .light {
+    --background: 0 0% 100%;
+    --foreground: 232 58% 7%;
+    --card: 0 0% 100%;
+    --card-foreground: 232 58% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 232 58% 7%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 24% 96%;
+    --secondary-foreground: 232 58% 7%;
+    --muted: 240 24% 96%;
+    --muted-foreground: 230 11% 38%;
+    --accent: 262 83% 58%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 232 16% 89%;
+    --input: 232 14% 80%;
+    --ring: 262 83% 58%;
+    --radius: 0.85rem;
+    --hero-eyebrow: 262 45% 42%;
+
+    /* RGB triplets for the theme-aware Tailwind colours (tailwind.config.ts). */
+    --ink: 7 10 26;
+    --surface: 255 255 255;
+    --surface-50: 250 250 253;
+    --surface-100: 243 242 250;
+    --surface-200: 236 234 246;
+    --surface-300: 226 223 240;
+    --surface-400: 208 204 228;
+    --electric: 124 58 237;
+    --electric-dim: 109 40 217;
+    --electric-glow: 139 92 246;
+    --electric-hover: 109 40 217;
+    --sky: 139 92 246;
+    --sky-soft: 167 139 250;
+    --glow-alpha: .10;
+    /* The wordmark: solid navy on white, the original 50% white on navy. */
+    --logo: 7 10 26;
+    --logo-opacity: 1;
+  }
+
+  /* The original dark palette, unchanged - now scoped to navy bands. */
+  .dark,
+  .band {
+    color-scheme: dark;
     --background: 230 50% 6%;
     --foreground: 213 35% 92%;
     --card: 225 45% 10%;
@@ -23,14 +76,40 @@
     --border: 225 30% 18%;
     --input: 225 30% 18%;
     --ring: 270 91% 65%;
-    --radius: 0.85rem;
-    /* Hero eyebrow — deliberately lighter and cooler than --muted-foreground
-       so it registers as copy rather than chrome. #a8a1d0 equivalent. */
     --hero-eyebrow: 249 33% 72%;
+
+    --ink: 255 255 255;
+    --surface: 7 10 26;
+    --surface-50: 12 20 40;
+    --surface-100: 18 28 54;
+    --surface-200: 26 37 68;
+    --surface-300: 36 48 84;
+    --surface-400: 50 65 102;
+    --electric: 168 85 247;
+    --electric-dim: 124 58 237;
+    --electric-glow: 192 132 252;
+    --electric-hover: 192 132 252;
+    --sky: 167 139 250;
+    --sky-soft: 196 181 253;
+    --glow-alpha: .18;
+    --logo: 255 255 255;
+    --logo-opacity: .5;
   }
+
+  /* A navy band: `<section className="band">`. Sets the dark scope AND paints
+     it, so a section only needs the one class. */
+  .band,
+  .light {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+  /* The site is light whatever the OS says; only bands are dark. Pinning
+     color-scheme keeps native controls, autofill and scrollbars matching. */
+  :root, .light { color-scheme: light; }
+  .band { color-scheme: dark; }
+
   * { @apply border-border; }
   html {
-    color-scheme: dark;
     scroll-behavior: smooth;
     /* Clears the 4rem fixed header so #anchor jumps don't land under it. */
     scroll-padding-top: 5.5rem;
@@ -41,12 +120,8 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-feature-settings: "cv11", "ss01";
-    background-image:
-      radial-gradient(900px 480px at 80% -10%, rgba(168,85,247,0.06), transparent 60%),
-      radial-gradient(900px 520px at 0% 35%, rgba(167,139,250,0.06), transparent 60%);
-    background-attachment: fixed;
   }
-  ::selection { background: hsl(var(--primary) / .35); color: white; }
+  ::selection { background: hsl(var(--primary) / .25); color: hsl(var(--foreground)); }
 
   /* Display headings: Archivo Black — heavy geometric display sans
      that mirrors the chunky ACTA DATA wordmark letterforms. */
@@ -61,16 +136,16 @@
 /* terminal grid (existing) */
 .bg-terminal-grid {
   background-image:
-    linear-gradient(to right, rgba(168,85,247,0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(168,85,247,0.06) 1px, transparent 1px);
-  background-size: 56px 56px;
+    linear-gradient(to right, rgb(var(--ink) / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(var(--ink) / 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .shimmer { position: relative; overflow: hidden; }
 .shimmer::after {
   content: "";
   position: absolute; inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(168,85,247,0.10) 50%, transparent 70%);
+  background: linear-gradient(110deg, transparent 30%, rgb(var(--electric) / 0.10) 50%, transparent 70%);
   transform: translateX(-100%);
   animation: shimmer 6s linear infinite;
 }
@@ -78,9 +153,9 @@
 
 .glow-ring {
   box-shadow:
-    0 0 0 1px rgba(168,85,247,0.30),
-    0 0 40px rgba(168,85,247,0.18),
-    inset 0 0 60px rgba(168,85,247,0.04);
+    0 0 0 1px rgb(var(--electric) / 0.30),
+    0 0 40px rgb(var(--electric) / var(--glow-alpha)),
+    inset 0 0 60px rgb(var(--electric) / 0.04);
 }
 
 /* Marquee for the logo strip */
@@ -163,6 +238,37 @@
   .flow-captions {
     grid-template-columns: 293fr 230fr 233.5fr 243.5fr;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Home hero (Dec 2026 rebuild): the Summary Page card's moving parts.
+   Transform/opacity only, so nothing can shift layout; all off under
+   prefers-reduced-motion (bottom of this block).
+--------------------------------------------------------------------------- */
+@keyframes hero-feed { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -50%, 0); } }
+@keyframes hero-bar  { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes hero-bob  { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -8px, 0); } }
+@keyframes hero-live { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes hero-track { from { left: -8%; } to { left: 100%; } }
+.hero-feed { animation: hero-feed 18s linear infinite; }
+.hero-feed-window {
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
+          mask-image: linear-gradient(180deg, transparent, #000 16%, #000 84%, transparent);
+}
+.hero-bar { transform-origin: left; animation: hero-bar 1.4s cubic-bezier(.2,.7,.2,1) both; }
+.hero-bob { animation: hero-bob 6s ease-in-out infinite; }
+.hero-bob-2 { animation: hero-bob 7.5s -2s ease-in-out infinite; }
+.hero-live { animation: hero-live 1.6s ease-in-out infinite; }
+.hero-mask {
+  -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 15%, transparent 70%);
+          mask-image: radial-gradient(ellipse at 70% 30%, #000 15%, transparent 70%);
+}
+/* The 5-step programme strip: three dots run along the line above it. */
+.step-track > span { position: absolute; top: 0; height: 2px; width: 8%; animation: hero-track 5s linear infinite; }
+.step-track > span:nth-child(2) { animation-delay: -1.7s; }
+.step-track > span:nth-child(3) { animation-delay: -3.4s; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-feed, .hero-bar, .hero-bob, .hero-bob-2, .hero-live, .step-track > span { animation: none !important; }
 }
 
 /* Faint film grain — adds tactile depth to the hero. SVG noise inlined. */

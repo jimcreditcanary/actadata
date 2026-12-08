@@ -48,7 +48,7 @@ export function EngagementTimeline() {
   return (
     <section
       id="timeline"
-      className="relative py-16 md:py-20 border-t border-white/[0.04]"
+      className="relative py-16 md:py-20 border-t border-ink/[0.04]"
     >
       <div className="container">
         <div className="max-w-3xl">
@@ -65,12 +65,12 @@ export function EngagementTimeline() {
 
         {/* A single rule down the left with a node per stage - reads as a sequence
             on desktop and stacks without losing the thread on mobile. */}
-        <ol className="mt-14 relative border-l border-white/[0.08] space-y-11 pl-7 md:pl-9">
+        <ol className="mt-14 relative border-l border-ink/[0.08] space-y-11 pl-7 md:pl-9">
           {stages.map(s => (
             <li key={s.when} className="relative">
               <span
                 aria-hidden
-                className="absolute -left-[calc(1.75rem+4.5px)] md:-left-[calc(2.25rem+4.5px)] top-2 h-2 w-2 rounded-full bg-electric ring-4 ring-navy"
+                className="absolute -left-[calc(1.75rem+4.5px)] md:-left-[calc(2.25rem+4.5px)] top-2 h-2 w-2 rounded-full bg-electric ring-4 ring-background"
               />
               {/* The when-label moves into its own column at md, so the block
                   fills the container instead of hugging the left 40% of a
