@@ -106,6 +106,13 @@ export const wholeBusinessYearK = wholeBusinessMonthlyK * 12;
 export const maintenanceMonthlyK = 2;
 
 /**
+ * Coaching and advisory (Dec 2026): one flat day rate, whichever advisor the
+ * client is paired with. Pounds, not £k, because it is quoted as "£1,000 a day".
+ */
+export const advisoryDayRate = 1000;
+export const advisoryDayRateLabel = `£${advisoryDayRate.toLocaleString("en-GB")}`;
+
+/**
  * The senior data hire Foundations is measured against - the Data Lead line
  * above, fully loaded. Used for the "less than half a senior hire" claim, so
  * that claim can never drift from the salary table.

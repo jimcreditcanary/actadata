@@ -7,18 +7,20 @@ import { Pricing } from "@/components/sections/pricing";
 import { Problem } from "@/components/sections/problem";
 import { TestimonialCard } from "@/components/sections/testimonial";
 import { ContactFooter } from "@/components/sections/contact-footer";
+import { Advisory } from "@/components/sections/advisory";
 import {
   discoveryOneOffK,
   entryYearK,
   wholeBusinessYearK,
   headcountWord,
   inHouseTimeToFirstOutput,
+  advisoryDayRateLabel,
 } from "@/lib/economics";
 
 export const metadata: Metadata = {
   title: `Pricing: £${discoveryOneOffK}k for the map, £${entryYearK}k to solve an area`,
   description:
-    `Four tiers priced by scope: £${discoveryOneOffK}k for a Discovery map you own and can build from, £${entryYearK}k to solve one area, £${wholeBusinessYearK}k for the whole business. No lock-in.`,
+    `Four tiers priced by scope: £${discoveryOneOffK}k for a Discovery map you own and can build from, £${entryYearK}k to solve one area, £${wholeBusinessYearK}k for the whole business, or ${advisoryDayRateLabel} a day for coaching and advisory. No lock-in.`,
   alternates: { canonical: "/pricing" },
 };
 
@@ -62,6 +64,8 @@ export default function PricingPage() {
       <div id="tiers" className="scroll-mt-20">
         <Pricing />
       </div>
+      {/* The way in without a build: the advisor, by the day. */}
+      <Advisory />
       <ContactFooter />
     </>
   );

@@ -8,6 +8,8 @@ import {
   wholeBusinessMonthlyK,
   maintenanceMonthlyK,
   seniorHireLoadedK,
+  advisoryDayRate,
+  advisoryDayRateLabel,
 } from "@/lib/economics";
 import { sectors } from "@/lib/sectors";
 import { caseStudies } from "@/lib/posts";
@@ -255,6 +257,18 @@ export const service = {
           unitText: "per month",
         },
       },
+      {
+        "@type": "Offer",
+        name: "Coaching and advisory",
+        description:
+          "Booked by the day, without a build: the client is paired with the advisor whose background fits the problem - data and AI, technology, operations, marketing or product. One flat day rate whichever advisor it is.",
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          price: advisoryDayRate,
+          priceCurrency: "GBP",
+          unitText: "per day",
+        },
+      },
     ],
   },
 };
@@ -274,7 +288,7 @@ export const faqs: { q: string; a: string }[] = [
   },
   {
     q: "How much does it cost?",
-    a: `Four options, priced by how much of the business is in scope. Discovery is a £${discoveryOneOffK}k one-off: the value stream map, the AI readiness review, the watch-outs and a build plan you own and can hand to anyone - there is no obligation to use us afterwards - and if you do go ahead with a build, the whole £${discoveryOneOffK}k is credited against it. Solving one area, usually operations, is £${entryYearK}k a year, billed monthly at £${entryMonthlyK}k. Mapping the whole business, with safe PII-restricted self-service analytics through Claude, is £${wholeBusinessYearK}k a year at £${wholeBusinessMonthlyK}k a month. Enterprise adds autonomous agents and is priced against the outcome it delivers rather than from a list. After the twelve-month build you can walk away, or keep us on for £${maintenanceMonthlyK}k a month on a rolling monthly contract so nothing falls over. For scale, one area a year is less than half a fully-loaded senior data hire at around £${seniorHireLoadedK}k. Each tier covers a stated number of source systems and legal entities rather than a revenue band, because a large simple business is a cheaper build than a small complex one: Whole business covers ${tiers.wholeBusiness.bound.toLowerCase()}, and anything past that - group structures, several countries, more integration - is scoped as Enterprise.`,
+    a: `Four options, priced by how much of the business is in scope. Discovery is a £${discoveryOneOffK}k one-off: the value stream map, the AI readiness review, the watch-outs and a build plan you own and can hand to anyone - there is no obligation to use us afterwards - and if you do go ahead with a build, the whole £${discoveryOneOffK}k is credited against it. Solving one area, usually operations, is £${entryYearK}k a year, billed monthly at £${entryMonthlyK}k. Mapping the whole business, with safe PII-restricted self-service analytics through Claude, is £${wholeBusinessYearK}k a year at £${wholeBusinessMonthlyK}k a month. Enterprise adds autonomous agents and is priced against the outcome it delivers rather than from a list. After the twelve-month build you can walk away, or keep us on for £${maintenanceMonthlyK}k a month on a rolling monthly contract so nothing falls over. For scale, one area a year is less than half a fully-loaded senior data hire at around £${seniorHireLoadedK}k. Each tier covers a stated number of source systems and legal entities rather than a revenue band, because a large simple business is a cheaper build than a small complex one: Whole business covers ${tiers.wholeBusiness.bound.toLowerCase()}, and anything past that - group structures, several countries, more integration - is scoped as Enterprise. Separately, if you want the judgement without a build, coaching and advisory is a flat ${advisoryDayRateLabel} a day, and we pair you with the advisor whose background fits the problem.`,
   },
   {
     q: "We are a large or multi-entity group - which tier applies?",

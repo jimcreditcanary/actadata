@@ -8,6 +8,7 @@ import {
   wholeBusinessMonthlyK,
   wholeBusinessYearK,
   maintenanceMonthlyK,
+  advisoryDayRateLabel,
   seniorHireLoadedK,
 } from "@/lib/economics";
 
@@ -71,6 +72,7 @@ Priced by how much of the business is in scope, not by feature tier. For scale, 
 - **Whole business - £${wholeBusinessYearK}k per year (£${wholeBusinessMonthlyK}k per month).** Every value stream on one layer with one set of definitions, the full reporting suite including regulated reporting, plus safe PII-restricted self-service analytics through Claude.
 - **Enterprise - priced against the outcome delivered.** Adds autonomous agents running operational workflows.
 - **Maintenance - £${maintenanceMonthlyK}k per month**, optional, rolling, no notice period.
+- **Coaching and advisory - ${advisoryDayRateLabel} a day, flat.** Without a build: paired with the advisor whose background fits the problem (data and AI, technology, operations, marketing or product).
 
 ## Sectors - full detail
 
