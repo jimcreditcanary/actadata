@@ -20,15 +20,15 @@ export type Okr = {
 };
 
 /** Same RAG language as the scorecard above it, so one page speaks one dialect. */
-const GREEN = "#34D399";
-const AMBER = "#FCD34D";
-const RED = "#F87171";
+const GREEN = "#059669";
+const AMBER = "#D97706";
+const RED = "#DC2626";
 
 function status(progress: number, pace: number) {
   const delta = progress - pace;
-  if (delta >= -2) return { label: "On track", colour: GREEN, tone: "text-emerald-400" };
-  if (delta >= -12) return { label: "At risk", colour: AMBER, tone: "text-amber-300" };
-  return { label: "Behind", colour: RED, tone: "text-red-400" };
+  if (delta >= -2) return { label: "On track", colour: GREEN, tone: "text-emerald-700" };
+  if (delta >= -12) return { label: "At risk", colour: AMBER, tone: "text-amber-700" };
+  return { label: "Behind", colour: RED, tone: "text-red-700" };
 }
 
 export function SummaryOkrs({ okrs }: { okrs: Okr[] }) {

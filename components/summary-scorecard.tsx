@@ -32,9 +32,9 @@ export type ScoreMetric = {
 };
 
 const RAG: Record<Rag, { dot: string; text: string; label: string }> = {
-  green: { dot: "#34D399", text: "text-emerald-400", label: "On plan" },
-  amber: { dot: "#FCD34D", text: "text-amber-300", label: "Watch" },
-  red: { dot: "#F87171", text: "text-red-400", label: "Off plan" },
+  green: { dot: "#059669", text: "text-emerald-700", label: "On plan" },
+  amber: { dot: "#D97706", text: "text-amber-700", label: "Watch" },
+  red: { dot: "#DC2626", text: "text-red-700", label: "Off plan" },
 };
 
 /** Inline sparkline - hand-rolled so eight of them cost no charting library. */
@@ -116,7 +116,7 @@ export function SummaryScorecard({ metrics }: { metrics: ScoreMetric[] }) {
                         </div>
                         <div
                           className={`shrink-0 text-[11px] tabular-nums ${
-                            improving ? "text-emerald-400/80" : "text-amber-300/80"
+                            improving ? "text-emerald-700" : "text-amber-700"
                           }`}
                         >
                           {m.delta > 0 ? "+" : ""}

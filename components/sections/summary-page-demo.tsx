@@ -53,10 +53,11 @@ export function SummaryPageDemo() {
 
             {summaryExamples.map(v => (
               <TabsContent key={v.id} value={v.id}>
-                {/* A navy `band` panel: the demo is a product screen, and its RAG
-                    colours are tuned for navy - on white the greens and ambers
-                    fail contrast. Same treatment as the flow diagram. */}
-                <div className="band rounded-2xl border border-ink/[0.06] p-5 md:p-6">
+                {/* A white product-screen card (navy until Dec 2026). The RAG
+                    colours are the light-theme set - 600 fills, 700 text - so the
+                    greens and ambers pass contrast on white (the old navy-tuned
+                    300/400 shades do not - don't bring them back). */}
+                <div className="rounded-2xl border border-ink/[0.08] bg-background p-5 shadow-[0_24px_48px_-28px_rgb(7_10_26/0.25)] md:p-6">
                   <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-ink/[0.06]">
                     <div className="flex flex-wrap items-center gap-3">
                       <div className="text-sm text-foreground/90 font-medium">

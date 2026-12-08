@@ -80,7 +80,7 @@ export function SummaryTrend({
 
         <div className="flex flex-1 min-h-[11rem] gap-2">
           {/* Y axis: HTML, so the numbers stay upright and unsquashed. */}
-          <div className="flex flex-col justify-between py-px text-[10px] tabular-nums text-muted-foreground/80">
+          <div className="flex flex-col justify-between py-px text-[10px] tabular-nums text-muted-foreground">
             {[...ticks].reverse().map(t => (
               <span key={t}>{fmt(t)}</span>
             ))}
@@ -96,8 +96,8 @@ export function SummaryTrend({
             >
               <defs>
                 <linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#A855F7" stopOpacity={0.42} />
-                  <stop offset="100%" stopColor="#A855F7" stopOpacity={0} />
+                  <stop offset="0%" stopColor="#7C3AED" stopOpacity={0.42} />
+                  <stop offset="100%" stopColor="#7C3AED" stopOpacity={0} />
                 </linearGradient>
               </defs>
 
@@ -126,7 +126,7 @@ export function SummaryTrend({
               <polyline
                 points={line("current")}
                 fill="none"
-                stroke="#A855F7"
+                stroke="#7C3AED"
                 strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
@@ -135,7 +135,7 @@ export function SummaryTrend({
             </svg>
 
             {/* X axis: every other week, so twelve labels never collide on a phone. */}
-            <div className="mt-2 flex justify-between text-[10px] text-muted-foreground/80">
+            <div className="mt-2 flex justify-between text-[10px] text-muted-foreground">
               {data.map((d, i) => (
                 <span key={d.week} className={i % 2 ? "invisible" : undefined}>
                   {d.week}

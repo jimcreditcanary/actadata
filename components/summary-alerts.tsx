@@ -22,8 +22,8 @@ export type Alert = {
   urgent?: boolean;
 };
 
-const AMBER = "#FCD34D";
-const VIOLET = "#A855F7";
+const AMBER = "#D97706";
+const VIOLET = "#7C3AED";
 
 export function SummaryAlerts({
   alerts,
@@ -53,7 +53,7 @@ export function SummaryAlerts({
             key={a.title}
             className={`rounded-lg border p-3.5 ${
               a.urgent
-                ? "border-amber-300/35 bg-amber-300/[0.05]"
+                ? "border-amber-500/35 bg-amber-50"
                 : "border-ink/[0.07] bg-surface-100/60"
             }`}
           >
@@ -74,7 +74,7 @@ export function SummaryAlerts({
                   </span>
                   <span
                     className={`text-[11px] font-medium ${
-                      a.urgent ? "text-amber-300" : "text-electric-glow"
+                      a.urgent ? "text-amber-700" : "text-electric"
                     }`}
                   >
                     {a.action} →
