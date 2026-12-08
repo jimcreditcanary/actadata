@@ -22,7 +22,7 @@ import { ContactFooter } from "@/components/sections/contact-footer";
  *   7. Proof                 - the case study, on the opal surface
  *   8. Your sector           - chips to every sector page
  *   9. Objections            - six questions, verbatim from /faq
- *  10. Talk to us            - navy contact band + footer
+ *  10. Talk to us            - opal contact band + footer
  *
  * Nothing on this page is typed twice: prices and features come from
  * lib/economics.ts via the pricing `plans`, the five stages from lib/stages.ts,

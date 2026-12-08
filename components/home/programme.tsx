@@ -100,7 +100,9 @@ export function HomeProgramme() {
             </div>
           </div>
 
-          <div className="band rounded-2xl p-7 md:p-9 flex flex-col">
+          <div className="relative isolate overflow-hidden rounded-2xl border border-electric/25 p-7 md:p-9 flex flex-col shadow-[0_24px_48px_-28px_rgb(124_58_237/0.4)]">
+            <div aria-hidden className="absolute inset-0 -z-10 opal opal-full" />
+            <div aria-hidden className="absolute inset-0 -z-10 opal-play opal-full" />
             <h3 className="font-display text-2xl md:text-3xl tracking-tight">A second brain for the business</h3>
             <p className="mt-3 text-muted-foreground leading-relaxed">
               A record of every activity and decision, safe to use with Claude. Ask what happened

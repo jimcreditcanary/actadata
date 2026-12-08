@@ -4,10 +4,9 @@ import { Eyebrow } from "@/components/eyebrow";
 import { PHONE_DISPLAY, PHONE_E164 } from "@/lib/seo";
 
 /**
- * The navy band every page ends on: the ask, then the legal footer.
- *
- * `band` (globals.css) re-themes everything inside to the dark palette, so
- * LeadForm and Logo render their navy versions without knowing it.
+ * The band every page ends on: the ask, then the legal footer. Light since
+ * Dec 2026 (Shaun: keep the light scale) - the opal layers the hero uses, with
+ * the form on a white card so the inputs read against the shimmer.
  *
  * `hideHeading` drops the eyebrow + headline + lede, leaving just the form.
  * Used on /contact, where the PageHeader already carries the same headline -
@@ -25,11 +24,13 @@ const footerLinks = [
 
 export function ContactFooter({ hideHeading = false }: { hideHeading?: boolean }) {
   return (
-    <div className="band">
-      <section id="contact" className="relative py-20 md:py-28">
+    <div className="relative isolate overflow-hidden border-t border-ink/[0.06]">
+      <div aria-hidden className="absolute inset-0 -z-10 opal opal-full" />
+      <div aria-hidden className="absolute inset-0 -z-10 opal-play opal-full opacity-70" />
+      <section id="contact" className="relative py-14 md:py-28">
         <div className="container">
           {hideHeading ? (
-            <div className="mx-auto max-w-2xl">
+            <div className="mx-auto max-w-2xl rounded-2xl border border-ink/[0.08] bg-background/90 p-6 md:p-8 shadow-[0_24px_48px_-28px_rgb(124_58_237/0.4)]">
               <LeadForm />
             </div>
           ) : (
@@ -58,7 +59,7 @@ export function ContactFooter({ hideHeading = false }: { hideHeading?: boolean }
                   </a>
                 </div>
               </div>
-              <div className="text-left">
+              <div className="rounded-2xl border border-ink/[0.08] bg-background/90 p-6 text-left md:p-8 shadow-[0_24px_48px_-28px_rgb(124_58_237/0.4)]">
                 <LeadForm />
               </div>
             </div>
@@ -66,7 +67,7 @@ export function ContactFooter({ hideHeading = false }: { hideHeading?: boolean }
         </div>
       </section>
 
-      <footer className="border-t border-ink/[0.08] py-10">
+      <footer className="border-t border-ink/[0.08] bg-background/60 py-10">
         <div className="container flex flex-col md:flex-row items-start justify-between gap-6 text-sm text-muted-foreground">
           <div className="flex flex-col gap-3">
             <Logo id="footer-logo" />

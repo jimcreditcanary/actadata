@@ -11,8 +11,9 @@ import { tiers, advisoryDayRateLabel } from "@/lib/economics";
  * so home and /pricing cannot quote different things. Home shows the first four
  * features of each; /pricing has the rest and the fourth tier.
  *
- * The featured tier is a navy `band` card, as in the design: the whole-business
- * programme is the one this page is selling.
+ * The featured tier is an opal card with a violet edge: the whole-business
+ * programme is the one this page is selling. (It was a navy `band` card until
+ * Dec 2026, when Shaun asked for the light scale throughout.)
  */
 const Tick = () => (
   <span aria-hidden className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-electric text-primary-foreground">
@@ -51,10 +52,16 @@ export function HomeEngagements() {
               key={p.name}
               className={`flex flex-col rounded-2xl p-7 md:p-8 ${
                 p.featured
-                  ? "band border border-ink/[0.08]"
+                  ? "relative isolate overflow-hidden border border-electric/30 shadow-[0_24px_48px_-28px_rgb(124_58_237/0.4)]"
                   : "border border-ink/[0.09] bg-background"
               }`}
             >
+              {p.featured && (
+                <>
+                  <div aria-hidden className="absolute inset-0 -z-10 opal opal-full" />
+                  <div aria-hidden className="absolute inset-0 -z-10 opal-play opal-full" />
+                </>
+              )}
               <div className="flex items-center justify-between">
                 <span
                   className={`rounded-full px-2.5 py-1 text-xs font-semibold ${

@@ -184,9 +184,9 @@ export function HomeHero() {
 
           {/* Floating facts. Both are claims the site makes elsewhere: the DRA
               packs (case study) and personal data kept out (data protection). */}
-          <div className="hero-bob absolute -left-3 bottom-2 hidden sm:flex flex-col gap-0.5 rounded-xl bg-navy px-4 py-3 text-white shadow-[0_18px_40px_-12px_rgb(7_10_26/0.5)]">
-            <span className="text-[11px] font-semibold text-white/60">Monthly packs</span>
-            <span className="text-lg font-bold tracking-tight">Days → minutes</span>
+          <div className="hero-bob absolute -left-3 bottom-2 hidden sm:flex flex-col gap-0.5 rounded-xl border border-ink/[0.09] bg-background px-4 py-3 shadow-[0_18px_40px_-16px_rgb(7_10_26/0.3)]">
+            <span className="text-[11px] font-semibold text-muted-foreground">Monthly packs</span>
+            <span className="text-lg font-bold tracking-tight text-electric">Days → minutes</span>
           </div>
           <div className="hero-bob-2 absolute -right-2 -top-3 hidden sm:flex items-center gap-2.5 rounded-xl border border-ink/[0.09] bg-background px-3.5 py-2.5 shadow-[0_18px_40px_-16px_rgb(7_10_26/0.3)]">
             <span aria-hidden className="flex h-5 w-5 items-center justify-center rounded-md bg-electric text-white">
