@@ -431,7 +431,9 @@ const caseStudyPosts: Post[] = [
     author: "Shaun Adams",
     client: "The Digital DRA",
     sector: "debt-management",
-    pdf: "/acta-data-the-digital-dra-case-study.pdf",
+    /* No `pdf` (Dec 2026): Shaun wants the full page to be the case study, not a
+       download. The file stays in /public so links already sent keep working;
+       setting this field again brings every download link back. */
     stats: [
       { figure: "3 months", label: "From manual Excel packs to a live platform" },
       { figure: "30+", label: "Governed views, one set of definitions" },

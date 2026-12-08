@@ -5,18 +5,22 @@ import { Eyebrow } from "@/components/eyebrow";
 export const metadata: Metadata = {
   title: "Privacy notice",
   description:
-    "How Acta Data Ltd handles personal data: what this website collects, what happens when you email us, and your rights.",
+    "How Acta Data Ltd handles personal data: what this website collects, what happens when you use the contact form or email us, and your rights.",
   alternates: { canonical: "/privacy" },
 };
 
 /**
- * Facts stated here are verified against the site as built:
- *   - no analytics, tag manager or tracking scripts in the source
+ * Facts stated here are verified against the site as built (8 Dec 2026):
+ *   - Vercel Web Analytics (@vercel/analytics in app/layout.tsx) - cookieless,
+ *     served from this domain; no other analytics, tag manager or trackers
  *   - no Set-Cookie headers in production responses
  *   - no third-party hosts requested by the page (fonts are self-hosted)
+ *   - the contact form (components/lead-form.tsx -> app/api/lead) takes name,
+ *     job title, company, work email and mobile, all required, and sends two
+ *     emails through Postmark: an alert to our inbox and a reply to the sender
  * If any of that changes, this notice must change with it.
  */
-const LAST_UPDATED = "3 August 2026";
+const LAST_UPDATED = "8 December 2026";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -70,14 +74,31 @@ export default function PrivacyPage() {
 
           <Section title="What this website collects">
             <p>
-              Nothing. This site sets no cookies, runs no analytics, and loads no
-              third-party scripts, fonts or trackers. There are no forms - the only way to
-              contact us from here is the email link, which opens your own email client.
+              This site sets no cookies and loads no third-party scripts, fonts or
+              trackers. It does two things that involve data about you: it counts visits,
+              and it has a contact form.
             </p>
             <p>
-              There is no cookie banner because there is nothing to consent to. If we ever
-              add analytics, we will update this notice and ask you first where the law
-              requires it.
+              <strong className="font-semibold text-foreground">Visit counts.</strong> We use
+              Vercel Web Analytics to see which pages are read and how people arrive at
+              them - the page, the referring site, and your broad location, browser,
+              operating system and device type. It uses no cookies and does not store your
+              IP address or follow you across other sites; visits are counted with an
+              anonymous identifier that is discarded within a day. We only ever see
+              totals, never an individual visitor. Our lawful basis is legitimate
+              interests - knowing which pages are useful.
+            </p>
+            <p>
+              <strong className="font-semibold text-foreground">The contact form.</strong> If
+              you fill in the form, we receive the details you enter - your name, job
+              title, company, work email and mobile number. They are sent by email to our
+              inbox, and an automatic reply goes back to the address you gave, proposing
+              times to talk. The form does not store anything in your browser, and nothing
+              is sent until you press the button.
+            </p>
+            <p>
+              There is no cookie banner because nothing here sets a cookie or reads one
+              from your device.
             </p>
           </Section>
 
@@ -95,10 +116,23 @@ export default function PrivacyPage() {
             </p>
           </Section>
 
-          <Section title="When you email us">
+          <Section title="Who else handles your data">
             <p>
-              If you email us we will hold your name, email address and whatever you send,
-              so that we can reply and take the conversation forward. Our lawful basis is
+              Two service providers act as our processors, each under a data-processing
+              agreement: Vercel Inc. hosts the site and provides the visit counts, and
+              Postmark (ActiveCampaign, LLC) sends the emails the contact form triggers,
+              keeping a copy of each message for a limited period as a delivery record.
+              Both are based in the United States, so your data may be processed there;
+              where it is, the transfer is covered by the safeguards in their
+              data-processing terms. We do not share your data with anyone else.
+            </p>
+          </Section>
+
+          <Section title="When you contact us">
+            <p>
+              If you use the contact form or email us, we will hold your details and
+              whatever you send, so that we can reply and take the conversation forward.
+              Our lawful basis is
               legitimate interests - responding to someone who has asked to speak to us - 
               and, once we are working together, performance of a contract.
             </p>
