@@ -8,7 +8,7 @@ import { ContactFooter } from "@/components/sections/contact-footer";
 import { discoveryOneOffK, entryYearK, wholeBusinessYearK } from "@/lib/economics";
 
 export const metadata: Metadata = {
-  title: "Pricing: £15k for the map, £60k to solve an area",
+  title: `Pricing: £${discoveryOneOffK}k for the map, £${entryYearK}k to solve an area`,
   description:
     `Four tiers priced by scope: £${discoveryOneOffK}k for a Discovery map you own and can build from, £${entryYearK}k to solve one area, £${wholeBusinessYearK}k for the whole business. No lock-in.`,
   alternates: { canonical: "/pricing" },

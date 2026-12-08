@@ -15,7 +15,7 @@ import { JsonLd } from "@/components/json-ld";
 import { graph, howItWorks } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "How it works: a BigQuery data layer, live in weeks",
+  title: "How it works: a BigQuery data layer in weeks",
   description:
     "Clean, model, alert, act. How we take every system you own into one place, then put reporting, exceptions and agents on top of it.",
   alternates: { canonical: "/how-it-works" },

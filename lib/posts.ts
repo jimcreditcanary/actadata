@@ -75,6 +75,11 @@ export type Post = {
    */
   seoTitle?: string;
   excerpt: string;
+  /**
+   * Optional meta description, for when the excerpt (which is also the on-page
+   * lede) runs past the ~155-char snippet Google shows. Falls back to `excerpt`.
+   */
+  metaDescription?: string;
   /** YYYY-MM-DD. */
   published: string;
   readingMinutes: number;
@@ -118,6 +123,8 @@ const insightPosts: Post[] = [
     title: "Your data team is a folder on a shared drive",
     excerpt:
       "It is called Reports, it has 240 files in it, and every one of them is a question the business asks every week. That folder is not a failure - it is a specification.",
+    metaDescription:
+      "It is called Reports and has 240 files in it. That folder on your shared drive is not a failure of your data team - it is the specification for one.",
     published: "2026-08-10",
     readingMinutes: 4,
     author: "Shaun Adams",
@@ -411,6 +418,8 @@ const caseStudyPosts: Post[] = [
     seoTitle: "Consumer Duty reporting, live in three months",
     excerpt:
       "A digital-first debt resolution agency with no way to see its book as it stood last month. Three months later: a nightly feed into BigQuery, 30+ governed definitions, point-in-time history, and seven live reporting products the team run themselves.",
+    metaDescription:
+      "How a debt resolution agency went from SQL Server and spreadsheets to live Consumer Duty reporting in three months, on BigQuery, and now runs its own.",
     published: "2026-08-21",
     readingMinutes: 5,
     author: "Shaun Adams",

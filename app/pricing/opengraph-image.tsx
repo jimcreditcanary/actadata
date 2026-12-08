@@ -13,8 +13,7 @@ import {
  */
 export const size = OG_SIZE;
 export const contentType = "image/png";
-export const alt =
-  "Acta Data pricing - £15k for the map, £60k to solve an area, £120k for the whole business.";
+export const alt = `Acta Data pricing - £${discoveryOneOffK}k for the map, £${entryYearK}k to solve an area, £${wholeBusinessYearK}k for the whole business.`;
 
 export default function Image() {
   return new ImageResponse(

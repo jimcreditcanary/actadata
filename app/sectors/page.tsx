@@ -7,7 +7,8 @@ import { ContactFooter } from "@/components/sections/contact-footer";
 import { sectorGroups, sectorsByGroup } from "@/lib/sectors";
 
 export const metadata: Metadata = {
-  title: "Sectors: consumer credit, debt, credit unions & more",
+  /* Kept under 60 chars with " | Acta Data" appended; the description names the rest. */
+  title: "Sectors: consumer credit, debt, credit unions",
   description:
     "Data and AI delivery for consumer credit, debt, credit unions, wholesale, manufacturing, retail, legal, customer service, recruitment, SaaS and more.",
   alternates: { canonical: "/sectors" },
