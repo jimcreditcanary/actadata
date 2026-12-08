@@ -57,20 +57,30 @@ export function HomeHero() {
 
   return (
     <section className="relative overflow-hidden">
+      <div aria-hidden className="absolute inset-0 opal" />
+      <div aria-hidden className="absolute inset-0 opal-play" />
+      <div aria-hidden className="absolute inset-0 opal-sheen" />
       <div aria-hidden className="absolute inset-0 bg-terminal-grid hero-mask" />
-      <div className="container relative pt-24 pb-14 md:pt-36 md:pb-28 grid gap-10 md:gap-14 lg:grid-cols-[1.05fr_1fr] lg:gap-16 items-center">
+      <div className="container relative pt-24 pb-14 md:pt-36 md:pb-28 grid gap-10 md:gap-14 lg:grid-cols-[1.2fr_1fr] xl:grid-cols-[1.05fr_1fr] lg:gap-16 items-center">
         <div>
           <span className="inline-flex items-center gap-2 rounded-full border border-ink/[0.1] bg-background px-3 py-1 text-xs font-semibold text-foreground/80">
             <span aria-hidden className="hero-live h-1.5 w-1.5 rounded-full bg-emerald-500" />
             Data and AI transformation
           </span>
-          <h1 className="mt-6 font-display text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem] tracking-tight">
-            Your data and AI transformation.
+          {/* "and AI" never splits (nbsp): on desktop the size is set so "Your
+              data and AI" fits line one (measured: 60px up to xl, as 64px still wrapped
+              at 1024-1180; 67px from xl), and on phones it wraps as "Your data / and AI /
+              transformation." - never "AI" stranded on a line of its own. */}
+          {/* lg:-mr-10 lets the heading borrow 40px of the 64px column gap at
+              1024-1279, with the column widened to 1.2fr there (the line needs
+              520px; that gives ~537px). */}
+          <h1 className="mt-6 font-display text-[2.6rem] leading-[1.02] sm:text-6xl xl:text-[4.2rem] tracking-tight lg:-mr-10 xl:mr-0">
+            Your data and&nbsp;AI transformation.
             <span className="sr-only"> {CLAUSES[0]}</span>
           </h1>
           <RotatingClause
             clauses={CLAUSES}
-            className="font-display text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem] tracking-tight text-electric"
+            className="font-display text-[2.6rem] leading-[1.02] sm:text-6xl xl:text-[4.2rem] tracking-tight text-electric"
           />
           <p className="mt-6 max-w-xl text-lg md:text-xl text-muted-foreground leading-relaxed">
             We move fast, with the first live output in week one, and we work in the open, so

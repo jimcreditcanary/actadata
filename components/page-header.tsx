@@ -20,11 +20,11 @@ export function PageHeader({
 }) {
   return (
     <section className="relative isolate overflow-hidden border-b border-ink/[0.04]">
-      <div className="absolute inset-0 bg-gradient-to-b from-surface-100 via-background to-background pointer-events-none" />
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-30%] left-[8%] h-[420px] w-[420px] rounded-full bg-electric/20 blur-[130px] mix-blend-screen" />
-        <div className="absolute top-[-20%] right-[-4%] h-[360px] w-[360px] rounded-full bg-sky/20 blur-[140px] mix-blend-screen" />
-      </div>
+      {/* Same opal surface as the home hero (globals.css), so every page opens
+          on the one material. */}
+      <div aria-hidden className="absolute inset-0 opal pointer-events-none" />
+      <div aria-hidden className="absolute inset-0 opal-play pointer-events-none" />
+      <div aria-hidden className="absolute inset-0 opal-sheen pointer-events-none" />
       <div className="absolute inset-0 bg-terminal-grid opacity-[0.10] pointer-events-none [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
 
       <div className="container relative pt-28 pb-12 md:pt-32 md:pb-14">
