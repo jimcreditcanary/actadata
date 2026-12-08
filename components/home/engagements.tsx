@@ -35,9 +35,13 @@ export function HomeEngagements() {
             <span className="text-electric">Grow into the whole business.</span>
           </h2>
           <p className="mt-5 text-lg text-muted-foreground">
-            Every engagement can start with Discovery, credited in full if you go ahead. Price
-            depends on how much of the business is in scope - source systems and entities - not
-            on seats.
+            Every engagement can start with Discovery, credited in full if you go ahead.{" "}
+            {/* Hidden on phones (mobile height budget): each card's scope line
+                below already says what the price covers. */}
+            <span className="hidden sm:inline">
+              Price depends on how much of the business is in scope - source systems and entities -
+              not on seats.
+            </span>
           </p>
         </div>
 
