@@ -157,7 +157,7 @@ function FolderToLayer() {
 /* ---------------------------------------------------------------------------
    2. Exports re-argue; events settle it.
 --------------------------------------------------------------------------- */
-const SOURCES = ["Loan book", "CRM", "Payments"];
+const SOURCES = ["Orders", "CRM", "Payments"];
 const COL_X = [20, 158, 296];
 
 function ExportsVsEvents() {

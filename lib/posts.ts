@@ -321,7 +321,7 @@ const insightPosts: Post[] = [
       },
       {
         type: "p",
-        text: "The instinct is to call this a data problem. It usually isn't. The data exists - it is in the loan book, the CRM, the payment provider, the call system. The problem is that nobody has agreed, once, in one place, what a customer is, what a sale is, or which timestamp counts. So every report re-litigates it from scratch, by hand, in a workbook one person really understands.",
+        text: "The instinct is to call this a data problem. It usually isn't. The data exists - it is in the order system, the CRM, the payment provider, the call system. The problem is that nobody has agreed, once, in one place, what a customer is, what a sale is, or which timestamp counts. So every report re-litigates it from scratch, by hand, in a workbook one person really understands.",
       },
       { type: "h2", text: "What that actually costs" },
       {
@@ -346,7 +346,7 @@ const insightPosts: Post[] = [
         type: "diagram",
         name: "exports-vs-events",
         caption: "Before: every report re-argues what happened. After: it is settled once, in the event log, and everything reads from there.",
-        alt: "Before: the loan book, CRM and payments system are each exported to a spreadsheet, producing three versions of the same number that do not agree. After: the same three sources write events - created, submitted, paid, answered - into one log with timestamps, and reports, dashboards and agents all read from that log.",
+        alt: "Before: the order system, CRM and payments system are each exported to a spreadsheet, producing three versions of the same number that do not agree. After: the same three sources write events - created, submitted, paid, answered - into one log with timestamps, and reports, dashboards and agents all read from that log.",
       },
       {
         type: "quote",
