@@ -230,13 +230,12 @@
 .blk-flash { animation-name: blk-flash; animation-timing-function: ease-out;    animation-iteration-count: infinite; }
 .blk-pulse { animation-name: blk-pulse; animation-timing-function: linear;      animation-iteration-count: infinite; }
 
-/* Flow-diagram captions: the four stages are NOT evenly spaced across the SVG,
-   so equal columns would leave each paragraph off its stage. Widths are the
-   midpoints between stage centres (160, 426, 620, 893 of 1000), in fr so the
-   grid gap comes out of the columns rather than overflowing. */
+/* Flow-diagram captions: since Dec 2026 the diagram is drawn as four equal
+   250-wide zones (stage centres 125 / 375 / 625 / 875 of 1000), so the
+   captions are four equal columns and each paragraph sits under its stage. */
 @media (min-width: 768px) {
   .flow-captions {
-    grid-template-columns: 293fr 230fr 233.5fr 243.5fr;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -300,20 +299,26 @@
 .opal-sheen {
   background: linear-gradient(
     115deg,
-    transparent 34%,
-    rgb(212 198 255 / .30) 42%,
-    rgb(255 255 255 / .92) 47%,
-    rgb(196 232 255 / .45) 52%,
-    rgb(204 248 230 / .30) 56%,
-    transparent 63%
+    transparent 28%,
+    rgb(255 210 236 / .30) 36%,
+    rgb(204 186 255 / .55) 41%,
+    rgb(255 255 255 / .98) 46%,
+    rgb(184 226 255 / .65) 51%,
+    rgb(192 246 222 / .50) 56%,
+    rgb(255 226 200 / .25) 61%,
+    transparent 68%
   );
   background-size: 260% 100%;
   -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
           mask-image: linear-gradient(to bottom, #000 50%, transparent 100%);
-  animation: opal-sheen 14s cubic-bezier(.45, 0, .25, 1) infinite;
+  animation: opal-sheen 10s cubic-bezier(.45, 0, .25, 1) infinite;
 }
-@keyframes opal-play  { from { filter: hue-rotate(0deg) saturate(1); } to { filter: hue-rotate(38deg) saturate(1.15); } }
+@keyframes opal-play  { from { filter: hue-rotate(0deg) saturate(1); } to { filter: hue-rotate(48deg) saturate(1.3); } }
 @keyframes opal-sheen { 0% { background-position: 110% 0; } 55%, 100% { background-position: -10% 0; } }
+/* .opal-full: the same material filling a whole panel (the how-it-works
+   diagram), so no fade to white at the bottom. */
+.opal.opal-full { background: linear-gradient(160deg, #fbfbfd 0%, #f1f2f7 40%, #e8ebf2 72%, #f3f4f8 100%); }
+.opal-play.opal-full, .opal-sheen.opal-full { -webkit-mask-image: none; mask-image: none; }
 @media (prefers-reduced-motion: reduce) {
   .opal-play, .opal-sheen { animation: none !important; }
   .opal-sheen { background-position: 40% 0; }

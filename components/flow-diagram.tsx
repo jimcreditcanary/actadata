@@ -19,9 +19,15 @@ import { drawnStages } from "@/lib/stages";
  */
 type RGB = [number, number, number];
 
-const VIOLET: RGB = [0xa8, 0x55, 0xf7];
-const AMBER = "#FCD34D";
-const LILAC = "#DDD6FE";
+/* Drawn for the light site's opal panel (Dec 2026; it used to sit in a navy
+   band, tuned for glow). Violet is the light-theme electric; amber is deepened
+   so it holds on white, with a darker amber for the one line of text; the PII
+   holes are outlined in slate, since lilac vanished on a pale ground. */
+const VIOLET: RGB = [0x7c, 0x3a, 0xed];
+const AMBER = "#D97706";
+const AMBER_TEXT = "#B45309";
+const PII_STROKE = "#475569";
+const INK = "#0B1026";
 
 /**
  * Three source hues, pushed further apart than the first attempt - the point of
@@ -38,25 +44,36 @@ const BANDS: RGB[] = [
 const BAND_GUTTER = 6;
 const BAND_ROWS = 6;
 
+/**
+ * FOUR EQUAL ZONES (Dec 2026). The diagram is split into four 250-wide zones,
+ * one per stage, and each stage is centred in its own zone:
+ *
+ *   CLEAN 0-250 (centre 125)   MODEL 250-500 (375)
+ *   ALERT 500-750 (625)        ACT   750-1000 (875)
+ *
+ * Before this the grid ran 8 -> 313 (about 30% of the width) and visually
+ * owned the picture. The captions under the SVG are four equal columns to
+ * match (globals.css .flow-captions).
+ */
 const VB_W = 1000;
 /** Extra height over the 292px content: room for the stage labels. */
 const VB_H = 336;
+const ZONE_CENTRES = [125, 375, 625, 875] as const;
 /**
- * On the lattice, at latX(29) - written literally because the lattice helpers are
- * defined below it. Roughly centred between the grid's right edge (313) and the
- * reports (540): 101px of clearance left, 94px right.
+ * On the lattice, at latX(24) = 22 + 24*14 - written literally because the
+ * lattice helpers are defined below it. Bar centre 374, on the MODEL zone centre.
  *
  * It matters that this is a lattice column: the feeds end one column short of the
  * bar, so a non-lattice bar left a 13px hole where the system's only gap is 3px.
  */
-const LAYER_X = 414;
+const LAYER_X = 358;
 const LAYER_Y = 28;
 const LAYER_W = 32;
 const LAYER_H = 256;
-/** Pulled in from 660/930 - the layer-to-reports void was the emptiest
- * part of the diagram at 234px. Now 174px. */
-const REPORT_X = 540;
-const AGENT_X = 830;
+/** Report box 550-710; its five bars sit at latX(39..47), centre ~630. */
+const REPORT_X = 550;
+/** Agent box + task lines span 810-940, centre 875. */
+const AGENT_X = 810;
 const MID = 156;
 
 /**
@@ -69,14 +86,15 @@ const PII_CLEARED_AT = 0.62;
 
 const CELL = 11;
 const PITCH = CELL + 3;
-const GRID_X0 = 8;
+/** Grid spans 22-229, centred on the CLEAN zone (125). */
+const GRID_X0 = 22;
 const GRID_Y0 = 24;
 /**
- * 20 columns. The grid was carrying roughly 70% of the visual weight of the
- * whole diagram; at 20 it ends at x=304 against the layer at 360, and the width
- * freed up goes to the reports and agents so all four zones read as peers.
+ * 15 columns (was 22). The grid carried most of the diagram's visual weight;
+ * at 15 it fits its own quarter, and the width freed up gives the feeds room to
+ * read as flow into the layer.
  */
-const COLS = 22;
+const COLS = 15;
 const ROWS = 18;
 
 /** Row y, including the gutter that separates each band of sources. */
@@ -220,7 +238,8 @@ function ChainFan({
  * Movement is hash-driven, never random: Math.random would desync the server and
  * client renders. Same seed, same picture, every time.
  */
-const FEED_END_COL = COLS + 6;
+/** One column short of the layer bar at latX(24). */
+const FEED_END_COL = 23;
 
 /** Deterministic 0..1 from two integers. */
 const h2 = (a: number, b: number) => (Math.abs(a * 73856093 + b * 19349663) % 1000) / 1000;
@@ -312,7 +331,7 @@ function BackGrid() {
       const mix = Math.max(0, Math.min(1, (t - 0.35) / 0.5));
       const fill = hex(lerp(band, VIOLET, mix));
       const jitter = (((r * 7 + c * 13) % 11) - 5) / 100;
-      const op = Math.max(0.12, Math.min(0.95, 0.34 + t * 0.6 + jitter));
+      const op = Math.max(0.2, Math.min(0.95, 0.38 + t * 0.56 + jitter));
 
       // PII slots: personal data is stripped at ingest, so these render as empty
       // outlined cells - a hole where the field was - and they only exist in the
@@ -328,9 +347,9 @@ function BackGrid() {
             height={CELL}
             rx="2"
             fill="none"
-            stroke={LILAC}
+            stroke={PII_STROKE}
             strokeWidth="1.2"
-            strokeOpacity="0.75"
+            strokeOpacity="0.7"
           />
         );
         continue;
@@ -381,13 +400,16 @@ function BackGrid() {
 export function FlowDiagram() {
   return (
     <div>
-      {/* Desktop diagram. Drawn for navy - glowing cells only read on a dark
-          ground - so on the light site it sits in its own navy panel (`band`)
-          rather than being recoloured cell by cell. */}
-      <div className="band hidden md:block overflow-x-auto rounded-2xl border border-ink/[0.06] p-4 lg:p-6">
+      {/* Desktop diagram, on the same opal surface as the hero and page
+          headers (globals.css .opal / .opal-play / .opal-sheen, full-panel
+          variant so the material runs edge to edge). */}
+      <div className="relative isolate hidden md:block overflow-x-auto overflow-y-hidden rounded-2xl border border-ink/[0.08] p-4 lg:p-6 shadow-[0_16px_36px_-24px_rgb(7_10_26/0.12)]">
+        <div aria-hidden className="absolute inset-0 -z-10 opal opal-full" />
+        <div aria-hidden className="absolute inset-0 -z-10 opal-play opal-full" />
+        <div aria-hidden className="absolute inset-0 -z-10 opal-sheen opal-full" />
         <svg
           viewBox={`0 0 ${VB_W} ${VB_H}`}
-          className="w-full min-w-[900px]"
+          className="relative w-full min-w-[900px]"
           role="img"
           aria-label="A complete grid of records from three source systems blends to one colour as personal data is stripped out, passes through a single data layer holding no personal information, and streams out as blocks to four reports - one flagged as needing attention - and on to three autonomous agent workflows."
         >
@@ -397,7 +419,7 @@ export function FlowDiagram() {
               <stop offset="100%" stopColor={hex(VIOLET)} stopOpacity="0.45" />
             </linearGradient>
             <radialGradient id="flow-glow" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor={hex(VIOLET)} stopOpacity="0.22" />
+              <stop offset="0%" stopColor={hex(VIOLET)} stopOpacity="0.14" />
               <stop offset="100%" stopColor={hex(VIOLET)} stopOpacity="0" />
             </radialGradient>
 
@@ -444,8 +466,8 @@ export function FlowDiagram() {
               width={CELL}
               height={CELL}
               rx="2"
-              fill="#0A1020"
-              opacity="0.55"
+              fill="#ffffff"
+              opacity="0.7"
             />
           ))}
 
@@ -478,15 +500,15 @@ export function FlowDiagram() {
                   width="160"
                   height="44"
                   rx="9"
-                  fill="rgba(168,85,247,0.08)"
+                  fill={flagged ? "rgba(217,119,6,0.06)" : "rgba(255,255,255,0.7)"}
                   stroke={colour}
-                  strokeOpacity={flagged ? 0.8 : 0.35}
+                  strokeOpacity={flagged ? 0.8 : 0.3}
                   strokeWidth="1"
                 />
                 {[0, 1, 2, 3, 4].map(b => (
                   <rect
                     key={b}
-                    x={latX(40 + b * 2)}
+                    x={latX(39 + b * 2)}
                     y={y - 9 + (b % 2 === 0 ? 0 : 5)}
                     width={CELL}
                     height={b % 2 === 0 ? 18 : 13}
@@ -500,10 +522,10 @@ export function FlowDiagram() {
                     x={REPORT_X + 80}
                     y={y + 38}
                     textAnchor="middle"
-                    fill={AMBER}
+                    fill={AMBER_TEXT}
                     fontSize="11.5"
+                    fontWeight="600"
                     letterSpacing="0.08em"
-                    opacity="0.9"
                   >
                     NEEDS ATTENTION
                   </text>
@@ -517,8 +539,8 @@ export function FlowDiagram() {
             dur={3.6}
             chains={[0, 1, 2].map(i => ({
               from: [REPORT_X + 164, 194] as Point,
-              c1: [REPORT_X + 230, 194] as Point,
-              c2: [AGENT_X - 80, 70 + i * 96] as Point,
+              c1: [REPORT_X + 200, 194] as Point,
+              c2: [AGENT_X - 50, 70 + i * 96] as Point,
               to: [AGENT_X - 12, 70 + i * 96] as Point,
               colour: hex(VIOLET),
             }))}
@@ -537,9 +559,9 @@ export function FlowDiagram() {
                   width="44"
                   height="44"
                   rx="12"
-                  fill="rgba(168,85,247,0.14)"
+                  fill="rgba(255,255,255,0.75)"
                   stroke={hex(VIOLET)}
-                  strokeOpacity="0.55"
+                  strokeOpacity="0.5"
                 />
                 <circle cx={AGENT_X + 22} cy={y} r="5.5" fill={hex(VIOLET)} opacity="0.9" />
                 {[0, 1, 2].map(t => (
@@ -547,11 +569,11 @@ export function FlowDiagram() {
                     key={t}
                     x={AGENT_X + 56}
                     y={y - 13 + t * 11}
-                    width={t === 1 ? 70 : 50}
+                    width={t === 1 ? 74 : 54}
                     height="5"
                     rx="2"
                     fill={hex(VIOLET)}
-                    opacity="0.3"
+                    opacity="0.35"
                   />
                 ))}
               </g>
@@ -559,28 +581,27 @@ export function FlowDiagram() {
           })}
           {/* ---- stage labels, anchored under the thing they name ---- */}
           {[
-            { n: "01", label: "CLEAN", cx: 160 },
-            { n: "02", label: "MODEL", cx: 426 },
-            { n: "03", label: "ALERT", cx: 620 },
-            { n: "04", label: "ACT", cx: 893 },
-          ].map(st => (
+            { n: "01", label: "CLEAN" },
+            { n: "02", label: "MODEL" },
+            { n: "03", label: "ALERT" },
+            { n: "04", label: "ACT" },
+          ].map((st, i) => (
             <g key={st.n}>
               <text
-                x={st.cx}
+                x={ZONE_CENTRES[i]}
                 y="318"
                 textAnchor="middle"
                 fill={hex(VIOLET)}
                 fontSize="10"
                 letterSpacing="0.22em"
-                opacity="0.7"
               >
                 {st.n}
               </text>
               <text
-                x={st.cx}
+                x={ZONE_CENTRES[i]}
                 y="333"
                 textAnchor="middle"
-                fill="#C9D2E4"
+                fill={INK}
                 fontSize="12.5"
                 letterSpacing="0.22em"
                 fontWeight="600"
@@ -637,16 +658,16 @@ export function FlowDiagram() {
                       height="9.8"
                       rx="2"
                       fill="none"
-                      stroke={LILAC}
+                      stroke={PII_STROKE}
                       strokeWidth="1.2"
-                      strokeOpacity="0.75"
+                      strokeOpacity="0.7"
                     />
                   </svg>
                 ) : (
                   <span
                     aria-hidden
                     className="h-[11px] w-[11px] shrink-0 rounded-[2px]"
-                    style={{ background: AMBER, opacity: 0.8 }}
+                    style={{ background: AMBER, opacity: 0.85 }}
                   />
                 )}
                 {s.keyText}
