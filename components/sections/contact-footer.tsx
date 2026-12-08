@@ -67,7 +67,7 @@ export function ContactFooter({ hideHeading = false }: { hideHeading?: boolean }
         <div className="container flex flex-col md:flex-row items-start justify-between gap-6 text-sm text-muted-foreground">
           <div className="flex flex-col gap-3">
             <Logo />
-            <div className="text-xs">Data and AI transformation, built and handed over.</div>
+            <div className="text-xs">Data and AI transformation: fast, open, and yours to keep.</div>
           </div>
           <div className="md:text-right space-y-1">
             <div className="text-foreground/80">Acta Data Ltd</div>

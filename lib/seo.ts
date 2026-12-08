@@ -44,8 +44,8 @@ export const organisation = {
   logo: { "@type": "ImageObject", url: `${SITE}/opengraph-image`, width: 1200, height: 630 },
   image: `${SITE}/opengraph-image`,
   description:
-    "Acta Data delivers data and AI transformation for businesses without a data team: the operational data layer AI needs, in Google BigQuery in the client's own cloud, reporting people actually open, Claude wired in for safe self-service analytics, and agents working the exceptions. Live in weeks, handed over inside a year.",
-  slogan: "Your data and AI transformation. Built, handed over, done.",
+    "Acta Data delivers data and AI transformation for businesses without a data team: the operational data layer AI needs, in Google BigQuery in the client's own cloud, reporting people actually open, Claude wired in for safe self-service analytics, and agents working the exceptions. Live in weeks; the client keeps the tools, and Acta Data stays to support it or hands it over when they are ready.",
+  slogan: "Your data and AI transformation. Live in weeks, yours to keep.",
   address: {
     "@type": "PostalAddress",
     streetAddress: "Chester House, Lloyd Drive, Cheshire Oaks Business Park",

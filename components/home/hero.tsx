@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { entryMonthlyK, actaFirstOutputWeeks } from "@/lib/economics";
 import { caseStudies } from "@/lib/posts";
+import { RotatingClause } from "@/components/home/rotating-clause";
 
 /**
  * Home hero for the Dec 2026 rebuild: the "AI transformation" promise, said
@@ -15,6 +16,19 @@ import { caseStudies } from "@/lib/posts";
  * the secondary button names the first published case study (or falls back to
  * How it works if there is none - empty renders nothing, never a placeholder).
  */
+/**
+ * The rotating line under the headline - one clause per point the hero has to
+ * land: speed, transparency, the tools are yours, and we stay or hand it over.
+ * Clause 1 is also inside the <h1> (visually hidden), so it is the one screen
+ * readers and search engines read; the rotating copy is aria-hidden.
+ */
+const CLAUSES = [
+  "Live in weeks, not years.",
+  "No black boxes. Ever.",
+  "The tools are yours to keep.",
+  "We stay, or hand it over.",
+];
+
 const bars = [
   { label: "Revenue", note: "92% of target", pct: 92 },
   { label: "Gross margin", note: "104% of target", pct: 100, accent: true },
@@ -51,13 +65,18 @@ export function HomeHero() {
             Data and AI transformation
           </span>
           <h1 className="mt-6 font-display text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem] tracking-tight">
-            Your data and AI transformation.{" "}
-            <span className="block text-electric">Built, handed over, done.</span>
+            Your data and AI transformation.
+            <span className="sr-only"> {CLAUSES[0]}</span>
           </h1>
+          <RotatingClause
+            clauses={CLAUSES}
+            className="font-display text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[4.4rem] tracking-tight text-electric"
+          />
           <p className="mt-6 max-w-xl text-lg md:text-xl text-muted-foreground leading-relaxed">
-            From a discovery map to a whole-business rebuild. We put your data into one trusted
-            layer in your own Google Cloud, give your leadership team one live view of the
-            business, and set agents to work on the exceptions. Then we hand it over.
+            We move fast, with the first live output in week one, and we work in the open, so
+            you see everything we find. Your data goes into one trusted layer in your own Google
+            Cloud, the tools are yours to keep, and we stay to support it or hand it over when
+            you&apos;re ready.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button asChild variant="electric" size="lg">

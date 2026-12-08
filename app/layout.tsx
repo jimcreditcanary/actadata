@@ -20,9 +20,9 @@ export const metadata: Metadata = {
      of every one of them without each page repeating it. */
   title: {
     /* Kept under ~60 characters so it renders in full in the SERP rather than
-       truncating - the fuller "Built, handed over, done." line lives in the OG
+       truncating - the fuller "Live in weeks, yours to keep." line lives in the OG
        and Twitter titles below, where length is not clipped. */
-    default: "Data and AI transformation, handed over | Acta Data",
+    default: "Data and AI transformation, yours to keep | Acta Data",
     template: "%s | Acta Data",
   },
   description:
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     shortcut: "/favicon.ico",
   },
   openGraph: {
-    title: "Acta Data - Your data and AI transformation. Built, handed over, done.",
+    title: "Acta Data - Your data and AI transformation. Live in weeks, yours to keep.",
     description:
       "One trusted data layer in your own Google Cloud, one live view of the business, and agents working the exceptions. Then we hand it over.",
     url: "/",
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   category: "Data and AI consultancy",
   twitter: {
     card: "summary_large_image",
-    title: "Acta Data - Your data and AI transformation. Built, handed over, done.",
+    title: "Acta Data - Your data and AI transformation. Live in weeks, yours to keep.",
     description:
       "One trusted data layer in your own Google Cloud, one live view of the business, and agents working the exceptions. Then we hand it over.",
   },
