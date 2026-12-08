@@ -33,14 +33,14 @@ export const stages: Stage[] = [
   {
     n: "03",
     label: "Alert",
-    d: "A conscious, real-time view of the business, focused on the next best action.",
+    d: "A live view of the business, focused on the next best action.",
     key: "amber",
     keyText: "The one thing that needs you now",
   },
   {
     n: "04",
     label: "Act",
-    d: "Agents work the exception off the back of it, rather than just noticing it.",
+    d: "Agents clear the exception, rather than just flagging it.",
   },
   {
     n: "05",

@@ -16,6 +16,8 @@ import { PHONE_DISPLAY, PHONE_E164 } from "@/lib/seo";
 const footerLinks = [
   { href: "/advisory", label: "Coaching and advisory" },
   { href: "/blog", label: "Writing" },
+  { href: "/glossary", label: "Glossary" },
+  { href: "/facts", label: "In brief" },
   { href: "/faq", label: "FAQ" },
   { href: "/what-we-build#data-protection", label: "Data protection" },
   { href: "/privacy", label: "Privacy notice" },

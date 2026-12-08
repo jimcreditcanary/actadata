@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { Eyebrow } from "@/components/eyebrow";
-import { featuredQuote } from "@/lib/posts";
+import { featuredQuote, getPost, type FeaturedQuote } from "@/lib/posts";
+
+/** One named study's quote, in the same shape as featuredQuote(). */
+function quoteFor(slug: string): FeaturedQuote | undefined {
+  const p = getPost(slug);
+  if (!p?.quote?.text) return undefined;
+  return { ...p.quote, client: p.client, href: `/blog/${p.slug}` };
+}
 
 /**
  * The client quote, as a section. It reads from `featuredQuote()` rather than
@@ -24,11 +31,15 @@ import { featuredQuote } from "@/lib/posts";
 export function Testimonial({
   compact = false,
   eyebrow = "What clients say",
+  study,
 }: {
   compact?: boolean;
   eyebrow?: string;
+  /** A case-study slug, to show that study's quote instead of the lead one -
+      so the same quote is not on every page. */
+  study?: string;
 }) {
-  const quote = featuredQuote();
+  const quote = (study && quoteFor(study)) || featuredQuote();
   if (!quote) return null;
 
   const attribution = [quote.name, quote.role].filter(Boolean).join(" · ");
@@ -55,7 +66,12 @@ export function Testimonial({
 
           <p
             className={`-mt-4 md:-mt-6 font-display tracking-tight leading-[1.15] text-foreground/95 ${
-              compact ? "text-2xl md:text-4xl" : "text-3xl md:text-5xl"
+              /* A long quote at display size is a wall; step it down. */
+              quote.text.length > 240
+                ? "text-xl md:text-3xl"
+                : compact
+                  ? "text-2xl md:text-4xl"
+                  : "text-3xl md:text-5xl"
             }`}
           >
             {quote.text}

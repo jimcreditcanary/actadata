@@ -1,3 +1,5 @@
+import { PRINCIPLES } from "@/lib/brief";
+
 /**
  * One content model for the blog: case studies and thought-leadership pieces
  * live in the same array, separated by `kind`.
@@ -68,6 +70,9 @@ export type DiagramName =
   | "four-units"
   | "credit-vs-cause"
   | "leadership-spectrum";
+
+/** Card art: every diagram's glyph, plus glyph-only art for pieces with no diagram. */
+export type GlyphName = DiagramName | "seven-rules";
 
 export type PostBlock =
   | { type: "p"; text: string }
@@ -151,7 +156,13 @@ export type Post = {
    * Insight only. The glyph on the post's card on /blog - a small abstract of
    * its main diagram. Case studies get the client's name instead.
    */
-  art?: DiagramName;
+  art?: GlyphName;
+  /**
+   * Insight only. Three one-sentence takeaways shown above the article as
+   * "In short", and published as the article's abstract - answer-first, so a
+   * reader or an AI assistant gets the argument before the argument.
+   */
+  takeaways?: string[];
   /** Optional "where next" panel at the foot of the article. */
   next?: { href: string; label: string; text: string };
 };
@@ -184,6 +195,11 @@ const insightPosts: Post[] = [
     author: "Shaun Adams",
     sector: "wholesale",
     art: "folder-to-layer",
+    takeaways: [
+      "The shared-drive folder of spreadsheets is a specification: every file is a question the business already asks every week.",
+      "The risk is not wrong numbers but undocumented knowledge held by one person - and an AI agent cannot read it.",
+      "Replace the files with one data layer, starting with the three questions that share the most sources.",
+    ],
     body: [
       {
         type: "p",
@@ -314,6 +330,11 @@ const insightPosts: Post[] = [
     readingMinutes: 5,
     author: "Shaun Adams",
     art: "exports-vs-events",
+    takeaways: [
+      "Month-end is slow because people are reconciling versions of the truth, not because the numbers are hard.",
+      "Define each event once, store it with the time it happened, and have every report, dashboard and agent read the same log.",
+      "The hard part is agreeing the definitions; the engineering is routine.",
+    ],
     body: [
       {
         type: "p",
@@ -402,6 +423,11 @@ const insightPosts: Post[] = [
     readingMinutes: 4,
     author: "Shaun Adams",
     art: "data-agents-people",
+    takeaways: [
+      "An AI output is only as good as the data beneath it; most failed AI projects are data projects that got skipped.",
+      "Agents need written definitions, reliable timestamps and a boundary around personal data.",
+      "Build in order: quality data, then agents, then your people on the judgement calls.",
+    ],
     body: [
       {
         type: "p",
@@ -477,6 +503,11 @@ const insightPosts: Post[] = [
     readingMinutes: 5,
     author: "Shaun Adams",
     art: "four-units",
+    takeaways: [
+      "Cost, revenue, conversion and time, recorded on every activity, are enough to describe almost any operation.",
+      "Value leaks between departments, in the hand-offs no departmental report looks at.",
+      "The output is a shortlist of fixes with a value on each - not a bigger dashboard.",
+    ],
     body: [
       {
         type: "p",
@@ -565,6 +596,11 @@ const insightPosts: Post[] = [
     readingMinutes: 6,
     author: "Shaun Adams",
     art: "credit-vs-cause",
+    takeaways: [
+      "Attribution shares out credit for the conversions it can track; a marketing mix model estimates which spend actually moved revenue.",
+      "Use attribution to optimise inside digital channels, and a mix model to split budget across all channels, offline included.",
+      "Both depend on the data underneath: outcomes tied to their source, and spend at a consistent grain.",
+    ],
     next: {
       href: "/blog/ruler-analytics-fractional-cdo",
       label: "Read the Ruler Analytics case study →",
@@ -666,6 +702,11 @@ const insightPosts: Post[] = [
     readingMinutes: 5,
     author: "Shaun Adams",
     art: "leadership-spectrum",
+    takeaways: [
+      "A first junior data hire with no leader above them usually produces dashboards nobody opens.",
+      "The decisions that shape a data function are front-loaded, so they rarely need a full-time hire at first.",
+      "Advisory, fractional and full-time leadership each fit a stage - and good fractional leadership works towards not being needed.",
+    ],
     next: {
       href: "/advisory",
       label: "Coaching and advisory, by the day →",
@@ -733,6 +774,65 @@ const insightPosts: Post[] = [
       {
         type: "p",
         text: "Done that way, the leadership comes first, the team follows with a brief worth having, and the first analyst you hire spends their time on analysis rather than on rebuilding the same spreadsheet every Monday.",
+      },
+    ],
+  },
+
+  /* The cornerstone: Acta Data's position on AI as seven rules. The rules
+     themselves live in lib/brief.ts (shared with /facts and llms.txt); this
+     post is the argued version. */
+  {
+    slug: "seven-rules-for-ai-in-a-live-business",
+    kind: "insight",
+    title: "Seven rules for putting AI into a live business",
+    seoTitle: "Seven rules for putting AI into a live business",
+    excerpt:
+      "What we have learned putting data and AI into operating businesses, as seven rules. Not one of them is about which model to pick.",
+    metaDescription:
+      "Seven rules for putting AI into a live business: fix the data first, define once in code, never overwrite history, keep personal data out, and own everything.",
+    published: "2026-12-08",
+    readingMinutes: 5,
+    author: "Shaun Adams",
+    art: "seven-rules",
+    takeaways: [
+      "Fix the data before the model, define every term once in code, and record events without ever overwriting them.",
+      "Keep personal data out of the AI layer by design, and put agents on the exceptions and people on the judgement.",
+      "Score every recommendation against what happened next, and own your environment so you can change model freely.",
+    ],
+    next: {
+      href: "/facts",
+      label: "Acta Data, in brief →",
+      text: "Who we are, what we build, what it costs and what we are not - the short, factual version.",
+    },
+    body: [
+      {
+        type: "p",
+        text: "Most of the conversation about AI in business is about models: which one, which vendor, which licence. In operating businesses - lenders, merchants, contact centres, training firms - the model has almost never been what decided whether AI worked. What decided it was everything underneath.",
+      },
+      {
+        type: "p",
+        text: "These are the seven rules we work to. None of them is about the model, and that is the point.",
+      },
+      ...PRINCIPLES.flatMap((r, i): PostBlock[] => [
+        { type: "h2", text: `${i + 1}. ${r.title}` },
+        { type: "p", text: `${r.line} ${r.body}` },
+      ]),
+      {
+        type: "quote",
+        text: "The model is the part you will replace. The data underneath it is the part you keep.",
+      },
+      {
+        type: "checklist",
+        title: "Score yourself against the seven",
+        items: [
+          "Would your AI tools give the same answer to the same question next month?",
+          "Is every disputed business term defined once, somewhere software can read it?",
+          "Can you reproduce last month's figures exactly as they stood?",
+          "Is personal data kept out of your analytics and prompts by the architecture, not by policy alone?",
+          "Are agents doing the repetitive work while people make the calls?",
+          "Is each recommendation checked against what actually happened?",
+          "If your supplier or your model changed tomorrow, would you keep your history?",
+        ],
       },
     ],
   },

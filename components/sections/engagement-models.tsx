@@ -41,11 +41,11 @@ export function EngagementModels() {
         <div className="max-w-3xl">
           <Eyebrow className="mb-5">Engagement models</Eyebrow>
           <h2 className="font-display text-4xl md:text-5xl tracking-tight leading-[1.05]">
-            Choose how you work with us.
+            Where you start from.
           </h2>
           <p className="mt-5 text-lg text-muted-foreground">
-            Same operators, same stack, same standards. Four ways in - the only question is
-            where you&apos;re starting from.
+            Same operators, same stack, same standards. The pricing tier sets the scope; these
+            are the four situations we usually walk into.
           </p>
         </div>
 

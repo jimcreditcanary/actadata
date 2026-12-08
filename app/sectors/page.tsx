@@ -22,7 +22,7 @@ export default function SectorsPage() {
         eyebrow="Sectors"
         title="We already know your value streams."
         accent="Find where yours leaks."
-        lede="Every sector argues about different numbers. We have built the layer underneath those arguments before, which is why we can start with your metrics rather than a discovery phase."
+        lede="Every sector argues about different numbers. We have built the layer underneath those arguments before, which is why we can start with your metrics rather than a blank page."
       />
 
       <section className="py-14 md:py-16">

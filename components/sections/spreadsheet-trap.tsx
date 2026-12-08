@@ -71,7 +71,7 @@ export function SpreadsheetTrap() {
               We remove the manual reporting entirely.
             </h3>
             <p className="mt-4 text-muted-foreground leading-relaxed">
-              No more downloads, no more reconciling, no more version. The data arrives on its
+              No more downloads, no more reconciling, no more versions. The data arrives on its
               own, the numbers agree because they come from one place, and the pack is already
               waiting when you open it. What you get back is the thing you actually wanted:
               time to look at the business instead of assembling it.

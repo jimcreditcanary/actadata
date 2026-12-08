@@ -1,4 +1,4 @@
-import type { DiagramName } from "@/lib/posts";
+import type { DiagramName, GlyphName } from "@/lib/posts";
 
 /**
  * The diagrams in the insight articles, hand-drawn in SVG (Dec 2026).
@@ -502,7 +502,7 @@ export function PostDiagram({ name, caption, alt }: { name: DiagramName; caption
 /* ---------------------------------------------------------------------------
    Card art: a small, wordless abstract of each diagram, for the /blog cards.
 --------------------------------------------------------------------------- */
-function Glyph({ name }: { name: DiagramName }) {
+function Glyph({ name }: { name: GlyphName }) {
   switch (name) {
     case "folder-to-layer":
       return (
@@ -571,6 +571,17 @@ function Glyph({ name }: { name: DiagramName }) {
           )[1]}
         </g>
       );
+    case "seven-rules":
+      return (
+        <g>
+          {[0.9, 0.62, 0.78, 0.5, 0.7, 0.56, 0.84].map((f, i) => (
+            <g key={i}>
+              <circle cx={58} cy={20 + i * 16} r={5} fill={i === 0 ? VIOLET : VIOLET_SOFT} stroke={VIOLET} strokeWidth={1.2} />
+              <rect x={72} y={16.5 + i * 16} width={f * 190} height={7} rx={3.5} fill={VIOLET} fillOpacity={0.3 + (i === 0 ? 0.6 : 0.1)} />
+            </g>
+          ))}
+        </g>
+      );
     case "leadership-spectrum":
       return (
         <g>
@@ -585,7 +596,7 @@ function Glyph({ name }: { name: DiagramName }) {
   }
 }
 
-export function PostGlyph({ name }: { name: DiagramName }) {
+export function PostGlyph({ name }: { name: GlyphName }) {
   return (
     <svg viewBox="0 0 320 140" aria-hidden className="h-full w-full">
       <Glyph name={name} />

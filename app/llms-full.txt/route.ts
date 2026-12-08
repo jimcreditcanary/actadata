@@ -1,5 +1,6 @@
 import { sectors } from "@/lib/sectors";
 import { allPosts, KIND_LABEL, type PostBlock } from "@/lib/posts";
+import { glossary } from "@/lib/glossary";
 import { faqs, howItWorks, SITE } from "@/lib/seo";
 import {
   discoveryOneOffK,
@@ -51,7 +52,7 @@ This is the full-text reference. The shorter index is at ${SITE}/llms.txt.
 
 ## The model
 
-- **The stack, in plain terms**: Google BigQuery is where the data lives, shadcn is what you look at, Claude is who you ask. All Google underneath, inside the client's own secure VPC.
+- **The stack, in plain terms**: Google BigQuery is where the data lives, shadcn is what you look at, Claude is who you ask. The data and dashboards run in the client's own Google Cloud, inside its own secure VPC; Claude runs in the client's own enterprise account.
 - **Recorded once**: every activity is recorded once and never rewritten, carrying four atomic units - cost, revenue, conversion and time - plus its business context. That is what makes value-stream leaks visible and what makes the data usable by AI.
 - **Who it is for**: mid-market and SME operators with enough operational complexity to need a data function and not enough scale to justify five hires for one.
 - **The second brain**: the layer keeps every activity, every decision and what happened next, so it can be asked in real time. Recommendations are generated inside the client's own encoded policy, the decisioning priors are learned from decisions that business has actually made, and each recommendation is scored against the outcome so the next is better.
@@ -107,6 +108,10 @@ ${s.faqs.map(f => `- **${f.q}** ${f.a}`).join("\n")}`
 
 ${faqs.map(f => `### ${f.q}\n\n${f.a}`).join("\n\n")}
 
+## Glossary
+
+${glossary.map(t => `### ${t.term}\n\n${t.short} ${t.long}`).join("\n\n")}
+
 ## Writing - full text
 
 ${
@@ -119,7 +124,7 @@ ${
 ${KIND_LABEL[p.kind]}, published ${p.published}${p.author ? `, by ${p.author}` : ""}. ${SITE}/blog/${p.slug}
 
 ${p.excerpt}
-
+${p.takeaways?.length ? `\nIn short:\n${p.takeaways.map(t => `- ${t}`).join("\n")}\n` : ""}
 ${p.body.map(blockToText).join("\n\n")}`
         )
         .join("\n\n---\n\n")

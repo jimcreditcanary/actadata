@@ -93,8 +93,8 @@ Three things.{" "}
                 ))}
               </ul>
               <p className="mt-5 text-sm text-foreground/90 leading-relaxed">
-                In their place: BI delivery, tracking and decisioning, end to end, for
-                less than half a senior data hire. The whole environment is Terraformed,
+                In their place: BI delivery, tracking and decisioning, end to end, from
+                less than half the cost of a senior data hire. The whole environment is Terraformed,
                 so it hands over cleanly - or we keep running it and wire in new sources
                 as they arrive. Your call, not a contract term.
               </p>
@@ -110,7 +110,7 @@ Three things.{" "}
                 The only thing we&apos;re waiting on is access to your data.
               </h3>
               <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-                No discovery phase to sit through, no procurement marathon. Give us
+                No procurement marathon, and Discovery is an option rather than a gate. Give us
                 read access with personal data excluded, and we start - your first report inside a week.
               </p>
               <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-5">

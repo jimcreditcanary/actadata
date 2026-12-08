@@ -58,8 +58,8 @@ export function EngagementTimeline() {
             <span className="text-electric">Twelve months to not needing us.</span>
           </h2>
           <p className="mt-5 text-lg text-muted-foreground">
-            No discovery phase that bills for six weeks and produces a document. Here is what
-            actually happens, in order.
+            No six-week phase that ends in a document. Here is what actually happens, in
+            order.
           </p>
         </div>
 

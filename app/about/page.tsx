@@ -28,7 +28,7 @@ export default function AboutPage() {
       {/* HowWeWork claims transparency and handover as principles. The quote is a
           client using the word "transparency" unprompted, which is worth more
           here than another paragraph from us saying it about ourselves. */}
-      <Testimonial eyebrow="How that lands" />
+      <Testimonial eyebrow="How that lands" study="the-pipeline-manual-to-autonomous" />
       <ContactFooter />
     </>
   );

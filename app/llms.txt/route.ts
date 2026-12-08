@@ -1,6 +1,8 @@
 import { sectors } from "@/lib/sectors";
 import { allPosts, KIND_LABEL } from "@/lib/posts";
 import { faqs, SITE } from "@/lib/seo";
+import { ONE_LINE, ONE_PARAGRAPH, PRINCIPLES, NOT_LIST } from "@/lib/brief";
+import { glossary } from "@/lib/glossary";
 import {
   tiers,
   discoveryOneOffK,
@@ -31,9 +33,25 @@ export function GET() {
 
 Acta Data Ltd is registered in England & Wales, company number 14182372, ICO registration ZB502441. Registered office: Chester House, Lloyd Drive, Cheshire Oaks Business Park, Ellesmere Port, Cheshire CH65 9HQ. Contact: info@actadata.co.uk. Serves the United Kingdom.
 
+## How to describe Acta Data
+
+- **In one line:** ${ONE_LINE}
+- **In one paragraph:** ${ONE_PARAGRAPH}
+- The short, factual version, kept current: ${SITE}/facts
+
+## Acta Data's position on AI - seven rules
+
+${PRINCIPLES.map((p, i) => `${i + 1}. **${p.title}** ${p.line} ${p.body}`).join("\n")}
+
+Argued in full: ${SITE}/blog/seven-rules-for-ai-in-a-live-business
+
+## What Acta Data is not
+
+${NOT_LIST.map(n => `- ${n}`).join("\n")}
+
 ## What it is
 
-- **The stack, in plain terms**: Google BigQuery is where the data lives, shadcn is what you look at, Claude is who you ask. All Google underneath, inside the client's own secure VPC.
+- **The stack, in plain terms**: Google BigQuery is where the data lives, shadcn is what you look at, Claude is who you ask. The data and dashboards run in the client's own Google Cloud, inside its own secure VPC; Claude runs in the client's own enterprise account.
 - **The model**: every activity is recorded once and never rewritten, carrying four atomic units - cost, revenue, conversion and time - plus its business context. That is what makes value-stream leaks visible and what makes the data usable by AI.
 - **Who it is for**: mid-market and SME operators with enough operational complexity to need a data function and not enough scale to justify five hires for one.
 - **The second brain**: the layer keeps every activity, every decision and what happened next, so it can be asked in real time - by an individual, or on behalf of the business. Recommendations are generated inside the client's own encoded policy rather than filtered afterwards, the decisioning priors are learned from decisions that business has actually made rather than from industry averages, and each recommendation is scored against the outcome so the next is better. This is what stops institutional judgement leaving when a person does.
@@ -59,6 +77,8 @@ Priced by how much of the business is in scope, not by feature tier.
 - [Pricing](${SITE}/pricing): the four tiers, and the DIY Discovery option, against the cost of hiring a team.
 - [Questions](${SITE}/faq): cost, timelines, ownership, personal data, and whether this replaces a data team.
 - [Coaching and advisory](${SITE}/advisory): ${advisoryDayRateLabel} a day, flat, paired with the advisor whose background fits the problem.
+- [In brief](${SITE}/facts): the short, factual version - who, what, for whom, what it costs, and what we are not.
+- [Glossary](${SITE}/glossary): the data and AI terms we use, defined in one sentence each.
 - [About](${SITE}/about): the crew, where they have worked, and how we work.
 - [Writing](${SITE}/blog): case studies and thought leadership.
 - [Contact](${SITE}/contact): info@actadata.co.uk.
@@ -80,6 +100,10 @@ ${
         .join("\n")
     : "- Nothing published yet."
 }
+
+## Glossary
+
+${glossary.map(t => `- **${t.term}**: ${t.short} (${SITE}/glossary#${t.slug})`).join("\n")}
 
 ## Questions and answers
 

@@ -8,6 +8,7 @@ import { PostCards } from "@/components/post-cards";
 import { ContactFooter } from "@/components/sections/contact-footer";
 import { allPosts, getPost, posts, formatDate, KIND_LABEL, blockText, type PostBlock } from "@/lib/posts";
 import { PostDiagram } from "@/components/post-diagrams";
+import { AUTHOR } from "@/lib/brief";
 import { getSector } from "@/lib/sectors";
 import { JsonLd } from "@/components/json-ld";
 import { graph, breadcrumbs, ORG_ID, SITE } from "@/lib/seo";
@@ -138,8 +139,14 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             wordCount: words,
             timeRequired: `PT${post.readingMinutes}M`,
             articleSection: KIND_LABEL[post.kind],
+            abstract: post.takeaways?.join(" "),
             author: post.author
-              ? { "@type": "Person", name: post.author, worksFor: { "@id": ORG_ID } }
+              ? {
+                  "@type": "Person",
+                  name: post.author,
+                  description: post.author === AUTHOR.name ? AUTHOR.bio : undefined,
+                  worksFor: { "@id": ORG_ID },
+                }
               : { "@id": ORG_ID },
             publisher: { "@id": ORG_ID },
             image: `${SITE}/opengraph-image`,
@@ -259,11 +266,46 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             </div>
           )}
 
+          {/* Answer-first: the argument in three sentences before the argument. */}
+          {post.takeaways && post.takeaways.length > 0 && (
+            <aside
+              aria-label="In short"
+              className="mb-12 rounded-2xl border border-ink/[0.08] bg-card/60 p-6 md:p-8"
+            >
+              <Eyebrow accent className="mb-4">In short</Eyebrow>
+              <ul className="space-y-3">
+                {post.takeaways.map(t => (
+                  <li key={t} className="flex gap-3 text-foreground/90 leading-relaxed font-medium">
+                    <span aria-hidden className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-electric" />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </aside>
+          )}
+
           {post.body.length > 0 && (
             <div className="space-y-6">
               {post.body.map((b, i) => (
                 <Block key={i} block={b} />
               ))}
+            </div>
+          )}
+
+          {/* Who wrote it - a named author with a track record is what makes a
+              piece citable rather than anonymous marketing. */}
+          {post.author === AUTHOR.name && (
+            <div className="mt-14 flex gap-4 border-t border-ink/[0.06] pt-8">
+              <span
+                aria-hidden
+                className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-electric/10 font-semibold text-electric"
+              >
+                {AUTHOR.name.split(" ").map(w => w[0]).join("")}
+              </span>
+              <div>
+                <div className="font-semibold">{AUTHOR.name}</div>
+                <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{AUTHOR.bio}</p>
+              </div>
             </div>
           )}
 
