@@ -19,7 +19,7 @@ import { ContactFooter } from "@/components/sections/contact-footer";
  *                              coaching and advisory by the day (one strip)
  *   5. How it runs           - five stages, metric tree, second brain
  *   6. Who it is for         - every seat at the leadership table
- *   7. Proof                 - the case study, as a navy band
+ *   7. Proof                 - the case study, on the opal surface
  *   8. Your sector           - chips to every sector page
  *   9. Objections            - six questions, verbatim from /faq
  *  10. Talk to us            - navy contact band + footer

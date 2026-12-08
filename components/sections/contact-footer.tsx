@@ -67,7 +67,7 @@ export function ContactFooter({ hideHeading = false }: { hideHeading?: boolean }
       <footer className="border-t border-ink/[0.08] py-10">
         <div className="container flex flex-col md:flex-row items-start justify-between gap-6 text-sm text-muted-foreground">
           <div className="flex flex-col gap-3">
-            <Logo />
+            <Logo id="footer-logo" />
             <div className="text-xs">Data and AI transformation: fast, open, and yours to keep.</div>
           </div>
           <div className="md:text-right space-y-1">

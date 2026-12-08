@@ -5,7 +5,7 @@ import { featuredStudy } from "@/lib/posts";
 import { getSector } from "@/lib/sectors";
 
 /**
- * The proof, as a navy band. Everything comes from the first published case
+ * The proof, on the opal surface. Everything comes from the first published case
  * study in lib/posts.ts - title, excerpt, stats, the before/after rows, what was
  * built, and the client's quote - so this cannot say anything the case study
  * page does not. Renders nothing until a case study exists.
@@ -19,7 +19,11 @@ export function HomeCaseStudy() {
   const href = `/blog/${study.slug}`;
 
   return (
-    <section className="band py-16 md:py-28">
+    /* Light since Dec 2026 (Shaun: keep the light scale) - the opal surface
+       rather than the navy band it used to be. */
+    <section className="relative isolate overflow-hidden border-y border-ink/[0.06] py-16 md:py-28">
+      <div aria-hidden className="absolute inset-0 -z-10 opal opal-full" />
+      <div aria-hidden className="absolute inset-0 -z-10 opal-play opal-full opacity-80" />
       <div className="container">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="max-w-3xl">
@@ -58,7 +62,7 @@ export function HomeCaseStudy() {
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[1.45fr_1fr] items-stretch">
           {study.beforeAfter && study.beforeAfter.length > 0 && (
-            <div className="light rounded-2xl p-6 md:p-8">
+            <div className="rounded-2xl border border-ink/[0.08] bg-background p-6 md:p-8 shadow-[0_16px_36px_-24px_rgb(7_10_26/0.12)]">
               <h3 className="text-xl font-semibold tracking-tight">Before and after</h3>
               {/* A three-column table needs ~30rem, so on a phone it would scroll
                   sideways inside a card. Below sm the same rows stack instead:
@@ -102,7 +106,7 @@ export function HomeCaseStudy() {
           {study.work && study.work.length > 0 && (
             /* Off below md - the full story is one tap away, and stacked on a
                phone this list alone was ~700px. */
-            <div className="hidden md:block rounded-2xl border border-ink/[0.1] p-6 md:p-8">
+            <div className="hidden md:block rounded-2xl border border-ink/[0.08] bg-background/70 p-6 md:p-8">
               <h3 className="text-xl font-semibold tracking-tight">What we built</h3>
               <ul className="mt-5 space-y-3.5 text-[15px] leading-relaxed text-foreground/85">
                 {study.work.map(w => (

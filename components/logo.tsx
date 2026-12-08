@@ -9,7 +9,16 @@ import { cn } from "@/lib/utils";
  * The same SVG also lives at /public/logo.svg for external consumers
  * (OG cards, etc.).
  */
-export function Logo({ className }: { className?: string }) {
+export function Logo({
+  className,
+  /** Prefix for the shimmer's SVG ids. The logo renders twice on a page (nav
+      and footer), so each placement passes its own to keep ids unique. */
+  id = "logo",
+}: {
+  className?: string;
+  id?: string;
+}) {
+  const uid = `${id}-sheen`;
   return (
     <span className={cn("inline-flex items-center select-none", className)}>
       {/* The accessible name lives on the SVG itself (role="img" + aria-label):
@@ -27,6 +36,33 @@ export function Logo({ className }: { className?: string }) {
         role="img"
         aria-label="Acta Data"
       >
+        <defs>
+          {/* The shimmer: an opal band of light (lilac, white, ice, mint) that
+              sweeps across the letters, then rests - a quarter of the cycle
+              moving, the rest still. Masked to the glyphs, so it only ever
+              lights the mark itself. Hidden under reduced motion (globals.css
+              .logo-sheen), since SMIL ignores the media query. */}
+          <linearGradient id={`${uid}-grad`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="700" y2="200">
+            <stop offset="0" stopColor="#C4B5FD" stopOpacity="0" />
+            <stop offset="0.3" stopColor="#C4B5FD" stopOpacity="0.75" />
+            <stop offset="0.5" stopColor="#FFFFFF" stopOpacity="0.95" />
+            <stop offset="0.68" stopColor="#BAE6FD" stopOpacity="0.75" />
+            <stop offset="0.82" stopColor="#A7F3D0" stopOpacity="0.5" />
+            <stop offset="1" stopColor="#A7F3D0" stopOpacity="0" />
+            <animateTransform
+              attributeName="gradientTransform"
+              type="translate"
+              values="-800 0; 1700 0; 1700 0"
+              keyTimes="0; 0.28; 1"
+              dur="6.5s"
+              repeatCount="indefinite"
+            />
+          </linearGradient>
+          <mask id={`${uid}-mask`} maskUnits="userSpaceOnUse" x="0" y="0" width="1542" height="857">
+            <use href={`#${uid}-glyphs`} style={{ color: "#fff" }} />
+          </mask>
+        </defs>
+        <g id={`${uid}-glyphs`}>
         <path d="M448.5 33.5L482 0H686.5L719.5 33.5L753 66V132H646V99H517V265H646V237.5H753V301.5L719.5 333.5L686.5 367H482L448.5 333.5L415 301.5V69L448.5 33.5Z" fill="currentColor"/>
         <path d="M817 0H1140V99H1034.5V367H935V99H817V0Z" fill="currentColor"/>
         <path d="M817 490H1140V589H1034.5V857H935V589H817V490Z" fill="currentColor"/>
@@ -35,6 +71,14 @@ export function Logo({ className }: { className?: string }) {
         <path d="M1542 857H1447.5V797H1321V857H1219V628L1285.5 556.5L1346.5 490H1542V857ZM1386.42 587L1349.11 628L1321 660V694H1447V587H1386.42Z" fill="currentColor"/>
         <path d="M1542 367H1447.5V307H1321V367H1219V138L1285.5 66.5L1346.5 0H1542V367ZM1386.42 97L1349.11 138L1321 170V204H1447V97H1386.42Z" fill="currentColor"/>
         <path d="M323 367H228.5V307H102V367H0V138L66.5 66.5L127.5 0H323V367ZM167.423 97L130.107 138L102 170V204H228V97H167.423Z" fill="currentColor"/>
+        </g>
+        <rect
+          className="logo-sheen"
+          width="1542"
+          height="857"
+          fill={`url(#${uid}-grad)`}
+          mask={`url(#${uid}-mask)`}
+        />
       </svg>
     </span>
   );

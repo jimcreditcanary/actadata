@@ -321,6 +321,7 @@
 .opal-play.opal-full, .opal-sheen.opal-full { -webkit-mask-image: none; mask-image: none; }
 @media (prefers-reduced-motion: reduce) {
   .opal-play, .opal-sheen { animation: none !important; }
+  .logo-sheen { display: none; }
   .opal-sheen { background-position: 40% 0; }
 }
 
