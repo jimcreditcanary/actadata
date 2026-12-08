@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Eyebrow } from "@/components/eyebrow";
 import { plans } from "@/components/sections/pricing";
-import { tiers } from "@/lib/economics";
+import { tiers, advisoryDayRateLabel } from "@/lib/economics";
 
 /**
  * The three priced ways in, on the home page.
@@ -87,6 +87,33 @@ export function HomeEngagements() {
               </div>
             </div>
           ))}
+        </div>
+
+        {/* The way in without a build, kept to one strip: the full section
+            (components/sections/advisory.tsx) is ~1,470px on a phone and home
+            has a mobile height budget, so this links to it on /pricing. */}
+        <div className="relative isolate mt-5 overflow-hidden rounded-2xl border border-ink/[0.08] p-5 md:p-8">
+          <div aria-hidden className="absolute inset-0 -z-10 opal opal-full" />
+          <div aria-hidden className="absolute inset-0 -z-10 opal-play opal-full" />
+          <div aria-hidden className="absolute inset-0 -z-10 opal-sheen opal-full" />
+          <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-10">
+            <div className="max-w-2xl">
+              <Eyebrow accent className="mb-3">Coaching and advisory</Eyebrow>
+              <h3 className="font-display text-2xl md:text-3xl tracking-tight leading-tight">
+                Not ready for a build?{" "}
+                <span className="text-electric">{advisoryDayRateLabel} a day, flat.</span>
+              </h3>
+              <p className="mt-3 text-muted-foreground leading-relaxed">
+                Tell us the problem and we pair you with the advisor whose background fits it.
+              </p>
+            </div>
+            <Link
+              href="/pricing#advisory"
+              className="shrink-0 text-sm font-medium text-electric hover:underline md:inline-flex md:items-center md:justify-center md:rounded-lg md:border md:border-ink/[0.12] md:bg-background/80 md:px-5 md:py-3 md:text-foreground md:no-underline md:hover:border-electric/40 md:hover:text-electric md:transition-colors"
+            >
+              How advisory works →
+            </Link>
+          </div>
         </div>
 
         <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">

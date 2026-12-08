@@ -15,7 +15,8 @@ import { ContactFooter } from "@/components/sections/contact-footer";
  *   1. The promise          - transformation, built and handed over (hero)
  *   2. Who we've worked with - the brand strip
  *   3. Why it stalls         - AI is only as good as the data under it
- *   4. Ways in, with prices  - Discovery, one area, whole business
+ *   4. Ways in, with prices  - Discovery, one area, whole business, and
+ *                              coaching and advisory by the day (one strip)
  *   5. How it runs           - five stages, metric tree, second brain
  *   6. Who it is for         - every seat at the leadership table
  *   7. Proof                 - the case study, as a navy band
