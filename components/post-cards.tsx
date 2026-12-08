@@ -18,24 +18,29 @@ export function PostCards({
   /** 2 on an index page where the cards are the page content, 3 inside a
       section that already has its own h2 above them. */
   headingLevel = 3,
+  /** Show only the first N cards below lg - for home, where a third stacked card
+      cost 330px on a phone and left an orphan on the 2-column tablet row. */
+  narrowLimit,
 }: {
   posts: Post[];
   columns?: 2 | 3;
   headingLevel?: 2 | 3;
+  narrowLimit?: number;
 }) {
   if (posts.length === 0) return null;
   const Heading = headingLevel === 2 ? "h2" : "h3";
 
   return (
     <div className={`grid gap-5 ${columns === 3 ? "md:grid-cols-2 lg:grid-cols-3" : "md:grid-cols-2"}`}>
-      {posts.map(p => {
+      {posts.map((p, i) => {
         const sector = p.sector ? getSector(p.sector) : undefined;
         const isStudy = p.kind === "case-study";
+        const display = narrowLimit !== undefined && i >= narrowLimit ? "hidden lg:flex" : "flex";
         return (
           <Link
             key={p.slug}
             href={`/blog/${p.slug}`}
-            className="group flex flex-col rounded-2xl border border-white/[0.08] bg-card/50 p-6 md:p-7 transition-colors hover:border-electric/30"
+            className={`group ${display} flex-col rounded-2xl border border-white/[0.08] bg-card/50 p-6 md:p-7 transition-colors hover:border-electric/30`}
           >
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
               <span className="text-electric">{KIND_LABEL[p.kind]}</span>
@@ -84,11 +89,13 @@ export function PostSection({
   heading = "Writing",
   title = "How we think about this.",
   cta,
+  narrowLimit,
 }: {
   posts: Post[];
   heading?: string;
   title?: string;
   cta?: { href: string; label: string };
+  narrowLimit?: number;
 }) {
   if (posts.length === 0) return null;
 
@@ -102,7 +109,7 @@ export function PostSection({
           </h2>
         </div>
         <div className="mt-10">
-          <PostCards posts={posts} columns={posts.length >= 3 ? 3 : 2} />
+          <PostCards posts={posts} columns={posts.length >= 3 ? 3 : 2} narrowLimit={narrowLimit} />
         </div>
         {cta && (
           <div className="mt-8">

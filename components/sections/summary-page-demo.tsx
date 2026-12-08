@@ -78,7 +78,12 @@ export function SummaryPageDemo() {
                       trend under the objectives fills the left column so both
                       sides land within a few pixels of each other. */}
                   <div className="mt-3 grid gap-3 lg:grid-cols-3 items-stretch">
-                    <div className="lg:col-span-2 flex flex-col gap-3">
+                    {/* Below md this column comes off: stacked on a phone the demo
+                        was 3,306px, the tallest block on home by a distance. The
+                        scorecard and the alert queue are the two halves of the
+                        argument - whole business, and what needs you - so they
+                        stay; objectives and trend are the detail. */}
+                    <div className="hidden md:flex lg:col-span-2 flex-col gap-3">
                       <SummaryOkrs okrs={v.okrs} />
                       <SummaryTrend data={v.trend} label={v.trendLabel} />
                     </div>

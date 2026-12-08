@@ -24,12 +24,15 @@ export function SectorTeaser() {
           </p>
         </div>
 
-        <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Two columns even on a phone: eleven full-width rows were 714px of
+            mostly empty card. Labels may wrap to two lines there, which still
+            reads as a list of names and halves the height. */}
+        <div className="mt-10 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-3">
           {sectors.map(s => (
             <Link
               key={s.slug}
               href={`/sectors/${s.slug}`}
-              className="group flex items-baseline justify-between gap-4 rounded-xl border border-white/[0.07] bg-navy-100/40 px-5 py-4 transition-colors hover:border-electric/30"
+              className="group flex items-baseline justify-between gap-2 sm:gap-4 rounded-xl border border-white/[0.07] bg-navy-100/40 px-3.5 py-3 sm:px-5 sm:py-4 transition-colors hover:border-electric/30"
             >
               <span className="text-sm font-semibold tracking-tight group-hover:text-electric transition-colors">
                 {s.label}

@@ -39,7 +39,8 @@ export function PricingTeaser() {
               senior data hire (~£{seniorHireLoadedK}k). No lock-in, and you own everything we
               build as we build it.
             </p>
-            <p className="mt-4 text-sm text-muted-foreground">
+            {/* Small print, so it goes on a phone; /pricing says it in full. */}
+            <p className="mt-4 hidden sm:block text-sm text-muted-foreground">
               Each tier covers a stated number of source systems and entities rather than a
               revenue band - a large, simple business is a cheaper build than a small, complex
               one, and the price should say so.

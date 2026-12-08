@@ -37,6 +37,9 @@ const principles = [
  * punchy enough to carry the ethos on their own, and the panel headline. The
  * paragraphs and the full argument stay on /about. In full it was 2,153px of a
  * phone screen - the titles do most of that work in a quarter of the space.
+ *
+ * Unused since Dec 2026: home dropped this section to get back under its mobile
+ * height budget (see app/page.tsx). Kept so it can return in one line.
  */
 export function HowWeWork({ compact = false }: { compact?: boolean }) {
   return (

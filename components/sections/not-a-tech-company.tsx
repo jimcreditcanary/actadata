@@ -30,10 +30,11 @@ const workbooks = [
 ];
 
 /**
- * `compact` is the home rendering: the objection, the filenames and the
- * size argument. The three "what you get" columns come off, because home already
- * answers that question three times over - but the filename list stays, because
- * it is the only part that makes somebody recognise themselves.
+ * `compact` is the home rendering: the objection, four of the filenames and
+ * (from md up) the size argument. The three "what you get" columns come off,
+ * because home already answers that question three times over - but the filename
+ * list stays, because it is the only part that makes somebody recognise
+ * themselves. Four is enough to do that; the full eight live on sector pages.
  */
 export function NotATechCompany({ compact = false }: { compact?: boolean }) {
   return (
@@ -73,7 +74,7 @@ export function NotATechCompany({ compact = false }: { compact?: boolean }) {
               one container it is a folder listing, which is both tighter and a
               better metaphor. */}
           <div className="mt-5 rounded-2xl border border-white/[0.07] bg-navy-100/40 divide-y divide-white/[0.05]">
-            {(compact ? workbooks.slice(0, 6) : workbooks).map(w => (
+            {(compact ? workbooks.slice(0, 4) : workbooks).map(w => (
               <div
                 key={w.file}
                 className="flex flex-col gap-1 p-4 md:flex-row md:items-baseline md:justify-between md:gap-8 md:px-6 md:py-4"
@@ -126,7 +127,14 @@ export function NotATechCompany({ compact = false }: { compact?: boolean }) {
         </div>
         )}
 
-        <div className="mt-12 rounded-2xl border border-electric/25 bg-gradient-to-b from-electric/[0.07] to-transparent p-7 md:p-9 glow-ring">
+        {/* Compact (home) drops this panel on a phone. Its price argument is made
+            again by PricingTeaser further down, and its links are covered by
+            SectorTeaser - on a 390px screen it was 520px saying both twice. */}
+        <div
+          className={`mt-12 rounded-2xl border border-electric/25 bg-gradient-to-b from-electric/[0.07] to-transparent p-7 md:p-9 glow-ring ${
+            compact ? "hidden md:block" : ""
+          }`}
+        >
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-14 items-start">
             <h3 className="text-2xl md:text-3xl font-semibold tracking-tight leading-tight">
               You are not too small for this.{" "}
