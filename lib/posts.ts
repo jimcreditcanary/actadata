@@ -108,6 +108,13 @@ export type Post = {
    * prospect lands on are the same document.
    */
   pdf?: string;
+  /**
+   * Case-study only. The study the home page, the hero's story button and the
+   * featured quote lead with. Explicit rather than "newest", so publishing a new
+   * study never silently swaps what the home page sells (Dec 2026: The Pipeline
+   * and Mojo CX went up after The Digital DRA, which stays the lead).
+   */
+  featured?: boolean;
 };
 
 /**
@@ -431,6 +438,7 @@ const caseStudyPosts: Post[] = [
     author: "Shaun Adams",
     client: "The Digital DRA",
     sector: "debt-management",
+    featured: true,
     /* No `pdf` (Dec 2026): Shaun wants the full page to be the case study, not a
        download. The file stays in /public so links already sent keep working;
        setting this field again brings every download link back. */
@@ -552,6 +560,214 @@ const caseStudyPosts: Post[] = [
       },
     ],
   },
+
+  /* The Pipeline and Mojo CX (Dec 2026). Both named with Shaun's approval, and
+     both quotes are LinkedIn recommendations their authors agreed to see used
+     here, quoted in full. Shaun asked for NO figures in either study - keep it
+     that way unless he supplies some. Client descriptions are paraphrased from
+     their own sites (execpipeline.com, mojo.cx). */
+  {
+    slug: "the-pipeline-manual-to-autonomous",
+    kind: "case-study",
+    title: "From fully manual to a fully autonomous coaching operation",
+    seoTitle: "The Pipeline: manual to autonomous coaching delivery",
+    excerpt:
+      "The Pipeline develops, promotes and retains senior women leaders. Its coaching workflow - onboarding, delivery and the servicing around it - ran by hand. We mapped every process, rebuilt the infrastructure underneath, and took it from fully manual to fully autonomous.",
+    metaDescription:
+      "How The Pipeline, a women's leadership development business, took its coaching workflow from fully manual to fully autonomous - onboarding to delivery.",
+    published: "2026-12-08",
+    readingMinutes: 4,
+    author: "Shaun Adams",
+    client: "The Pipeline",
+    sector: "recruitment-training",
+    situation: [
+      "The coaching workflow ran by hand, from onboarding a participant through to delivering the programme.",
+      "Data was not captured in every critical area, so insight had to be assembled manually.",
+      "Processes and infrastructure had grown piece by piece rather than to a design.",
+    ],
+    work: [
+      "A full process-mapping programme across the business, end to end.",
+      "A full data audit and a data catalogue, so the business knew what it held and where.",
+      "Data capture put in place in every critical area.",
+      "Infrastructure and internal processes rebuilt and streamlined around one system architecture.",
+      "End-to-end automation of servicing, and of the coaching workflow from onboarding to delivery.",
+      "Automated insights packages, and a data foundation driving AI outputs for the service itself.",
+    ],
+    outcome: [
+      "The coaching workflow went from fully manual to fully autonomous - onboarding, delivery and servicing.",
+      "Insight is produced automatically, from data captured at source rather than assembled by hand.",
+      "Leaner processes on a single architecture, with cost savings across the operation.",
+      "Delivered on time, with the leadership team on one page behind it.",
+    ],
+    quote: {
+      text: "Shaun helped us to understand how data and insights drive advantage and how we could use our data assets to build better products and scale the company. He perfectly straddles the top line strategic view with being able to dive into the detail where needed. Importantly, Shaun balanced conflicting stakeholder views to get us on one page, delivering the project in time. I would highly recommend him.",
+      name: "Kathryn Gallan",
+      role: "Director, The Pipeline",
+    },
+    body: [
+      { type: "h2", text: "Personal by design. The machinery didn't need to be." },
+      {
+        type: "p",
+        text: "The Pipeline helps organisations develop, promote and retain senior women leaders, through leadership programmes, DEI consultancy and one-to-one executive coaching. The service is personal by design. The machinery behind it - onboarding, scheduling, servicing, reporting - was being run by hand.",
+      },
+      {
+        type: "p",
+        text: "So the first job was not automation. It was a map: every process, end to end - how a participant was onboarded, how coaching was arranged and delivered, how clients were serviced, and where data was or was not captured along the way.",
+      },
+      {
+        type: "quote",
+        text: "Automating a process nobody has mapped only makes the confusion faster.",
+      },
+      { type: "h2", text: "Audit, catalogue, capture" },
+      {
+        type: "p",
+        text: "A full data audit and a data catalogue told the business what it actually held, and where. Where the critical areas had gaps, we put capture in place at source - so the data that insight depends on is collected as the work happens, not reconstructed afterwards.",
+      },
+      { type: "h2", text: "Rebuilt to one architecture" },
+      {
+        type: "p",
+        text: "The infrastructure and internal processes were then rebuilt and streamlined around a single system architecture. Fewer hand-offs, fewer places for the same work to be done twice, and the cost savings that follow from both.",
+      },
+      { type: "h2", text: "From manual to autonomous" },
+      {
+        type: "p",
+        text: "On that foundation the coaching workflow was automated end to end: onboarding, delivery and the servicing around it. Insights packages are produced automatically, and the same data now drives AI outputs inside the service itself.",
+      },
+      {
+        type: "p",
+        text: "The coaches still coach. The workflow around them runs on its own.",
+      },
+      { type: "h2", text: "One page, on time" },
+      {
+        type: "p",
+        text: "A programme that touches every process touches everyone, and not everyone starts from the same view. Getting the leadership team onto one page was as much a part of the work as the architecture - and it is why it landed on time.",
+      },
+    ],
+  },
+  {
+    slug: "mojo-cx-advisory-and-consultancy-build",
+    kind: "case-study",
+    title: "Advisory, and a data consultancy built from the COO seat",
+    seoTitle: "Mojo CX: fractional COO and a data consultancy built out",
+    excerpt:
+      "Mojo CX builds AI for contact centres - transcription, automated QA and agent coaching. As its fractional COO we advised across the business and built out its data consultancy, with pods of full data teams running consultancy programmes across multiple clients.",
+    metaDescription:
+      "How Acta Data, as fractional COO, advised Mojo CX and built out its data consultancy: full data teams in pods, running programmes across multiple clients.",
+    published: "2026-12-08",
+    readingMinutes: 3,
+    author: "Shaun Adams",
+    client: "Mojo CX",
+    sector: "customer-service",
+    situation: [
+      "Mojo CX wanted to grow a data consultancy alongside its contact-centre platform, and needed operational leadership to build it.",
+      "Its own products - transcription and agent coaching - held data the business could make far more of.",
+    ],
+    work: [
+      "Advisory services across the business, as fractional COO - strategic, and operational where that was the quicker way to get something done.",
+      "Built out the data consultancy on a bespoke pod model: each pod a full data team, running consultancy programmes across multiple clients.",
+      "Led the strategy and design of a new proposition focused on data transformation.",
+      "Data support for the consultancy programmes, and an analytics programme capturing better data from Mojo's transcription and agent-coaching products.",
+    ],
+    outcome: [
+      "A data consultancy running programmes across multiple clients, on a delivery model built to grow a pod at a time.",
+      "A new data-transformation proposition, designed and taken to clients.",
+      "Better data captured from Mojo's own products, feeding the work.",
+    ],
+    quote: {
+      text: "I had the pleasure of working with Shaun on a consulting project where he led the strategy & design of a new proposition focused on data transformation. Shaun demonstrated exceptional ability to think outside the box and come up with innovative solutions that added real value for our clients. His can-do attitude and passion for creating positive change were truly inspiring. Shaun's technical expertise combined with his trusted nature made him an invaluable team member, even though we worked together for a short time. I would highly recommend Shaun for any role where his skills and attitude can make a real impact.",
+      name: "Sean Northam",
+      role: "Mojo CX",
+    },
+    body: [
+      { type: "h2", text: "Advice from someone who has to deliver it" },
+      {
+        type: "p",
+        text: "Mojo CX builds AI for contact centres: live transcription, automated quality assurance, agent coaching and conversation analytics. We worked with it as fractional COO - advising the leadership team, and running parts of the operation where that was the quicker way to get something done.",
+      },
+      {
+        type: "p",
+        text: "That combination is the point. Advice from someone who has never had to deliver it tends to stop at the slide.",
+      },
+      { type: "h2", text: "A consultancy built in pods" },
+      {
+        type: "p",
+        text: "The data consultancy was built out on a bespoke pod model. Each pod was a full data team, able to run a consultancy programme end to end and to work across several client projects at once - so delivery could grow a pod at a time.",
+      },
+      { type: "h2", text: "The data support behind it" },
+      {
+        type: "p",
+        text: "Behind the consultancy sat the data support that ran its programmes, and an analytics programme of its own to capture better data from Mojo's products - transcription and agent coaching - so the business learned more from what its platform already saw.",
+      },
+      { type: "h2", text: "A new proposition" },
+      {
+        type: "p",
+        text: "Alongside the build-out, we led the strategy and design of a new proposition focused on data transformation, shaped around what Mojo's clients needed.",
+      },
+    ],
+  },
+  /* Ruler Analytics (Dec 2026): named per Shaun; NO quote exists, and no
+     figures by his instruction. Product descriptions (MMM, DDA via Markov chain
+     modelling) paraphrased from ruleranalytics.com; the grant is from Shaun -
+     the site does not mention it. */
+  {
+    slug: "ruler-analytics-fractional-cdo",
+    kind: "case-study",
+    title: "Fractional CDO: a Smart grant won, then MMM and data-driven attribution",
+    seoTitle: "Ruler Analytics: fractional CDO, Smart grant, MMM and DDA",
+    excerpt:
+      "Ruler Analytics is a marketing measurement and attribution platform. As its fractional Chief Data Officer, we supported the design and win of an Innovate UK Smart grant, then the technical implementation of its Marketing Mix Model and data-driven attribution.",
+    metaDescription:
+      "How Acta Data, as fractional CDO, helped Ruler Analytics win an Innovate UK Smart grant and implement Marketing Mix Modelling and data-driven attribution.",
+    published: "2026-12-08",
+    readingMinutes: 3,
+    author: "Shaun Adams",
+    client: "Ruler Analytics",
+    sector: "saas-startups",
+    situation: [
+      "Ruler was taking its platform from rule-based attribution into statistical modelling: a Marketing Mix Model and data-driven attribution.",
+      "Work of that kind needs senior data leadership, and the funding to do it properly.",
+    ],
+    work: [
+      "Fractional Chief Data Officer support to the leadership team.",
+      "Supported the design of an Innovate UK Smart grant application, through to the win.",
+      "Supported the technical implementation of the Marketing Mix Model.",
+      "Supported the technical implementation of the data-driven attribution (DDA) process.",
+    ],
+    outcome: [
+      "Grant funding won for the work.",
+      "Ruler now offers Marketing Mix Modelling and data-driven attribution alongside its multi-touch attribution.",
+    ],
+    body: [
+      { type: "h2", text: "A data leader, part-time" },
+      {
+        type: "p",
+        text: "Ruler Analytics links marketing activity to the leads, sales and revenue it produces. When the product is measurement, the data thinking behind it is the product. We worked with Ruler as its fractional Chief Data Officer - senior data leadership, without a full-time hire.",
+      },
+      { type: "h2", text: "Funding the work" },
+      {
+        type: "p",
+        text: "Modelling of this kind is research and development as much as engineering. We supported the design of an Innovate UK Smart grant application through to a successful award, so the work was funded to be done properly rather than squeezed in around the roadmap.",
+      },
+      { type: "h2", text: "From rules to models" },
+      {
+        type: "p",
+        text: "Rule-based attribution hands out credit by a fixed rule: first click, last click, an even split. Data-driven attribution learns the credit from the journeys that actually converted - Ruler's uses Markov chain modelling. A Marketing Mix Model works from the other end: a statistical view of how spend across channels moves revenue, including the channels that never produce a click.",
+      },
+      {
+        type: "quote",
+        text: "Attribution tells you which touch got the credit. A mix model tells you which spend moved the number.",
+      },
+      {
+        type: "p",
+        text: "We supported the technical implementation of both - the Marketing Mix Model and the data-driven attribution process.",
+      },
+      { type: "h2", text: "Theirs to run" },
+      {
+        type: "p",
+        text: "The models are Ruler's, and so is the team that runs them. Our part was the senior data leadership around them: the design, the funding case, and support through implementation. That is what fractional leadership is for.",
+      },
+    ],
+  },
 ];
 
 export const posts: Post[] = [...caseStudyPosts, ...insightPosts];
@@ -565,6 +781,8 @@ const byNewest = (a: Post, b: Post) => b.published.localeCompare(a.published);
 
 export const allPosts = () => [...posts].sort(byNewest);
 export const caseStudies = () => allPosts().filter(p => p.kind === "case-study");
+/** The lead study: the one marked `featured`, else the newest. */
+export const featuredStudy = () => caseStudies().find(p => p.featured) ?? caseStudies()[0];
 export const insights = () => allPosts().filter(p => p.kind === "insight");
 export const getPost = (slug: string) => posts.find(p => p.slug === slug);
 export const postsForSector = (sectorSlug: string) =>
@@ -595,7 +813,8 @@ export type FeaturedQuote = {
 };
 
 export const featuredQuote = (): FeaturedQuote | undefined => {
-  const study = caseStudies().find(p => p.quote?.text);
+  const lead = featuredStudy();
+  const study = lead?.quote?.text ? lead : caseStudies().find(p => p.quote?.text);
   if (!study?.quote) return undefined;
   return { ...study.quote, client: study.client, href: `/blog/${study.slug}` };
 };

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Eyebrow } from "@/components/eyebrow";
 import { Button } from "@/components/ui/button";
-import { caseStudies } from "@/lib/posts";
+import { featuredStudy } from "@/lib/posts";
 import { getSector } from "@/lib/sectors";
 
 /**
@@ -13,7 +13,7 @@ import { getSector } from "@/lib/sectors";
  * The quote appears ONCE and in full, as the client approved it.
  */
 export function HomeCaseStudy() {
-  const study = caseStudies()[0];
+  const study = featuredStudy();
   if (!study) return null;
   const sector = study.sector ? getSector(study.sector) : undefined;
   const href = `/blog/${study.slug}`;

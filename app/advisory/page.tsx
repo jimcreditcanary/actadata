@@ -11,6 +11,7 @@ import {
   AdvisoryUses,
 } from "@/components/sections/advisory";
 import { advisoryDayRateLabel, discoveryOneOffK, discoveryCreditNote } from "@/lib/economics";
+import { getPost } from "@/lib/posts";
 
 export const metadata: Metadata = {
   title: `Coaching and advisory: ${advisoryDayRateLabel} a day, flat`,
@@ -30,7 +31,12 @@ export const metadata: Metadata = {
  * All content comes from components/sections/advisory.tsx and the rate from
  * lib/economics.ts, shared with /pricing and home.
  */
+const PROOF_SLUGS = ["mojo-cx-advisory-and-consultancy-build", "the-pipeline-manual-to-autonomous"];
+
 export default function AdvisoryPage() {
+  const proof = PROOF_SLUGS.map(getPost).filter(
+    (p): p is NonNullable<ReturnType<typeof getPost>> => !!p?.quote?.text
+  );
   return (
     <>
       <Breadcrumbs trail={[{ name: "Coaching and advisory", path: "/advisory" }]} />
@@ -105,6 +111,57 @@ export default function AdvisoryPage() {
           </div>
         </div>
       </section>
+
+      {/* What clients say - both quotes in full, read from the case studies in
+          lib/posts.ts so the page and the studies can never quote differently.
+          Mojo CX first: it is the advisory engagement. */}
+      {proof.length > 0 && (
+        <section className="relative pb-16 md:pb-20">
+          <div className="container">
+            <div className="max-w-3xl">
+              <Eyebrow className="mb-5">What clients say</Eyebrow>
+              <h2 className="font-display text-4xl md:text-5xl tracking-tight leading-[1.05]">
+                Strategy, and the detail.
+                <span className="block text-electric">In the same person.</span>
+              </h2>
+            </div>
+            <div className="mt-10 grid gap-5 lg:grid-cols-2">
+              {proof.map(p => (
+                <figure
+                  key={p.slug}
+                  className="flex flex-col rounded-2xl border border-ink/[0.09] bg-background p-7 md:p-8 shadow-[0_16px_36px_-24px_rgb(7_10_26/0.12)]"
+                >
+                  <span aria-hidden className="font-display text-5xl leading-none text-electric">
+                    &ldquo;
+                  </span>
+                  <blockquote className="mt-2 mb-6 text-foreground/90 leading-relaxed">
+                    {p.quote!.text}
+                  </blockquote>
+                  <figcaption className="mt-auto pt-6 flex flex-wrap items-end justify-between gap-3 border-t border-ink/[0.06]">
+                    <span>
+                      <span className="block font-semibold">{p.quote!.name}</span>
+                      <span className="block text-sm text-muted-foreground">{p.quote!.role}</span>
+                    </span>
+                    <Link
+                      href={`/blog/${p.slug}`}
+                      className="text-sm font-medium text-electric hover:underline"
+                    >
+                      Read the {p.client} story →
+                    </Link>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+            {/* Advisory work with no quote to show - linked, never paraphrased into one. */}
+            <p className="mt-6 text-sm text-muted-foreground">
+              Also as fractional leadership:{" "}
+              <Link href="/blog/ruler-analytics-fractional-cdo" className="font-medium text-electric hover:underline">
+                Ruler Analytics, fractional CDO - a Smart grant won, then MMM and data-driven attribution →
+              </Link>
+            </p>
+          </div>
+        </section>
+      )}
 
       {/* Advisory against a build - the breakout alongside the pricing. */}
       <section className="relative py-16 md:py-20 border-t border-ink/[0.04]">

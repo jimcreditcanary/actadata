@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { entryMonthlyK, actaFirstOutputWeeks } from "@/lib/economics";
-import { caseStudies } from "@/lib/posts";
+import { featuredStudy } from "@/lib/posts";
 import { RotatingClause } from "@/components/home/rotating-clause";
 
 /**
@@ -48,7 +48,7 @@ const feed: { tag: string; text: string; state: string; warn?: boolean }[] = [
 ];
 
 export function HomeHero() {
-  const study = caseStudies()[0];
+  const study = featuredStudy();
   const proof = [
     { big: `${actaFirstOutputWeeks} week`, small: "to the first live output" },
     { big: "100%", small: "yours, in your own cloud" },

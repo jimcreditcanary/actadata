@@ -66,6 +66,20 @@ export function PostCards({
               </div>
             )}
 
+            {/* A study published without figures (The Pipeline, Mojo CX, Ruler -
+                Shaun's call) shows what we did instead, so its card is not a
+                headline floating over an empty block. */}
+            {isStudy && !(p.stats && p.stats.length > 0) && p.work && p.work.length > 0 && (
+              <ul className="mt-5 space-y-2">
+                {p.work.slice(0, 3).map(w => (
+                  <li key={w} className="flex gap-2.5 text-sm text-foreground/80 leading-snug">
+                    <span aria-hidden className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-electric" />
+                    {w}
+                  </li>
+                ))}
+              </ul>
+            )}
+
             {/* mt-auto keeps this footer on the bottom edge so cards of different
                 copy lengths still line up along the row. */}
             <div className="mt-auto pt-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-xs text-muted-foreground">

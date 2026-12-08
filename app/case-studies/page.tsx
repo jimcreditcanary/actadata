@@ -10,7 +10,7 @@ import { caseStudies, insights } from "@/lib/posts";
 export const metadata: Metadata = {
   title: "Case studies",
   description:
-    "Delivered work written up properly - the situation, what we built, and the numbers afterwards. Consumer credit, debt management, credit unions, B2B and more.",
+    "Delivered work written up properly - the situation, what we built, and what changed. Data transformation, fractional COO and CDO advisory, across debt management, training, contact centres and SaaS.",
   alternates: { canonical: "/case-studies" },
 };
 
@@ -20,7 +20,8 @@ export const metadata: Metadata = {
  * "case studies" is what a buyer looks for and what a sales email links to.
  */
 export default function CaseStudiesPage() {
-  const studies = caseStudies();
+  /* The featured study leads; the rest newest first. */
+  const studies = [...caseStudies()].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
   const pieces = insights();
   /* One-page PDFs of the studies that have one, for the buyer who wants
      something to forward rather than a link to send. */
@@ -33,13 +34,15 @@ export default function CaseStudiesPage() {
         eyebrow="Case studies"
         title="What we built,"
         accent="and what changed."
-        lede="Written up properly: the situation, the work, and the numbers afterwards."
+        lede="Written up properly: the situation, the work, and what changed - in the client's words where we have them."
       />
 
       <section className="py-14 md:py-16">
         <div className="container">
           {studies.length > 0 ? (
-            <PostCards posts={studies} columns={studies.length >= 3 ? 3 : 2} headingLevel={2} />
+            /* Three across only when the count fills the rows - four studies in
+               threes left one orphaned on its own row. */
+            <PostCards posts={studies} columns={studies.length % 3 === 0 ? 3 : 2} headingLevel={2} />
           ) : (
             /* No placeholder cards - an empty list says so plainly and points at
                the writing and the sector pages, which are full of substance. */
