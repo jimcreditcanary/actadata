@@ -67,7 +67,7 @@ export function EngagementModels() {
                 <div className="mt-6 flex items-center justify-between gap-3">
                   <div className="text-electric font-medium">{m.tier}</div>
                   <Button asChild variant="ghost" size="sm" className="text-foreground/80 hover:text-electric shrink-0">
-                    <a href="#contact">Talk to us →</a>
+                    <a href="#contact">Book a 30-minute call →</a>
                   </Button>
                 </div>
               </CardContent>

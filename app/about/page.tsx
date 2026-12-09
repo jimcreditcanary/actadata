@@ -5,6 +5,9 @@ import { Crew } from "@/components/sections/crew";
 import { HowWeWork } from "@/components/sections/how-we-work";
 import { Testimonial } from "@/components/sections/testimonial";
 import { ContactFooter } from "@/components/sections/contact-footer";
+import { AdvisorCard } from "@/components/advisor-card";
+import { Eyebrow } from "@/components/eyebrow";
+import { people } from "@/lib/people";
 
 export const metadata: Metadata = {
   title: "About: operators first, data people second",
@@ -23,6 +26,24 @@ export default function AboutPage() {
         accent="Data people second."
         lede="We have run these businesses, not just advised them. Open about what we find, at the front edge of what AI can actually do, and working towards the point where you no longer need us."
       />
+      {/* Named people first: About is where a buyer checks who is behind the
+          firm, and until Dec 2026 it named nobody. Cards come from lib/people.ts. */}
+      <section className="py-14 md:py-20">
+        <div className="container">
+          <Eyebrow className="mb-5">Who you work with</Eyebrow>
+          <h2 className="font-display text-3xl md:text-4xl tracking-tight leading-[1.1]">
+            The people behind Acta Data.
+          </h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-2">
+            {people.map(p => (
+              <AdvisorCard key={p.slug} p={p} as="h3" />
+            ))}
+          </div>
+          <a href="/advisors" className="mt-6 inline-block text-sm font-medium text-electric hover:underline">
+            All advisors →
+          </a>
+        </div>
+      </section>
       <Crew />
       <HowWeWork />
       {/* HowWeWork claims transparency and handover as principles. The quote is a

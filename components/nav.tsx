@@ -73,7 +73,7 @@ export function Nav() {
 
         <div className="flex items-center gap-2 shrink-0">
           <Button asChild variant="electric" size="sm">
-            <Link href="/contact">Talk to us</Link>
+            <Link href="/contact">Book a call</Link>
           </Button>
           <button
             type="button"

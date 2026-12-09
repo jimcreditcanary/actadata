@@ -35,7 +35,7 @@ export default function HowItWorksPage() {
       >
         <div className="flex flex-wrap gap-3">
           <Button asChild variant="electric" size="lg">
-            <Link href="/contact">Talk to us →</Link>
+            <Link href="/contact">Book a 30-minute call →</Link>
           </Button>
           <Button asChild variant="outline" size="lg">
             <Link href="/what-we-build">What we build</Link>

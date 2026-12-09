@@ -27,9 +27,6 @@ Decades of data and AI experience.{" "}
             the handful of numbers that actually move your outcome, and ship them. A real
             report in days, not a discovery deck in six months.
           </p>
-          <a href="/advisors" className="mt-5 inline-block text-sm font-medium text-electric hover:underline">
-            Meet the advisors →
-          </a>
         </div>
 
         <div className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4">

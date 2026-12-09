@@ -93,7 +93,7 @@ export default async function SectorPage({ params }: { params: Promise<{ slug: s
         <p className="max-w-2xl text-muted-foreground leading-relaxed">{sector.intro}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild variant="electric" size="lg">
-            <Link href="/contact">Talk to us →</Link>
+            <Link href="/contact">Book a 30-minute call →</Link>
           </Button>
           <Button asChild variant="outline" size="lg">
             <Link href="/how-it-works">See how it works</Link>

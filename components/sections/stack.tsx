@@ -128,7 +128,7 @@ Three things.{" "}
               </div>
               <div className="mt-auto pt-7">
                 <Button asChild variant="electric" size="lg">
-                  <a href="#contact">Talk to us →</a>
+                  <a href="#contact">Book a 30-minute call →</a>
                 </Button>
               </div>
             </div>

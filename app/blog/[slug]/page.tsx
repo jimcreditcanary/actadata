@@ -355,7 +355,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
               ← All writing
             </Link>
             <Link href="/contact" className="text-electric hover:underline">
-              Talk to us →
+              Book a 30-minute call →
             </Link>
             </div>
           </div>

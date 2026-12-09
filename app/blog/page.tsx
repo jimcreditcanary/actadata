@@ -93,7 +93,7 @@ export default function BlogPage() {
             </p>
             <div className="mt-7 flex flex-wrap gap-4 text-sm">
               <Link href="/contact" className="text-electric hover:underline">
-                Talk to us →
+                Book a 30-minute call →
               </Link>
               <Link href="/how-it-works" className="text-electric hover:underline">
                 How it works →
