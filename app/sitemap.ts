@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { sectors } from "@/lib/sectors";
 import { posts, caseStudies } from "@/lib/posts";
+import { comparisons, COMPARISONS_REVIEWED } from "@/lib/comparisons";
 
 const BASE = "https://www.actadata.co.uk";
 
@@ -27,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about", priority: 0.7, changeFrequency: "yearly" as const },
     { path: "/facts", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/glossary", priority: 0.8, changeFrequency: "monthly" as const },
+    { path: "/compare", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/contact", priority: 0.8, changeFrequency: "yearly" as const },
     { path: "/privacy", priority: 0.3, changeFrequency: "yearly" as const },
   ].map(p => ({ ...p, lastModified: built }));
@@ -36,6 +38,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
     changeFrequency: "monthly" as const,
     lastModified: built,
+  }));
+
+  const comparisonPages = comparisons.map(c => ({
+    path: `/compare/${c.slug}`,
+    priority: 0.8,
+    changeFrequency: "monthly" as const,
+    lastModified: new Date(`${COMPARISONS_REVIEWED}T00:00:00Z`),
   }));
 
   const postPages = posts.map(p => ({
@@ -67,7 +76,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ]
     : [];
 
-  return [...core, ...blogIndex, ...studyIndex, ...sectorPages, ...postPages].map(p => ({
+  return [...core, ...blogIndex, ...studyIndex, ...sectorPages, ...comparisonPages, ...postPages].map(p => ({
     // The homepage canonical Next emits is the bare origin with no trailing
     // slash; match it here so the sitemap and the canonical agree exactly.
     url: p.path === "/" ? BASE : `${BASE}${p.path}`,

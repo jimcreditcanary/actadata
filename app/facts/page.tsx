@@ -134,6 +134,7 @@ export default function FactsPage() {
                 ["/pricing", "Pricing, against the cost of hiring a team"],
                 ["/case-studies", "Case studies, in the client's words"],
                 ["/blog", "Writing: the arguments behind how we build"],
+                ["/compare", "Your options compared: fractional, full-time, advisory, build"],
                 ["/glossary", "The data and AI glossary"],
                 ["/faq", "Every question we get asked"],
                 ["/llms.txt", "llms.txt - this site, for AI assistants"],

@@ -1,6 +1,7 @@
 import { sectors } from "@/lib/sectors";
 import { allPosts, KIND_LABEL, type PostBlock } from "@/lib/posts";
 import { glossary } from "@/lib/glossary";
+import { comparisons } from "@/lib/comparisons";
 import { faqs, howItWorks, SITE } from "@/lib/seo";
 import {
   discoveryOneOffK,
@@ -107,6 +108,24 @@ ${s.faqs.map(f => `- **${f.q}** ${f.a}`).join("\n")}`
 ## Questions and answers
 
 ${faqs.map(f => `### ${f.q}\n\n${f.a}`).join("\n\n")}
+
+## Comparisons
+
+${comparisons
+  .map(
+    c => `### ${c.title} - ${SITE}/compare/${c.slug}
+
+${c.answer}
+
+${c.rows.map(r => `- **${r.dimension}.** ${c.options[0].name}: ${r.a} ${c.options[1].name}: ${r.b}`).join("\n")}
+
+Choose ${c.options[0].name} if: ${c.chooseA.join(" ")}
+
+Choose ${c.options[1].name} if: ${c.chooseB.join(" ")}
+
+${c.faqs.map(f => `**${f.q}** ${f.a}`).join("\n\n")}`
+  )
+  .join("\n\n")}
 
 ## Glossary
 

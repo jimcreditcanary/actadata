@@ -3,6 +3,7 @@ import { allPosts, KIND_LABEL } from "@/lib/posts";
 import { faqs, SITE } from "@/lib/seo";
 import { ONE_LINE, ONE_PARAGRAPH, PRINCIPLES, NOT_LIST } from "@/lib/brief";
 import { glossary } from "@/lib/glossary";
+import { comparisons } from "@/lib/comparisons";
 import {
   tiers,
   discoveryOneOffK,
@@ -79,6 +80,7 @@ Priced by how much of the business is in scope, not by feature tier.
 - [Coaching and advisory](${SITE}/advisory): ${advisoryDayRateLabel} a day, flat, paired with the advisor whose background fits the problem.
 - [In brief](${SITE}/facts): the short, factual version - who, what, for whom, what it costs, and what we are not.
 - [Glossary](${SITE}/glossary): the data and AI terms we use, defined in one sentence each.
+- [Compare](${SITE}/compare): fractional CDO or a full-time hire, a specialist or a big consultancy, advisory or a build, an in-house team or a partner.
 - [About](${SITE}/about): the crew, where they have worked, and how we work.
 - [Writing](${SITE}/blog): case studies and thought leadership.
 - [Contact](${SITE}/contact): info@actadata.co.uk.
@@ -100,6 +102,10 @@ ${
         .join("\n")
     : "- Nothing published yet."
 }
+
+## Comparisons
+
+${comparisons.map(c => `### ${c.title}\n\n${c.answer} (${SITE}/compare/${c.slug})`).join("\n\n")}
 
 ## Glossary
 

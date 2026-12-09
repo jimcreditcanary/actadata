@@ -210,6 +210,14 @@ export default function AdvisoryPage() {
               </Link>
             </div>
           </div>
+          <div className="mt-8 flex flex-col gap-2 text-sm sm:flex-row sm:flex-wrap sm:gap-x-6">
+            <Link href="/compare/advisory-vs-build" className="font-medium text-electric hover:underline">
+              Advisory or a build, compared →
+            </Link>
+            <Link href="/compare/fractional-cdo-vs-full-time-hire" className="font-medium text-electric hover:underline">
+              Fractional CDO or a full-time hire? →
+            </Link>
+          </div>
         </div>
       </section>
 
