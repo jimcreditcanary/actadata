@@ -117,7 +117,7 @@ export const comparisons: Comparison[] = [
     faqs: [
       {
         q: "How much does a fractional CDO cost in the UK?",
-        a: `Fractional leadership is booked by the day rather than salaried. Acta Data's advisory rate is a flat ${day} a day, so as a guide two days a month is £${fractionalYearK(2)}k a year and four is £${fractionalYearK(4)}k - against about £${seniorHireLoadedK}k a year, fully loaded, for a senior data lead hired full-time.`,
+        a: `Fractional leadership is booked by the day rather than salaried, at Acta Data's flat advisory rate of ${day} a day. Two days a month is £${fractionalYearK(2)}k a year and four is £${fractionalYearK(4)}k - against about £${seniorHireLoadedK}k a year, fully loaded, for a senior data lead hired full-time.`,
       },
       {
         q: "What does a fractional Chief Data Officer actually do?",
