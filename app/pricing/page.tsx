@@ -20,7 +20,7 @@ import {
 export const metadata: Metadata = {
   title: `Pricing: £${discoveryOneOffK}k for the map, £${entryYearK}k to solve an area`,
   description:
-    `Four tiers priced by scope: £${discoveryOneOffK}k for a Discovery map you own and can build from, £${entryYearK}k to solve one area, £${wholeBusinessYearK}k for the whole business, or ${advisoryDayRateLabel} a day for coaching and advisory. No lock-in.`,
+    `Four tiers priced by scope: £${discoveryOneOffK}k for a Discovery map you own and can build from, £${entryYearK}k to solve one area, £${wholeBusinessYearK}k for the whole business, or from ${advisoryDayRateLabel} a day for coaching and advisory. No lock-in.`,
   alternates: { canonical: "/pricing" },
 };
 

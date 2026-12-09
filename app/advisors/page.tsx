@@ -11,7 +11,7 @@ import { people, personSchema } from "@/lib/people";
 
 export const metadata: Metadata = {
   title: "Data, AI and operations advisors: the people behind Acta Data",
-  description: `Acta Data's advisors - data and AI, technology, operations and strategy - with the careers behind them. Book any of them by the day at ${advisoryDayRateLabel}, or as fractional leadership.`,
+  description: `Acta Data's advisors - data and AI, technology, operations and strategy - with the careers behind them. Book any of them by the day, from ${advisoryDayRateLabel}, or as fractional leadership.`,
   alternates: { canonical: "/advisors" },
 };
 
@@ -39,7 +39,7 @@ export default function AdvisorsIndex() {
         eyebrow="Advisors"
         title="The people"
         accent="you actually get."
-        lede={`Operators who have owned the number, not just reported it. Book any of them by the day at ${advisoryDayRateLabel}, as fractional leadership, or alongside a build.`}
+        lede={`Operators who have owned the number, not just reported it. Book any of them by the day (from ${advisoryDayRateLabel}), as fractional leadership, or alongside a build.`}
       />
 
       <section className="py-14 md:py-20">

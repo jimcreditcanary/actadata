@@ -106,8 +106,10 @@ export const wholeBusinessYearK = wholeBusinessMonthlyK * 12;
 export const maintenanceMonthlyK = 2;
 
 /**
- * Coaching and advisory (Dec 2026): one flat day rate, whichever advisor the
- * client is paired with. Pounds, not £k, because it is quoted as "£1,000 a day".
+ * Coaching, advisory and fractional leadership (Dec 2026): FROM this day rate,
+ * varying with the advisor and the role (Shaun, 2026-12-09 - it was a flat rate,
+ * which priced a senior fractional seat the same as a coaching day). Always
+ * quote it as "from", never as a flat or fixed price. Pounds, not £k, because it is quoted as "£1,000 a day".
  */
 export const advisoryDayRate = 1000;
 export const advisoryDayRateLabel = `£${advisoryDayRate.toLocaleString("en-GB")}`;

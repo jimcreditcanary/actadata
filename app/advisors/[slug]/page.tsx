@@ -120,7 +120,7 @@ export default async function AdvisorPage({ params }: { params: Promise<{ slug: 
                 <dt className="text-muted-foreground">Book by the day</dt>
                 <dd>
                   <Link href="/advisory" className="text-electric hover:underline">
-                    {advisoryDayRateLabel} a day, flat →
+                    From {advisoryDayRateLabel} a day →
                   </Link>
                 </dd>
               </div>

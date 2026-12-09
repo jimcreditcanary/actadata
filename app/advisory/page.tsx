@@ -15,8 +15,8 @@ import { getPost } from "@/lib/posts";
 import { people } from "@/lib/people";
 
 export const metadata: Metadata = {
-  title: `Coaching and advisory: ${advisoryDayRateLabel} a day, flat`,
-  description: `Data and AI coaching and advisory by the day. Tell us the problem and we pair you with the advisor whose background fits it - data and AI, technology, operations, marketing or product. ${advisoryDayRateLabel} a day, flat.`,
+  title: `Data and AI advisors and fractional leadership, from ${advisoryDayRateLabel} a day`,
+  description: `Data and AI coaching and advisory by the day. Tell us the problem and we pair you with the advisor whose background fits it - data and AI, technology, operations, marketing or product - as advisory days or fractional leadership. From ${advisoryDayRateLabel} a day, depending on the advisor and the role.`,
   alternates: { canonical: "/advisory" },
 };
 
@@ -44,8 +44,8 @@ export default function AdvisoryPage() {
       <PageHeader
         eyebrow="Coaching and advisory"
         title="Borrow the judgement."
-        accent={`${advisoryDayRateLabel} a day, flat.`}
-        lede="Not every problem needs a build. Sometimes the work is yours to do and you want someone in the room who has done it before. Tell us what you are facing and we pair you with the advisor whose background fits it - one flat day rate, whoever it is."
+        accent={`From ${advisoryDayRateLabel} a day.`}
+        lede="Not every problem needs a build. Sometimes the work is yours to do and you want someone in the room who has done it before. Tell us what you are facing and we pair you with the advisor whose background fits it, priced by the day according to the advisor and the role."
       >
         <div className="flex flex-wrap gap-3">
           <Button asChild variant="electric" size="lg">
@@ -113,7 +113,7 @@ export default function AdvisoryPage() {
               <div>
                 <Eyebrow accent className="mb-5">How it works</Eyebrow>
                 <h2 className="font-display text-3xl md:text-4xl tracking-tight leading-[1.08]">
-                  Three steps, one rate.
+                  Three steps, by the day.
                 </h2>
                 <h3 className="mt-8 text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
                   What people book us for
@@ -196,6 +196,7 @@ export default function AdvisoryPage() {
                 Coaching and advisory
               </div>
               <div className="mt-3 font-display text-3xl tracking-tight">
+                <span className="font-sans text-base font-normal text-muted-foreground">from</span>{" "}
                 {advisoryDayRateLabel}{" "}
                 <span className="font-sans text-base font-normal text-muted-foreground">a day</span>
               </div>

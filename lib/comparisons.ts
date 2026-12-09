@@ -63,13 +63,13 @@ export const comparisons: Comparison[] = [
     slug: "fractional-cdo-vs-full-time-hire",
     title: "Fractional CDO or a full-time hire?",
     seoTitle: "Fractional CDO vs full-time Chief Data Officer: cost and fit",
-    description: `When a fractional Chief Data Officer is the right call, when a full-time hire is, and what each costs - ${day} a day against about £${seniorHireLoadedK}k a year fully loaded.`,
-    answer: `Hire a full-time Chief Data Officer once there is a data team to lead and the work is steady. Before that, a fractional CDO gives you the same senior judgement for a few days a month. At ${day} a day, two days a month is £${fractionalYearK(2)}k a year - against about £${seniorHireLoadedK}k a year for a senior data leader hired full-time, fully loaded, before they have hired anyone.`,
+    description: `When a fractional Chief Data Officer is the right call, when a full-time hire is, and what each costs - from ${day} a day against about £${seniorHireLoadedK}k a year fully loaded.`,
+    answer: `Hire a full-time Chief Data Officer once there is a data team to lead and the work is steady. Before that, a fractional CDO gives you the same senior judgement for a few days a month. From ${day} a day, two days a month starts at £${fractionalYearK(2)}k a year - against about £${seniorHireLoadedK}k a year for a senior data leader hired full-time, fully loaded, before they have hired anyone.`,
     options: [{ name: "Fractional CDO", ours: true }, { name: "Full-time hire" }],
     rows: [
       {
         dimension: "Cost",
-        a: `Booked by the day. At ${day} a day, two days a month is £${fractionalYearK(2)}k a year; four is £${fractionalYearK(4)}k.`,
+        a: `Booked by the day, from ${day} depending on the role. Two days a month starts at £${fractionalYearK(2)}k a year; four at £${fractionalYearK(4)}k.`,
         b: `About £${seniorHireLoadedK}k a year for a senior data lead: £${dataLead.salaryK}k salary plus around ${onCostsPct}% for NI, pension, recruitment and tooling.`,
       },
       {
@@ -117,7 +117,7 @@ export const comparisons: Comparison[] = [
     faqs: [
       {
         q: "How much does a fractional CDO cost in the UK?",
-        a: `Fractional leadership is booked by the day rather than salaried, at Acta Data's flat advisory rate of ${day} a day. Two days a month is £${fractionalYearK(2)}k a year and four is £${fractionalYearK(4)}k - against about £${seniorHireLoadedK}k a year, fully loaded, for a senior data lead hired full-time.`,
+        a: `Fractional leadership is booked by the day rather than salaried, from ${day} a day at Acta Data, depending on the role and how senior it needs to be. As a guide, two days a month starts at £${fractionalYearK(2)}k a year and four at £${fractionalYearK(4)}k - against about £${seniorHireLoadedK}k a year, fully loaded, for a senior data lead hired full-time.`,
       },
       {
         q: "What does a fractional Chief Data Officer actually do?",
@@ -135,7 +135,7 @@ export const comparisons: Comparison[] = [
     next: [
       { href: "/blog/ruler-analytics-fractional-cdo", label: "Case study: fractional CDO at Ruler Analytics" },
       { href: "/blog/data-leader-before-data-team", label: "Why you need a data leader before a data team" },
-      { href: "/advisory", label: `Coaching and advisory, ${day} a day` },
+      { href: "/advisory", label: `Coaching and advisory, from ${day} a day` },
     ],
   },
   {
@@ -144,7 +144,7 @@ export const comparisons: Comparison[] = [
     seoTitle: "Specialist data and AI advisor vs a big consultancy: how to choose",
     description:
       "When a large consultancy is the right choice for data and AI work, when a specialist advisor fits better, and the five questions to ask either.",
-    answer: `Choose a large consultancy for a multi-country programme that needs many people at once, or when a board, regulator or investor wants a name they recognise. For a business of 20 to 250 people, a specialist usually fits better: the person you meet is the person who does the work, something is live in the first week rather than after a report, the code and the environment are yours, and the price is published - ${day} a day for advisory, builds from £${entryYearK}k a year.`,
+    answer: `Choose a large consultancy for a multi-country programme that needs many people at once, or when a board, regulator or investor wants a name they recognise. For a business of 20 to 250 people, a specialist usually fits better: the person you meet is the person who does the work, something is live in the first week rather than after a report, the code and the environment are yours, and the price is published - advisory from ${day} a day, builds from £${entryYearK}k a year.`,
     options: [{ name: "Specialist advisor", ours: true }, { name: "Large consultancy" }],
     rows: [
       {
@@ -159,7 +159,7 @@ export const comparisons: Comparison[] = [
       },
       {
         dimension: "Pricing",
-        a: `Published: ${day} a day for advisory; builds £${entryYearK}k-£${wholeBusinessYearK}k a year.`,
+        a: `Published: advisory from ${day} a day; builds £${entryYearK}k-£${wholeBusinessYearK}k a year.`,
         b: "Usually quoted per engagement, by grade and day.",
       },
       {
@@ -213,9 +213,9 @@ export const comparisons: Comparison[] = [
   {
     slug: "advisory-vs-build",
     title: "Advisory by the day, or a build?",
-    seoTitle: `Data and AI advisory (${day} a day) or a full build: which you need`,
-    description: `Advisory at ${day} a day when your team can do the work; a build from £${entryYearK}k a year when nobody can. How to tell which you need.`,
-    answer: `Book advisory if you have people who can do the work and want senior judgement alongside them: ${day} a day, with no commitment beyond the days you book. Choose a build if nobody in the business can build the data layer: we build it in your own Google Cloud - £${entryYearK}k a year for one area, £${wholeBusinessYearK}k for the whole business - and hand it over. Not sure which? Discovery (£${discoveryOneOffK}k, credited in full against a build) gives you the map either way.`,
+    seoTitle: `Data and AI advisory (from ${day} a day) or a full build: which you need`,
+    description: `Advisory from ${day} a day when your team can do the work; a build from £${entryYearK}k a year when nobody can. How to tell which you need.`,
+    answer: `Book advisory if you have people who can do the work and want senior judgement alongside them: from ${day} a day, with no commitment beyond the days you book. Choose a build if nobody in the business can build the data layer: we build it in your own Google Cloud - £${entryYearK}k a year for one area, £${wholeBusinessYearK}k for the whole business - and hand it over. Not sure which? Discovery (£${discoveryOneOffK}k, credited in full against a build) gives you the map either way.`,
     options: [{ name: "Advisory", ours: true }, { name: "A build", ours: true }],
     rows: [
       {
@@ -225,7 +225,7 @@ export const comparisons: Comparison[] = [
       },
       {
         dimension: "Cost",
-        a: `${day} a day, booked as you need it.`,
+        a: `From ${day} a day, depending on the advisor, booked as you need it.`,
         b: `One area £${entryYearK}k a year (£${entryMonthlyK}k a month); whole business £${wholeBusinessYearK}k (£${wholeBusinessMonthlyK}k a month).`,
       },
       {

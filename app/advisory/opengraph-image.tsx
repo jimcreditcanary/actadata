@@ -10,14 +10,14 @@ import { advisoryDisciplines } from "@/components/sections/advisory";
  */
 export const size = OG_SIZE;
 export const contentType = "image/png";
-export const alt = `Acta Data coaching and advisory - borrow the judgement, ${advisoryDayRateLabel} a day, flat. Paired with the advisor whose background fits the problem.`;
+export const alt = `Acta Data coaching and advisory - borrow the judgement, from ${advisoryDayRateLabel} a day. Paired with the advisor whose background fits the problem.`;
 
 export default function Image() {
   return new ImageResponse(
     (
       <OgCard
         kicker="Coaching and advisory"
-        lines={["Borrow the judgement.", `${advisoryDayRateLabel} a day, flat.`]}
+        lines={["Borrow the judgement.", `From ${advisoryDayRateLabel} a day.`]}
         titleSize={72}
         sub="Tell us the problem and we pair you with the advisor whose background fits it."
         chips={advisoryDisciplines.map(d => d.t)}

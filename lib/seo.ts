@@ -284,10 +284,10 @@ export const service = {
         "@type": "Offer",
         name: "Coaching and advisory",
         description:
-          "Booked by the day, without a build: the client is paired with the advisor whose background fits the problem - data and AI, technology, operations, marketing or product. One flat day rate whichever advisor it is.",
+          `Booked by the day, without a build: the client is paired with the advisor whose background fits the problem - data and AI, technology, operations, marketing or product. From ${advisoryDayRateLabel} a day, depending on the advisor and the role.`,
         priceSpecification: {
           "@type": "UnitPriceSpecification",
-          price: advisoryDayRate,
+          minPrice: advisoryDayRate,
           priceCurrency: "GBP",
           unitText: "per day",
         },
@@ -313,7 +313,7 @@ export const faqs: { q: string; a: string }[] = [
     q: "How much does it cost?",
     /* Answer-first (Dec 2026): the prices in the opening sentences, so an
        assistant quoting the first lines quotes the right figures. */
-    a: `Discovery is £${discoveryOneOffK}k one-off, credited in full if you go ahead with a build. Solving one area is £${entryYearK}k a year (£${entryMonthlyK}k a month). The whole business is £${wholeBusinessYearK}k a year (£${wholeBusinessMonthlyK}k a month). Enterprise, with autonomous agents, is priced against the outcome. Coaching and advisory is a flat ${advisoryDayRateLabel} a day. Discovery buys the value stream map, an AI readiness review and a build plan you can hand to anyone. One area builds a single value stream end to end, usually operations. Whole business puts every value stream on one layer, with PII-restricted self-service analytics through Claude. Tiers are bounded by scope, not seats or revenue: Whole business covers ${tiers.wholeBusiness.bound.toLowerCase()}, and anything bigger is Enterprise. After the twelve-month build you can walk away or keep us on for £${maintenanceMonthlyK}k a month, rolling. For scale, one area costs less than half a fully loaded senior data hire (around £${seniorHireLoadedK}k).`,
+    a: `Discovery is £${discoveryOneOffK}k one-off, credited in full if you go ahead with a build. Solving one area is £${entryYearK}k a year (£${entryMonthlyK}k a month). The whole business is £${wholeBusinessYearK}k a year (£${wholeBusinessMonthlyK}k a month). Enterprise, with autonomous agents, is priced against the outcome. Coaching, advisory and fractional leadership start from ${advisoryDayRateLabel} a day, depending on the advisor and the role. Discovery buys the value stream map, an AI readiness review and a build plan you can hand to anyone. One area builds a single value stream end to end, usually operations. Whole business puts every value stream on one layer, with PII-restricted self-service analytics through Claude. Tiers are bounded by scope, not seats or revenue: Whole business covers ${tiers.wholeBusiness.bound.toLowerCase()}, and anything bigger is Enterprise. After the twelve-month build you can walk away or keep us on for £${maintenanceMonthlyK}k a month, rolling. For scale, one area costs less than half a fully loaded senior data hire (around £${seniorHireLoadedK}k).`,
   },
   {
     q: "We are a large or multi-entity group - which tier applies?",

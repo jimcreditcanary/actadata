@@ -6,7 +6,8 @@ import { advisoryDayRateLabel } from "@/lib/economics";
 
 /**
  * Coaching and advisory - the way in for a business that wants the judgement
- * without a build. One flat day rate (lib/economics.ts), and we pair the client
+ * without a build. Priced by the day FROM the rate in lib/economics.ts (never "flat":
+ * it varies with the advisor and the role), and we pair the client
  * with the advisor whose background fits the problem.
  *
  * Three places show it, all from the lists below so they cannot drift:
@@ -55,7 +56,7 @@ export const advisorySteps = [
   {
     n: "03",
     t: "Book the days you need",
-    d: `One flat rate of ${advisoryDayRateLabel} a day, whichever advisor you are paired with.`,
+    d: `Priced by the day, from ${advisoryDayRateLabel}, depending on the advisor and the role.`,
   },
 ];
 
@@ -113,7 +114,7 @@ export function Advisory() {
               <Eyebrow accent className="mb-5">Coaching and advisory</Eyebrow>
               <h2 className="font-display text-4xl md:text-5xl tracking-tight leading-[1.05]">
                 Borrow the judgement.
-                <span className="block text-electric">{advisoryDayRateLabel} a day, flat.</span>
+                <span className="block text-electric">From {advisoryDayRateLabel} a day.</span>
               </h2>
               <p className="mt-5 text-lg text-muted-foreground leading-relaxed">
                 Not every problem needs a build. Sometimes the work is yours to do and you want

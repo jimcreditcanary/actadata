@@ -69,7 +69,7 @@ Priced by how much of the business is in scope, not by feature tier.
 - **Enterprise - priced against the outcome delivered.** Adds autonomous agents running operational workflows, and covers ${tiers.enterprise.bound.toLowerCase()}.
 - **Note on scope:** tiers are bounded by number of source systems and legal entities, NOT by turnover. A large but structurally simple business often fits a published tier; a small but complex or multi-entity one is scoped as Enterprise.
 - **After the twelve-month build:** walk away, or optional maintenance at £${maintenanceMonthlyK}k per month on a rolling monthly contract with no notice period. Additional datasets and training packages are agreed per project.
-- **Coaching and advisory - ${advisoryDayRateLabel} a day, flat.** Without a build: the client is paired with the advisor whose background fits the problem (data and AI, technology, operations, marketing or product), and books the days they need. Typical uses: a second opinion on a data or AI plan, coaching an in-house team through its own build, tool, vendor and hiring decisions, and preparing a board or investor case.
+- **Coaching and advisory - from ${advisoryDayRateLabel} a day, depending on the advisor and the role.** Without a build: the client is paired with the advisor whose background fits the problem (data and AI, technology, operations, marketing or product), and books the days they need. Typical uses: a second opinion on a data or AI plan, coaching an in-house team through its own build, tool, vendor and hiring decisions, and preparing a board or investor case.
 
 ## Pages
 
@@ -78,7 +78,7 @@ Priced by how much of the business is in scope, not by feature tier.
 - [Sectors](${SITE}/sectors): the value streams we already know.
 - [Pricing](${SITE}/pricing): the four tiers, and the DIY Discovery option, against the cost of hiring a team.
 - [Questions](${SITE}/faq): cost, timelines, ownership, personal data, and whether this replaces a data team.
-- [Coaching and advisory](${SITE}/advisory): ${advisoryDayRateLabel} a day, flat, paired with the advisor whose background fits the problem.
+- [Coaching and advisory](${SITE}/advisory): from ${advisoryDayRateLabel} a day, paired with the advisor whose background fits the problem.
 - [In brief](${SITE}/facts): the short, factual version - who, what, for whom, what it costs, and what we are not.
 - [Glossary](${SITE}/glossary): the data and AI terms we use, defined in one sentence each.
 - [Advisors](${SITE}/advisors): the people - careers, what to book each for, and LinkedIn.

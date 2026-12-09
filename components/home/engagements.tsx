@@ -112,7 +112,7 @@ export function HomeEngagements() {
               <Eyebrow accent className="mb-3">Coaching and advisory</Eyebrow>
               <h3 className="font-display text-2xl md:text-3xl tracking-tight leading-tight">
                 Not ready for a build?{" "}
-                <span className="text-electric">{advisoryDayRateLabel} a day, flat.</span>
+                <span className="text-electric">From {advisoryDayRateLabel} a day.</span>
               </h3>
               <p className="mt-3 text-muted-foreground leading-relaxed">
                 Tell us the problem and we pair you with the advisor whose background fits it.
