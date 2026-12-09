@@ -38,25 +38,22 @@ export function Logo({
       >
         <defs>
           {/* The shimmer: an opal band of light (lilac, white, ice, mint) that
-              sweeps across the letters, then rests - a quarter of the cycle
-              moving, the rest still. Masked to the glyphs, so it only ever
-              lights the mark itself. Hidden under reduced motion (globals.css
-              .logo-sheen), since SMIL ignores the media query. */}
-          <linearGradient id={`${uid}-grad`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="700" y2="200">
+              sweeps across the letters, then rests - about a quarter of the
+              cycle moving, the rest still. Masked to the glyphs, so it only
+              ever lights the mark itself.
+              The band is a rect that RESTS OFF THE LEFT EDGE (x -800) and is
+              moved by a CSS animation (.logo-sheen-band in globals.css). It was
+              a SMIL <animateTransform> on the gradient until Dec 2026: where SMIL
+              did not start, the band sat frozen over "AC" and "D". Now, if the
+              animation never runs, the logo is simply plain. The gradient is in
+              the band's own box, so it travels with it. */}
+          <linearGradient id={`${uid}-grad`} gradientUnits="objectBoundingBox" x1="0" y1="0" x2="1" y2="0.25">
             <stop offset="0" stopColor="#C4B5FD" stopOpacity="0" />
             <stop offset="0.3" stopColor="#C4B5FD" stopOpacity="0.75" />
             <stop offset="0.5" stopColor="#FFFFFF" stopOpacity="0.95" />
             <stop offset="0.68" stopColor="#BAE6FD" stopOpacity="0.75" />
             <stop offset="0.82" stopColor="#A7F3D0" stopOpacity="0.5" />
             <stop offset="1" stopColor="#A7F3D0" stopOpacity="0" />
-            <animateTransform
-              attributeName="gradientTransform"
-              type="translate"
-              values="-800 0; 1700 0; 1700 0"
-              keyTimes="0; 0.28; 1"
-              dur="6.5s"
-              repeatCount="indefinite"
-            />
           </linearGradient>
           <mask id={`${uid}-mask`} maskUnits="userSpaceOnUse" x="0" y="0" width="1542" height="857">
             <use href={`#${uid}-glyphs`} style={{ color: "#fff" }} />
@@ -72,13 +69,9 @@ export function Logo({
         <path d="M1542 367H1447.5V307H1321V367H1219V138L1285.5 66.5L1346.5 0H1542V367ZM1386.42 97L1349.11 138L1321 170V204H1447V97H1386.42Z" fill="currentColor"/>
         <path d="M323 367H228.5V307H102V367H0V138L66.5 66.5L127.5 0H323V367ZM167.423 97L130.107 138L102 170V204H228V97H167.423Z" fill="currentColor"/>
         </g>
-        <rect
-          className="logo-sheen"
-          width="1542"
-          height="857"
-          fill={`url(#${uid}-grad)`}
-          mask={`url(#${uid}-mask)`}
-        />
+        <g className="logo-sheen" mask={`url(#${uid}-mask)`}>
+          <rect className="logo-sheen-band" x="-800" y="0" width="800" height="857" fill={`url(#${uid}-grad)`} />
+        </g>
       </svg>
     </span>
   );

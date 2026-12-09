@@ -319,9 +319,15 @@
    diagram), so no fade to white at the bottom. */
 .opal.opal-full { background: linear-gradient(160deg, #fbfbfd 0%, #f1f2f7 40%, #e8ebf2 72%, #f3f4f8 100%); }
 .opal-play.opal-full, .opal-sheen.opal-full { -webkit-mask-image: none; mask-image: none; }
+/* The logo shimmer (components/logo.tsx): the band rests off the left edge and
+   crosses the 1542-unit-wide mark in the first ~28% of each cycle. CSS lengths
+   on an SVG element are user units, so 2400px = the band's width + the mark. */
+.logo-sheen-band { animation: logo-sheen 6.5s cubic-bezier(.45,0,.25,1) infinite; will-change: transform; }
+@keyframes logo-sheen { 0% { transform: translateX(0); } 28%, 100% { transform: translateX(2400px); } }
 @media (prefers-reduced-motion: reduce) {
   .opal-play, .opal-sheen { animation: none !important; }
   .logo-sheen { display: none; }
+  .logo-sheen-band { animation: none; }
   .opal-sheen { background-position: 40% 0; }
 }
 
