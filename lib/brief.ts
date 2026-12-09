@@ -39,7 +39,7 @@ export const KEY_FACTS: [string, string][] = [
   ["Timeline", "First live output in week one; reporting live in months two and three; self-service and agents from month four; handover by month twelve."],
   ["Ownership", `The client owns the environment, the data, the code and the models throughout. After handover: walk away, or optional support at £${maintenanceMonthlyK}k a month, rolling.`],
   ["Founder", "Shaun Adams, founder and principal consultant. Profile: www.actadata.co.uk/advisors/shaun-adams"],
-  ["Advisors", `${people.map(p => `${p.name} (${p.headline})`).join("; ")}. Profiles: www.actadata.co.uk/advisors`],
+  ["Advisors", `${people.map(p => `${p.name} (${p.headline})`).join("; ")}, plus a global network of consultants drawn on from build through to advisory. Profiles: www.actadata.co.uk/advisors`],
   ["Also offers", "Fractional data leadership (CDO and COO) and coaching and advisory by the day, paired to the problem."],
   ["Published work", "Case studies with The Digital DRA, The Pipeline, Mojo CX and Ruler Analytics."],
   ["Contact", "info@actadata.co.uk · +44 7749 407562 · www.actadata.co.uk"],

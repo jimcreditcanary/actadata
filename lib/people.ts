@@ -9,8 +9,9 @@
  *
  * Rules: only what the person has supplied or approved - every line below is
  * from the person's own LinkedIn profile, as supplied by Shaun (Dec 2026). No personal contact details
- * (enquiries go to the company). Deliberately NO Credit Canary role or client
- * work on this site. Leave `photo` unset until there is a real file in
+ * (enquiries go to the company). Credit Canary appears ONLY as Shaun's CTO role
+ * line in his career (added at his request, Dec 2026) - no note, and NO Credit
+ * Canary client work anywhere on this site. Leave `photo` unset until there is a real file in
  * /public/people/ - the page falls back to initials.
  */
 
@@ -49,7 +50,7 @@ export const people: Person[] = [
     linkedin: "https://www.linkedin.com/in/ssadams86/",
     bio: "Shaun Adams is the founder and principal consultant of Acta Data, and works as a fractional chief technology and data officer. He has headed data, analytics and insight in-house at Auden, Slater and Gordon and Better Bathrooms, and began his career as a geologist - mapping rock before he mapped value streams.",
     summary: [
-      "Shaun founded Acta Data in 2022 and is its principal consultant. He has spent more than 15 years turning data into decisions - as a head of data in-house, as a marketing data scientist in a global media network, and in commercial finance at Booker Group - across mining, retail, wholesale, media, legal services, SaaS and financial services.",
+      "Shaun founded Acta Data in 2022 and is its principal consultant. For the last six years he has worked at the forefront of AI and technology in financial services. He has spent more than 15 years turning data into decisions - as a head of data in-house, as a marketing data scientist in a global media network, and in commercial finance at Booker Group - across mining, retail, wholesale, media, legal services, SaaS and financial services.",
       "He started as a geologist: mapping rock faces underground in Greenland and running a gold exploration programme in the Surinamese rainforest. The habit carried over. He maps how value actually moves through a business before deciding what to measure, organises measurement around the customer, and would rather retire a hundred single-use dashboards and manual reports than add one.",
       "In-house, he has built data functions from nothing: the first data scientist under the CEO at Better Bathrooms, then Head of Data Science with a data warehouse, engineering and insight team built from scratch; at Slater and Gordon, one source of truth across a string of acquisitions, and attributed return on customer acquisition shown for the first time in the firm's history; then Head of Data, Analytics and Insight at Auden.",
     ],
@@ -67,6 +68,11 @@ export const people: Person[] = [
       {
         org: "Acta Data",
         role: "Founder and Principal Consultant",
+        years: "2022 - present",
+      },
+      {
+        org: "Credit Canary",
+        role: "Chief Technology Officer",
         years: "2022 - present",
       },
       {

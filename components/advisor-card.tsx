@@ -7,11 +7,20 @@ import type { Person } from "@/lib/people";
  * headshots exist), name, headline, short bio. Used on /advisors and /about, so
  * the two never drift. `as` sets the name's heading level for the page outline.
  */
-export function AdvisorCard({ p, as: H = "h2" }: { p: Person; as?: "h2" | "h3" }) {
+export function AdvisorCard({
+  p,
+  as: H = "h2",
+  stacked = false,
+}: {
+  p: Person;
+  as?: "h2" | "h3";
+  /** Portrait above the text at every width - for three-across grids. */
+  stacked?: boolean;
+}) {
   return (
     <Link
       href={`/advisors/${p.slug}`}
-      className="group flex flex-col gap-5 rounded-2xl sm:flex-row border border-ink/[0.09] bg-background p-6 transition-colors hover:border-electric/40 md:p-8"
+      className={`group flex flex-col gap-5 rounded-2xl ${stacked ? "sm:flex-row lg:flex-col" : "sm:flex-row"} border border-ink/[0.09] bg-background p-6 transition-colors hover:border-electric/40 md:p-8`}
     >
       <div className="relative isolate h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-ink/[0.08]">
         {p.photo ? (

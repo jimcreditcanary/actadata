@@ -8,6 +8,7 @@ import { ContactFooter } from "@/components/sections/contact-footer";
 import { AdvisorCard } from "@/components/advisor-card";
 import { Eyebrow } from "@/components/eyebrow";
 import { people } from "@/lib/people";
+import { Globe } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "About: operators first, data people second",
@@ -34,10 +35,32 @@ export default function AboutPage() {
           <h2 className="font-display text-3xl md:text-4xl tracking-tight leading-[1.1]">
             The people behind Acta Data.
           </h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-2">
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {people.map(p => (
-              <AdvisorCard key={p.slug} p={p} as="h3" />
+              <AdvisorCard key={p.slug} p={p} as="h3" stacked />
             ))}
+            {/* The third box: the wider bench. Full width on tablets so it never
+                sits alone in half a row; a third column from lg. */}
+            <div className="relative isolate flex flex-col gap-5 overflow-hidden rounded-2xl border border-electric/25 p-6 sm:flex-row md:col-span-2 md:p-8 lg:col-span-1 lg:flex-col">
+              <div aria-hidden className="absolute inset-0 -z-10 opal opal-full opacity-60" />
+              <div aria-hidden className="grid h-20 w-20 shrink-0 place-items-center rounded-xl border border-ink/[0.08] bg-background/80 text-electric">
+                <Globe className="h-9 w-9" strokeWidth={1.5} />
+              </div>
+              <div className="min-w-0">
+                <h3 className="font-display text-2xl tracking-tight">Our consultant network</h3>
+                <div className="mt-1 text-sm font-medium text-foreground/80">
+                  From build through to advisory
+                </div>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  Behind the core team is a global network of consultants we draw on for
+                  each engagement, from the build through to advisory, so the work gets
+                  the right specialist at every stage.
+                </p>
+                <a href="/contact" className="mt-4 inline-block text-sm font-medium text-electric hover:underline">
+                  Book a 30-minute call →
+                </a>
+              </div>
+            </div>
           </div>
           <a href="/advisors" className="mt-6 inline-block text-sm font-medium text-electric hover:underline">
             All advisors →
