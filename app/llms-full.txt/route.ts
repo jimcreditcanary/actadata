@@ -2,6 +2,7 @@ import { sectors } from "@/lib/sectors";
 import { allPosts, KIND_LABEL, type PostBlock } from "@/lib/posts";
 import { glossary } from "@/lib/glossary";
 import { comparisons } from "@/lib/comparisons";
+import { people } from "@/lib/people";
 import { faqs, howItWorks, SITE } from "@/lib/seo";
 import {
   discoveryOneOffK,
@@ -108,6 +109,23 @@ ${s.faqs.map(f => `- **${f.q}** ${f.a}`).join("\n")}`
 ## Questions and answers
 
 ${faqs.map(f => `### ${f.q}\n\n${f.a}`).join("\n\n")}
+
+## People
+
+${people
+  .map(
+    p => `### ${p.name} - ${p.role}, Acta Data - ${SITE}/advisors/${p.slug}
+
+${p.headline}. LinkedIn: ${p.linkedin}
+
+${p.summary.join("\n\n")}
+
+Book ${p.name.split(" ")[0]} for: ${p.expertise.join("; ")}.
+
+Career:
+${p.career.map(c => `- ${c.years}: ${c.role}, ${c.org}.${c.note ? " " + c.note : ""}`).join("\n")}`
+  )
+  .join("\n\n")}
 
 ## Comparisons
 

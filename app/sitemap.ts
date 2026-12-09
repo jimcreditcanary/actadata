@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { sectors } from "@/lib/sectors";
 import { posts, caseStudies } from "@/lib/posts";
 import { comparisons, COMPARISONS_REVIEWED } from "@/lib/comparisons";
+import { people } from "@/lib/people";
 
 const BASE = "https://www.actadata.co.uk";
 
@@ -29,6 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/facts", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/glossary", priority: 0.8, changeFrequency: "monthly" as const },
     { path: "/compare", priority: 0.8, changeFrequency: "monthly" as const },
+    { path: "/advisors", priority: 0.8, changeFrequency: "monthly" as const },
+    ...people.map(p => ({ path: `/advisors/${p.slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
     { path: "/contact", priority: 0.8, changeFrequency: "yearly" as const },
     { path: "/privacy", priority: 0.3, changeFrequency: "yearly" as const },
   ].map(p => ({ ...p, lastModified: built }));

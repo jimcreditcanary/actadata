@@ -13,6 +13,9 @@ import {
 } from "@/lib/economics";
 import { sectors } from "@/lib/sectors";
 import { caseStudies } from "@/lib/posts";
+import { getPerson, personUrl, personId } from "@/lib/people";
+
+const founder = getPerson("shaun-adams")!;
 
 /**
  * Structured data, in one place.
@@ -57,6 +60,17 @@ export const organisation = {
     addressCountry: "GB",
   },
   areaServed: { "@type": "Country", name: "United Kingdom" },
+  /* The founder as an entity with a profile and LinkedIn, so "who runs Acta
+     Data" resolves to a person an assistant can check. From lib/people.ts. */
+  founder: {
+    "@type": "Person",
+    "@id": personId(founder),
+    name: founder.name,
+    url: personUrl(founder),
+    jobTitle: founder.role,
+    sameAs: [founder.linkedin],
+  },
+  foundingDate: "2022",
   /* External anchors for the entity, so an AI engine can triangulate that the
      company described here is the same one it has seen elsewhere. Companies House
      is the public, verifiable one; add the LinkedIn company page and any founder

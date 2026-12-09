@@ -8,7 +8,7 @@ import { PostCards } from "@/components/post-cards";
 import { ContactFooter } from "@/components/sections/contact-footer";
 import { allPosts, getPost, posts, formatDate, KIND_LABEL, blockText, type PostBlock } from "@/lib/posts";
 import { PostDiagram } from "@/components/post-diagrams";
-import { AUTHOR } from "@/lib/brief";
+import { personByName, personSchema } from "@/lib/people";
 import { getSector } from "@/lib/sectors";
 import { JsonLd } from "@/components/json-ld";
 import { graph, breadcrumbs, ORG_ID, SITE } from "@/lib/seo";
@@ -99,6 +99,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = getPost(slug);
   if (!post) notFound();
+  const author = personByName(post.author);
 
   const sector = post.sector ? getSector(post.sector) : undefined;
   const isStudy = post.kind === "case-study";
@@ -140,14 +141,11 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             timeRequired: `PT${post.readingMinutes}M`,
             articleSection: KIND_LABEL[post.kind],
             abstract: post.takeaways?.join(" "),
-            author: post.author
-              ? {
-                  "@type": "Person",
-                  name: post.author,
-                  description: post.author === AUTHOR.name ? AUTHOR.bio : undefined,
-                  worksFor: { "@id": ORG_ID },
-                }
-              : { "@id": ORG_ID },
+            author: author
+              ? personSchema(author, ORG_ID)
+              : post.author
+                ? { "@type": "Person", name: post.author, worksFor: { "@id": ORG_ID } }
+                : { "@id": ORG_ID },
             publisher: { "@id": ORG_ID },
             image: `${SITE}/opengraph-image`,
             mainEntityOfPage: { "@type": "WebPage", "@id": `${SITE}/blog/${post.slug}` },
@@ -294,17 +292,25 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
           {/* Who wrote it - a named author with a track record is what makes a
               piece citable rather than anonymous marketing. */}
-          {post.author === AUTHOR.name && (
+          {author && (
             <div className="mt-14 flex gap-4 border-t border-ink/[0.06] pt-8">
               <span
                 aria-hidden
                 className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-electric/10 font-semibold text-electric"
               >
-                {AUTHOR.name.split(" ").map(w => w[0]).join("")}
+                {author.name.split(" ").map(w => w[0]).join("")}
               </span>
               <div>
-                <div className="font-semibold">{AUTHOR.name}</div>
-                <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{AUTHOR.bio}</p>
+                <Link href={`/advisors/${author.slug}`} className="font-semibold hover:text-electric">
+                  {author.name}
+                </Link>
+                <p className="mt-1 text-sm text-muted-foreground leading-relaxed">{author.bio}</p>
+                <Link
+                  href={`/advisors/${author.slug}`}
+                  className="mt-2 inline-block text-sm font-medium text-electric hover:underline"
+                >
+                  Full profile →
+                </Link>
               </div>
             </div>
           )}

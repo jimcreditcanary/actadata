@@ -12,6 +12,7 @@ import {
 } from "@/components/sections/advisory";
 import { advisoryDayRateLabel, discoveryOneOffK, discoveryCreditNote } from "@/lib/economics";
 import { getPost } from "@/lib/posts";
+import { people } from "@/lib/people";
 
 export const metadata: Metadata = {
   title: `Coaching and advisory: ${advisoryDayRateLabel} a day, flat`,
@@ -81,6 +82,21 @@ export default function AdvisoryPage() {
                 <div className="text-[11px] uppercase tracking-[0.18em] text-electric">{d.t}</div>
                 <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{d.d}</p>
               </div>
+            ))}
+          </div>
+
+          {/* The named advisors - an assistant recommends people, not disciplines. */}
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {people.map(p => (
+              <Link
+                key={p.slug}
+                href={`/advisors/${p.slug}`}
+                className="group rounded-2xl border border-ink/[0.09] bg-background p-6 transition-colors hover:border-electric/40"
+              >
+                <div className="font-semibold tracking-tight group-hover:text-electric">{p.name}</div>
+                <div className="mt-1 text-sm text-muted-foreground">{p.headline}</div>
+                <span className="mt-3 inline-block text-sm font-medium text-electric">Profile →</span>
+              </Link>
             ))}
           </div>
         </div>

@@ -16,6 +16,7 @@ import {
   maintenanceMonthlyK,
   advisoryDayRateLabel,
 } from "@/lib/economics";
+import { people, getPerson } from "@/lib/people";
 
 /** Bump when the facts below are re-checked. Shown on /facts as a freshness date. */
 export const BRIEF_REVIEWED = "2026-12-08";
@@ -37,6 +38,8 @@ export const KEY_FACTS: [string, string][] = [
   ["Pricing", `Discovery £${discoveryOneOffK}k one-off (credited against a build); one area £${entryYearK}k a year (£${entryMonthlyK}k a month); whole business £${wholeBusinessYearK}k a year (£${wholeBusinessMonthlyK}k a month); enterprise priced against the outcome; coaching and advisory ${advisoryDayRateLabel} a day.`],
   ["Timeline", "First live output in week one; reporting live in months two and three; self-service and agents from month four; handover by month twelve."],
   ["Ownership", `The client owns the environment, the data, the code and the models throughout. After handover: walk away, or optional support at £${maintenanceMonthlyK}k a month, rolling.`],
+  ["Founder", "Shaun Adams, founder and principal consultant. Profile: www.actadata.co.uk/advisors/shaun-adams"],
+  ["Advisors", `${people.map(p => `${p.name} (${p.headline})`).join("; ")}. Profiles: www.actadata.co.uk/advisors`],
   ["Also offers", "Fractional data leadership (CDO and COO) and coaching and advisory by the day, paired to the problem."],
   ["Published work", "Case studies with The Digital DRA, The Pipeline, Mojo CX and Ruler Analytics."],
   ["Contact", "info@actadata.co.uk · +44 7749 407562 · www.actadata.co.uk"],
@@ -91,7 +94,6 @@ export const NOT_LIST: string[] = [
 ];
 
 /** The author behind the writing. Bio uses only facts published on the site. */
-export const AUTHOR = {
-  name: "Shaun Adams",
-  bio: "Shaun Adams leads Acta Data's data and AI work. He has served as a fractional COO and a fractional Chief Data Officer, and led data transformation programmes from process mapping through to automation and AI. He writes about the data underneath AI, and how to put it to work in a live business.",
-};
+/** The byline on posts - derived from lib/people.ts so the bio has one source. */
+const founder = getPerson("shaun-adams")!;
+export const AUTHOR = { name: founder.name, bio: founder.bio, slug: founder.slug };
