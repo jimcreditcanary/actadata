@@ -1,3 +1,4 @@
+import * as Sentry from "@sentry/nextjs";
 import { NextResponse } from "next/server";
 import { autoReply, leadAlert, type Lead } from "@/lib/emails";
 
@@ -52,6 +53,7 @@ export async function POST(req: Request) {
   const token = process.env.POSTMARK_SERVER_TOKEN;
   if (!token) {
     console.error("POSTMARK_SERVER_TOKEN is not set");
+    Sentry.captureMessage("POSTMARK_SERVER_TOKEN is not set: lead form cannot send", { level: "error", fingerprint: ["lead", "no-postmark-token"] });
     return NextResponse.json(
       { ok: false, error: "Email is not configured yet. Please try again shortly." },
       { status: 500 }
@@ -109,6 +111,9 @@ export async function POST(req: Request) {
     });
   } catch (err) {
     console.error("Lead alert failed:", err);
+    // A lost lead is the one failure on this site that matters. Report it; the
+    // enquirer's details are never attached (beforeSend scrubs emails and phones).
+    Sentry.captureException(err, { tags: { route: "/api/lead", step: "lead_alert" }, level: "error" });
     return NextResponse.json(
       { ok: false, error: "Something went wrong. Please email us directly." },
       { status: 502 }
@@ -128,6 +133,7 @@ export async function POST(req: Request) {
     });
   } catch (err) {
     console.error("Auto-reply failed:", err);
+    Sentry.captureException(err, { tags: { route: "/api/lead", step: "auto_reply" }, level: "warning" });
   }
 
   return NextResponse.json({ ok: true });

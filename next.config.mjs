@@ -1,3 +1,5 @@
+import { withSentryConfig } from "@sentry/nextjs/config";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -36,4 +38,14 @@ const nextConfig = {
     ];
   },
 };
-export default nextConfig;
+// Source maps are uploaded only from production builds that have SENTRY_AUTH_TOKEN,
+// so stack traces in Sentry point at source lines. Previews and local builds skip it.
+const canUpload = process.env.VERCEL_ENV === "production" && Boolean(process.env.SENTRY_AUTH_TOKEN);
+
+export default withSentryConfig(nextConfig, {
+  // org, project and authToken come from SENTRY_ORG, SENTRY_PROJECT and SENTRY_AUTH_TOKEN.
+  silent: !canUpload,
+  telemetry: false,
+  sourcemaps: { disable: !canUpload },
+  widenClientFileUpload: canUpload,
+});

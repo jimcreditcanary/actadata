@@ -15,6 +15,9 @@ export const metadata: Metadata = {
  *     served from this domain; no other analytics, tag manager or trackers
  *   - no Set-Cookie headers in production responses
  *   - no third-party hosts requested by the page (fonts are self-hosted)
+ *   - Sentry runs server-side only (instrumentation.ts): error reports go from
+ *     our server to Sentry, never from the visitor's browser, and are scrubbed
+ *     of emails, phone numbers, headers, cookies and request bodies first
  *   - the contact form (components/lead-form.tsx -> app/api/lead) takes name,
  *     job title, company, work email and mobile, all required, and sends two
  *     emails through Postmark: an alert to our inbox and a reply to the sender
@@ -114,15 +117,25 @@ export default function PrivacyPage() {
               Our lawful basis is legitimate interests (keeping the site available and
               secure). Vercel acts as our processor under a data-processing agreement.
             </p>
+            <p>
+              When something on our server fails - for example the contact form cannot
+              send - a report of the error goes to Sentry (Functional Software, Inc.) so
+              we can fix it. It describes the fault and the page or endpoint involved.
+              Before it leaves our server, email addresses, phone numbers, request
+              bodies, headers and cookies are removed from it, and nothing is sent from
+              your browser.
+            </p>
           </Section>
 
           <Section title="Who else handles your data">
             <p>
-              Two service providers act as our processors, each under a data-processing
-              agreement: Vercel Inc. hosts the site and provides the visit counts, and
+              Three service providers act as our processors, each under a data-processing
+              agreement: Vercel Inc. hosts the site and provides the visit counts,
               Postmark (ActiveCampaign, LLC) sends the emails the contact form triggers,
-              keeping a copy of each message for a limited period as a delivery record.
-              Both are based in the United States, so your data may be processed there;
+              keeping a copy of each message for a limited period as a delivery record,
+              and Sentry (Functional Software, Inc.) receives reports of server errors with
+              personal details removed. All three are based in the United States, so your
+              data may be processed there;
               where it is, the transfer is covered by the safeguards in their
               data-processing terms. We do not share your data with anyone else.
             </p>

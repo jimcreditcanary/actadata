@@ -303,3 +303,17 @@ At the end of every session, **append** a new entry below. Format:
 - Vercel preview URL.
 - Calendar CTA target.
 - Analytics.
+
+### 2026-12-14 — Server-side Sentry for the DevOps agent hub
+**Done:**
+- `@sentry/nextjs` 11 added, server-side only: `instrumentation.ts` (root) loads `sentry.server.config.ts` / `sentry.edge.config.ts` and exports `onRequestError`. No browser SDK, no `instrumentation-client.ts`, no `global-error.tsx`: the privacy notice promises no third-party scripts or hosts from the page, and that stays true.
+- `app/api/lead/route.ts` reports a failed lead alert (error), a failed auto-reply (warning) and a missing Postmark token to Sentry. `lib/sentry-scrub.ts` strips emails, phone numbers, request bodies, headers, cookies and any user object in `beforeSend`.
+- `next.config.mjs` wrapped in `withSentryConfig`; source maps upload only on production builds with `SENTRY_AUTH_TOKEN`. Telemetry off.
+- Privacy page: Sentry added as a third processor (server error reports, personal details removed). `.env.example` added.
+- Vercel needs `SENTRY_DSN` (Production + Preview) and, for source maps, `SENTRY_ORG=creditcanaryltd`, `SENTRY_PROJECT=actadata`, `SENTRY_AUTH_TOKEN` (Production). Without them the SDK is a no-op.
+- The site is watched by the DevOps agent hub (`jimcreditcanary/devops-agent`, registry entry `projects/actadata.json`). Agent PRs use the `devops-agent/` branch prefix; its journal is the issue labelled `devops-agent:journal`.
+
+**Outstanding:**
+- Real client logos for `LogoStrip`.
+- Real quote text + attribution for `Quote`.
+- Calendar CTA target.
