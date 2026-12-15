@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 /**
  * The rotating second line of the home hero, brought back in the Dec 2026
@@ -79,19 +79,19 @@ export function RotatingClause({ clauses, className = "" }: { clauses: string[];
     return () => window.clearTimeout(id);
   }, [shown, index, reduced, paused]);
 
-  const advance = () => {
+  const advance = useCallback(() => {
     if (advancing.current) return;
     advancing.current = true;
     setIndex(i => (i + 1) % clauses.length);
     setShown(true);
-  };
+  }, [clauses.length]);
 
   /* Safety net only. The real trigger is onTransitionEnd below. */
   useEffect(() => {
     if (shown) return;
     const id = window.setTimeout(advance, SAFETY_MS);
     return () => window.clearTimeout(id);
-  }, [shown]);
+  }, [shown, advance]);
 
   useEffect(() => {
     if (shown) advancing.current = false;

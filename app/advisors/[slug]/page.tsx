@@ -3,7 +3,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/page-header";
-import { Eyebrow } from "@/components/eyebrow";
 import { Button } from "@/components/ui/button";
 import { ContactFooter } from "@/components/sections/contact-footer";
 import { JsonLd } from "@/components/json-ld";

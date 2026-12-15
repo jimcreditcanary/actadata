@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { LeadForm } from "@/components/lead-form";
 import { Eyebrow } from "@/components/eyebrow";
@@ -88,13 +89,13 @@ export function ContactFooter({ hideHeading = false }: { hideHeading?: boolean }
                 target size; as bare text-xs they were 16px tall. */}
             <nav aria-label="Footer" className="pt-2 flex flex-wrap gap-x-2 md:justify-end text-xs">
               {footerLinks.map(l => (
-                <a
+                <Link
                   key={l.href}
                   href={l.href}
                   className="inline-flex min-h-6 items-center px-1.5 hover:text-foreground transition-colors"
                 >
                   {l.label}
-                </a>
+                </Link>
               ))}
             </nav>
           </div>
