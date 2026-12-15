@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageHeader } from "@/components/page-header";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { Crew } from "@/components/sections/crew";
@@ -56,15 +57,15 @@ export default function AboutPage() {
                   each engagement, from the build through to advisory, so the work gets
                   the right specialist at every stage.
                 </p>
-                <a href="/contact" className="mt-4 inline-block text-sm font-medium text-electric hover:underline">
+                <Link href="/contact" className="mt-4 inline-block text-sm font-medium text-electric hover:underline">
                   Book a 30-minute call →
-                </a>
+                </Link>
               </div>
             </div>
           </div>
-          <a href="/advisors" className="mt-6 inline-block text-sm font-medium text-electric hover:underline">
+          <Link href="/advisors" className="mt-6 inline-block text-sm font-medium text-electric hover:underline">
             All advisors →
-          </a>
+          </Link>
         </div>
       </section>
       <Crew />

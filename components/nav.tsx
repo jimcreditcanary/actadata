@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/logo";
@@ -36,9 +36,14 @@ const links: { href: string; label: string; needsCaseStudies?: boolean; needsPos
 export function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [menuPath, setMenuPath] = useState(pathname);
 
-  // Close the mobile menu on navigation, or it stays open over the new page.
-  useEffect(() => setOpen(false), [pathname]);
+  // Close the mobile menu when the route changes, or it stays open over the new page.
+  // Done during render so the menu is already closed on the first paint of the new page.
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setOpen(false);
+  }
 
   const visible = links.filter(
     l => (!l.needsCaseStudies || hasCaseStudies()) && (!l.needsPosts || hasPosts())
