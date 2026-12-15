@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Check, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { FIELD_LIMITS } from "@/lib/lead-input";
 
 /**
  * Lead-capture form. Posts name / job title / company / email / mobile to
@@ -93,6 +94,7 @@ export function LeadForm() {
               name={f.name}
               type={f.type}
               required
+              maxLength={FIELD_LIMITS[f.name]}
               autoComplete={f.autoComplete}
               placeholder={f.placeholder}
               className={field}
