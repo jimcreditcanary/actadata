@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Lint, typecheck, build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+        env:
+          # Dummy values. The build does not call Postmark or Sentry.
+          # SENTRY_AUTH_TOKEN is left unset so source maps are not uploaded.
+          SENTRY_DSN: https://public@o0.ingest.sentry.io/0
+          SENTRY_ORG: ci
+          SENTRY_PROJECT: actadata
+          POSTMARK_SERVER_TOKEN: ci-dummy-token
+          LEAD_INBOX: ci@example.com
+          POSTMARK_MESSAGE_STREAM: outbound
