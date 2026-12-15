@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "allowImportingTsExtensions": true
+  },
+  "include": [
+    "lib/**/*.test.ts",
+    "lib/emails.ts",
+    "lib/lead-input.ts",
+    "lib/lead-rate-limit.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
+}

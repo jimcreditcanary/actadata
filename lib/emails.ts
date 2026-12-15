@@ -9,6 +9,12 @@
  * survives across Outlook, Gmail and Apple Mail. Colours mirror the site's
  * navy + violet palette. Every template returns { html, text } so we always
  * ship a plain-text part alongside the HTML one.
+ *
+ * Every lead field is treated as untrusted. HTML is escaped at the point it
+ * is inserted, and mailto/tel links are built only for values that match a
+ * tight allowlist. The plain-text part is not HTML-escaped, or the inbox
+ * would show the entities, but control characters are stripped so a name
+ * cannot break the subject or add extra lines.
  */
 
 export type Lead = {
@@ -67,8 +73,37 @@ function shell(inner: string): string {
 </html>`;
 }
 
+/** Strip control characters and collapse whitespace. Safe for subjects and text. */
+function plain(value: string): string {
+  return value.replace(/[\u0000-\u001F\u007F\u2028\u2029]/g, " ").replace(/\s+/g, " ").trim();
+}
+
+/** Escape text that is placed into HTML. Also runs {@link plain}. */
+function escapeHtml(value: string): string {
+  return plain(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+const EMAIL_HREF = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+function mailtoHref(email: string): string | undefined {
+  const value = plain(email);
+  if (!EMAIL_HREF.test(value)) return undefined;
+  return `mailto:${value}`;
+}
+
+function telHref(mobile: string): string | undefined {
+  const compact = plain(mobile).replace(/[^\d+]/g, "");
+  if (!/^\+?\d{7,15}$/.test(compact)) return undefined;
+  return `tel:${compact}`;
+}
+
 function firstName(name: string): string {
-  return name.trim().split(/\s+/)[0] || "there";
+  return plain(name).split(" ")[0] || "there";
 }
 
 /**
@@ -110,7 +145,7 @@ export function autoReply(lead: Lead): { subject: string; html: string; text: st
   const subject = "Let's find a time - Acta Data";
 
   const inner = `
-    <h1 style="margin:0 0 16px 0;font-family:'Archivo Black',Arial,sans-serif;font-weight:800;font-size:24px;line-height:1.25;color:${TEXT};">Thanks, ${name} - let's talk.</h1>
+    <h1 style="margin:0 0 16px 0;font-family:'Archivo Black',Arial,sans-serif;font-weight:800;font-size:24px;line-height:1.25;color:${TEXT};">Thanks, ${escapeHtml(name)} - let's talk.</h1>
     <p style="margin:0 0 16px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:${TEXT};">
       Got your details. The next step is a 30-minute call - no deck. We'll tell you whether we're the right partner and exactly what we'd ship in your first 30 days.
     </p>
@@ -157,39 +192,46 @@ Chester House, Lloyd Drive, Cheshire Oaks Business Park, Ellesmere Port, Cheshir
 
 /** Internal alert to the Acta Data inbox - a new lead to act on immediately. */
 export function leadAlert(lead: Lead): { subject: string; html: string; text: string } {
-  const subject = `🔔 New lead - ${lead.name}, ${lead.company} (act now)`;
+  const name = plain(lead.name);
+  const jobTitle = plain(lead.jobTitle);
+  const company = plain(lead.company);
+  const email = plain(lead.email);
+  const mobile = plain(lead.mobile);
+  const subject = `🔔 New lead - ${name}, ${company} (act now)`;
 
   const row = (label: string, value: string, href?: string) => `
     <tr>
       <td style="padding:10px 0;border-bottom:1px solid ${BORDER};font-family:Arial,Helvetica,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:1px;color:${MUTED};width:120px;vertical-align:top;">${label}</td>
       <td style="padding:10px 0;border-bottom:1px solid ${BORDER};font-family:Arial,Helvetica,sans-serif;font-size:15px;color:${TEXT};">${
-        href ? `<a href="${href}" style="color:${VIOLET_GLOW};text-decoration:none;">${value}</a>` : value
+        href
+          ? `<a href="${escapeHtml(href)}" style="color:${VIOLET_GLOW};text-decoration:none;">${escapeHtml(value)}</a>`
+          : escapeHtml(value)
       }</td>
     </tr>`;
 
   const inner = `
     <p style="margin:0 0 6px 0;font-family:Arial,Helvetica,sans-serif;font-size:12px;text-transform:uppercase;letter-spacing:2px;color:${VIOLET};">New enquiry</p>
-    <h1 style="margin:0 0 8px 0;font-family:'Archivo Black',Arial,sans-serif;font-weight:800;font-size:24px;line-height:1.25;color:${TEXT};">${lead.name} wants to talk.</h1>
+    <h1 style="margin:0 0 8px 0;font-family:'Archivo Black',Arial,sans-serif;font-weight:800;font-size:24px;line-height:1.25;color:${TEXT};">${escapeHtml(name)} wants to talk.</h1>
     <p style="margin:0 0 22px 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;color:${MUTED};">
       An auto-reply proposing times has already gone to them. Follow up now while it's live - reply straight to this email to reach them.
     </p>
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-      ${row("Name", lead.name)}
-      ${row("Job title", lead.jobTitle)}
-      ${row("Company", lead.company)}
-      ${row("Email", lead.email, `mailto:${lead.email}`)}
-      ${row("Mobile", lead.mobile, `tel:${lead.mobile.replace(/\s+/g, "")}`)}
+      ${row("Name", name)}
+      ${row("Job title", jobTitle)}
+      ${row("Company", company)}
+      ${row("Email", email, mailtoHref(email))}
+      ${row("Mobile", mobile, telHref(mobile))}
     </table>`;
 
   const text = `NEW LEAD - act now
 
-${lead.name} wants to talk. An auto-reply proposing times has already gone to them.
+${name} wants to talk. An auto-reply proposing times has already gone to them.
 
-Name:      ${lead.name}
-Job title: ${lead.jobTitle}
-Company:   ${lead.company}
-Email:     ${lead.email}
-Mobile:    ${lead.mobile}
+Name:      ${name}
+Job title: ${jobTitle}
+Company:   ${company}
+Email:     ${email}
+Mobile:    ${mobile}
 
 Reply straight to this email to reach them.`;
 

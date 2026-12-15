@@ -1,6 +1,8 @@
 import * as Sentry from "@sentry/nextjs";
 import { NextResponse } from "next/server";
-import { autoReply, leadAlert, type Lead } from "@/lib/emails";
+import { autoReply, leadAlert } from "@/lib/emails";
+import { parseLead } from "@/lib/lead-input";
+import { clientIp, leadRateLimiter } from "@/lib/lead-rate-limit";
 
 /**
  * Lead-capture endpoint. Takes the contact form, then fires two Postmark emails:
@@ -9,6 +11,10 @@ import { autoReply, leadAlert, type Lead } from "@/lib/emails";
  *
  * The enquirer never sees the internal inbox address; From is always the
  * verified hello@ signature.
+ *
+ * Fields are length-checked here and HTML-escaped in the templates. A
+ * per-IP, per-recipient and global rate limit runs before either email is
+ * sent, so the verified domain cannot be used to mail arbitrary inboxes.
  */
 
 export const runtime = "nodejs";
@@ -67,30 +73,25 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: "Invalid request." }, { status: 400 });
   }
 
-  const lead: Lead = {
-    name: clean(body.name),
-    jobTitle: clean(body.jobTitle),
-    company: clean(body.company),
-    email: clean(body.email),
-    mobile: clean(body.mobile),
-  };
-
   // Honeypot: bots fill hidden fields, humans never see them.
   if (clean(body.website)) {
     return NextResponse.json({ ok: true });
   }
 
-  const missing = (Object.keys(lead) as (keyof Lead)[]).filter((k) => !lead[k]);
-  if (missing.length) {
-    return NextResponse.json(
-      { ok: false, error: "Please fill in every field." },
-      { status: 400 }
-    );
+  const parsed = parseLead(body);
+  if (!parsed.ok) {
+    return NextResponse.json({ ok: false, error: parsed.error }, { status: 400 });
   }
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(lead.email)) {
+  const lead = parsed.lead;
+
+  const decision = await leadRateLimiter().check({ ip: clientIp(req), email: lead.email });
+  if (!decision.ok) {
     return NextResponse.json(
-      { ok: false, error: "That email address doesn't look right." },
-      { status: 400 }
+      { ok: false, error: "Too many enquiries just now. Please email us directly or try again later." },
+      {
+        status: 429,
+        headers: { "Retry-After": String(decision.retryAfterSeconds) },
+      }
     );
   }
 
