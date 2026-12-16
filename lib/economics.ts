@@ -115,6 +115,15 @@ export const advisoryDayRate = 1000;
 export const advisoryDayRateLabel = `£${advisoryDayRate.toLocaleString("en-GB")}`;
 
 /**
+ * The follow-on to a set-up package (Dec 2026): a fractional CDO / senior
+ * commercial analyst, two days a month. Derived from the day rate, so it is a
+ * "from" price too, and cannot disagree with /advisory or /compare.
+ */
+export const fractionalDaysPerMonth = 2;
+export const fractionalDaysWord = "two";
+export const fractionalMonthlyK = (advisoryDayRate * fractionalDaysPerMonth) / 1000;
+
+/**
  * The senior data hire Foundations is measured against - the Data Lead line
  * above, fully loaded. Used for the "less than half a senior hire" claim, so
  * that claim can never drift from the salary table.

@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Eyebrow } from "@/components/eyebrow";
+import { FractionalCdo } from "@/components/sections/fractional-cdo";
 import { Check } from "lucide-react";
 import {
   inHouseYearOneK,
@@ -301,6 +302,9 @@ export function Pricing() {
             ))}
           </div>
         </div>
+
+        {/* The follow-on: a person, where the cards above look after the platform. */}
+        <FractionalCdo />
 
         <p className="mt-8 text-center text-sm text-muted-foreground">
           For context: solving one area is £{entryYearK}k a year - less than half of one

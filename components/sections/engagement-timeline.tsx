@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Eyebrow } from "@/components/eyebrow";
-import { maintenanceMonthlyK, actaTimeToFirstOutput } from "@/lib/economics";
+import { maintenanceMonthlyK, actaTimeToFirstOutput, fractionalDaysWord } from "@/lib/economics";
 
 /**
  * The shape of an engagement over time - the one thing /how-it-works has that
@@ -40,7 +40,7 @@ const stages = [
     when: "After twelve months",
     what: "You take the keys",
     detail:
-      `A structured handover: everything Terraformed, the models documented, your team already running it. You can walk away, keep us on for £${maintenanceMonthlyK}k a month on a rolling contract so nothing falls over, or agree new datasets and training as projects. We expect you to be self-sufficient well before this point.`,
+      `A structured handover: everything Terraformed, the models documented, your team already running it. You can walk away, keep us on for £${maintenanceMonthlyK}k a month on a rolling contract so nothing falls over, add a fractional CDO for ${fractionalDaysWord} days a month to keep pushing what it can do, or agree new datasets and training as projects. We expect you to be self-sufficient well before this point.`,
   },
 ];
 

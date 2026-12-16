@@ -11,6 +11,8 @@ import {
   wholeBusinessMonthlyK,
   wholeBusinessYearK,
   maintenanceMonthlyK,
+  fractionalDaysWord,
+  fractionalMonthlyK,
   advisoryDayRateLabel,
   seniorHireLoadedK,
 } from "@/lib/economics";
@@ -79,6 +81,7 @@ Priced by how much of the business is in scope, not by feature tier. For scale, 
 - **Whole business - £${wholeBusinessYearK}k per year (£${wholeBusinessMonthlyK}k per month).** Every value stream on one layer with one set of definitions, the full reporting suite including regulated reporting, plus safe PII-restricted self-service analytics through Claude.
 - **Enterprise - priced against the outcome delivered.** Adds autonomous agents running operational workflows.
 - **Maintenance - £${maintenanceMonthlyK}k per month**, optional, rolling, no notice period.
+- **Fractional CDO / Senior Commercial Analyst - from £${fractionalMonthlyK}k per month**, ${fractionalDaysWord} days a month, an optional follow-on once a build is live: advisory, hands-on commercial analysis, guiding the client's team, and deciding what to build next.
 - **Coaching and advisory - from ${advisoryDayRateLabel} a day, depending on the advisor and the role.** Without a build: paired with the advisor whose background fits the problem (data and AI, technology, operations, marketing or product).
 
 ## Sectors - full detail

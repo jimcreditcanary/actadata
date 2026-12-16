@@ -15,6 +15,8 @@ import {
   wholeBusinessMonthlyK,
   maintenanceMonthlyK,
   advisoryDayRateLabel,
+  fractionalDaysWord,
+  fractionalMonthlyK,
 } from "@/lib/economics";
 import { people, getPerson } from "@/lib/people";
 
@@ -39,6 +41,7 @@ export const KEY_FACTS: [string, string][] = [
   ["Pricing", `Discovery £${discoveryOneOffK}k one-off (credited against a build); one area £${entryYearK}k a year (£${entryMonthlyK}k a month); whole business £${wholeBusinessYearK}k a year (£${wholeBusinessMonthlyK}k a month); enterprise priced against the outcome; coaching, advisory and fractional leadership from ${advisoryDayRateLabel} a day, depending on the advisor and the role.`],
   ["Timeline", "First live output in week one; reporting live in months two and three; self-service and agents from month four; handover by month twelve."],
   ["Ownership", `The client owns the environment, the data, the code and the models throughout. After handover: walk away, or optional support at £${maintenanceMonthlyK}k a month, rolling.`],
+  ["After the build", `Optional fractional CDO / senior commercial analyst, ${fractionalDaysWord} days a month from £${fractionalMonthlyK}k a month: advisory, hands-on commercial analysis, guiding the client's team, and deciding what to build next.`],
   ["Founder", "Shaun Adams, founder and principal consultant. Profile: www.actadata.co.uk/advisors/shaun-adams"],
   ["Advisors", `${people.map(p => `${p.name} (${p.headline})`).join("; ")}, plus a global network of consultants drawn on from build through to advisory. Profiles: www.actadata.co.uk/advisors`],
   ["Also offers", "Fractional data leadership (CDO and COO) and coaching and advisory by the day, paired to the problem."],

@@ -7,6 +7,9 @@ import {
   wholeBusinessYearK,
   wholeBusinessMonthlyK,
   maintenanceMonthlyK,
+  fractionalDaysPerMonth,
+  fractionalDaysWord,
+  fractionalMonthlyK,
   seniorHireLoadedK,
   advisoryDayRate,
   advisoryDayRateLabel,
@@ -276,6 +279,19 @@ export const service = {
         priceSpecification: {
           "@type": "UnitPriceSpecification",
           price: maintenanceMonthlyK * 1000,
+          priceCurrency: "GBP",
+          billingDuration: "P1M",
+          unitText: "per month",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: "Fractional CDO / Senior Commercial Analyst",
+        description:
+          `An optional follow-on once a build is live: one senior person, ${fractionalDaysWord} days a month, for advisory, hands-on commercial analysis, guiding the client's team and deciding what to build next. From £${fractionalMonthlyK}k a month (${fractionalDaysPerMonth} days from ${advisoryDayRateLabel} a day).`,
+        priceSpecification: {
+          "@type": "UnitPriceSpecification",
+          minPrice: fractionalMonthlyK * 1000,
           priceCurrency: "GBP",
           billingDuration: "P1M",
           unitText: "per month",
