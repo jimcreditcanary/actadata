@@ -31,7 +31,8 @@ export const ONE_PARAGRAPH =
 export const KEY_FACTS: [string, string][] = [
   ["Company", "Acta Data Ltd, registered in England & Wales, company number 14182372"],
   ["Data protection", "Registered with the ICO, ZB502441. Personal data is obscured at ingest and never enters the AI layer."],
-  ["Registered office", "Chester House, Lloyd Drive, Cheshire Oaks Business Park, Ellesmere Port, Cheshire CH65 9HQ. Works with clients across the UK."],
+  ["Based in", "Manchester, working with clients across the UK."],
+  ["Registered office", "Chester House, Lloyd Drive, Cheshire Oaks Business Park, Ellesmere Port, Cheshire CH65 9HQ."],
   ["Who it is for", "Mid-market and growing businesses - typically 20 to 250 people - with enough operational complexity to need a data function, and no data team to build one."],
   ["What it builds", "A governed data layer and event history, a metric tree, board and regulatory reporting, a real-time Summary Page, self-service analytics through Claude, and operational AI agents."],
   ["Technology", "Google BigQuery and Cloud Run in the client's own Google Cloud; shadcn for dashboards; Claude in the client's own enterprise account. Infrastructure as code (Terraform)."],

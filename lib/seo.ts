@@ -51,12 +51,13 @@ export const organisation = {
   description:
     "Acta Data delivers data and AI transformation for businesses without a data team: the operational data layer AI needs, in Google BigQuery in the client's own cloud, reporting people actually open, Claude wired in for safe self-service analytics, and agents working the exceptions. Live in weeks; the client keeps the tools, and Acta Data stays to support it or hands it over when they are ready.",
   slogan: "Your data and AI transformation. Live in weeks, yours to keep.",
+  /* Where the company is based (Manchester, Dec 2026), matching the LinkedIn
+     page. The registered office (Ellesmere Port) stays in the footer, /facts,
+     llms.txt and the privacy page, as the Companies Act requires. */
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Chester House, Lloyd Drive, Cheshire Oaks Business Park",
-    addressLocality: "Ellesmere Port",
-    addressRegion: "Cheshire",
-    postalCode: "CH65 9HQ",
+    addressLocality: "Manchester",
+    addressRegion: "Greater Manchester",
     addressCountry: "GB",
   },
   areaServed: { "@type": "Country", name: "United Kingdom" },

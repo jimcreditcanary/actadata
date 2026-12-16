@@ -82,7 +82,7 @@ export function ContactFooter({ hideHeading = false }: { hideHeading?: boolean }
               Registered in England &amp; Wales, company no. 14182372 · ICO reg. ZB502441.
             </div>
             <div className="text-xs">
-              Registered office: Chester House, Lloyd Drive, Cheshire Oaks Business Park,
+              Based in Manchester. Registered office: Chester House, Lloyd Drive, Cheshire Oaks Business Park,
               Ellesmere Port, Cheshire CH65 9HQ.
             </div>
             {/* min-h-6 + px padding keeps each link at the 24x24 WCAG 2.2
