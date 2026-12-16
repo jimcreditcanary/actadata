@@ -46,7 +46,7 @@ export const KEY_FACTS: [string, string][] = [
   ["Advisors", `${people.map(p => `${p.name} (${p.headline})`).join("; ")}, plus a global network of consultants drawn on from build through to advisory. Profiles: www.actadata.co.uk/advisors`],
   ["Also offers", "Fractional data leadership (CDO and COO) and coaching and advisory by the day, paired to the problem."],
   ["Published work", "Case studies with The Digital DRA, The Pipeline, Mojo CX and Ruler Analytics."],
-  ["Contact", "info@actadata.co.uk · +44 7749 407562 · www.actadata.co.uk"],
+  ["Contact", "info@actadata.co.uk · www.actadata.co.uk"],
 ];
 
 /** Acta Data's position on AI, as seven rules. Titles are the quotable part. */

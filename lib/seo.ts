@@ -37,9 +37,7 @@ export const SERVICE_ID = `${SITE}/#service`;
 
 const EMAIL = "info@actadata.co.uk";
 
-/** Phone in two forms: E.164 for schema and `tel:` links, human-readable for display. */
-export const PHONE_E164 = "+447749407562";
-export const PHONE_DISPLAY = "+44 7749 407562";
+/* Contact is by email and the form; the site deliberately lists no phone number. */
 
 export const organisation = {
   "@type": ["Organization", "ProfessionalService"],
@@ -48,7 +46,6 @@ export const organisation = {
   legalName: "Acta Data Ltd",
   url: SITE,
   email: EMAIL,
-  telephone: PHONE_E164,
   logo: { "@type": "ImageObject", url: `${SITE}/opengraph-image`, width: 1200, height: 630 },
   image: `${SITE}/opengraph-image`,
   description:
@@ -172,7 +169,6 @@ export const organisation = {
     "@type": "ContactPoint",
     contactType: "sales",
     email: EMAIL,
-    telephone: PHONE_E164,
     areaServed: "GB",
     availableLanguage: "English",
   },

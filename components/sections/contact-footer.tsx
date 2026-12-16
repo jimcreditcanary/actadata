@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Logo } from "@/components/logo";
 import { LeadForm } from "@/components/lead-form";
 import { Eyebrow } from "@/components/eyebrow";
-import { PHONE_DISPLAY, PHONE_E164 } from "@/lib/seo";
 
 /**
  * The band every page ends on: the ask, then the legal footer. Light since
@@ -53,12 +52,6 @@ export function ContactFooter({ hideHeading = false }: { hideHeading?: boolean }
                     className="self-start py-1 font-semibold text-foreground hover:text-electric transition-colors"
                   >
                     info@actadata.co.uk
-                  </a>
-                  <a
-                    href={`tel:${PHONE_E164}`}
-                    className="self-start py-1 text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {PHONE_DISPLAY}
                   </a>
                 </div>
               </div>
