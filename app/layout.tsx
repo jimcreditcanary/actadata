@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Archivo_Black } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { Nav } from "@/components/nav";
 import { JsonLd } from "@/components/json-ld";
 import { graph, organisation, website, service } from "@/lib/seo";
+
+/** Google Tag Manager container. The GA4 tag itself is configured inside GTM. */
+const GTM_ID = "GTM-TQD78P59";
 
 const archivoBlack = Archivo_Black({
   subsets: ["latin"],
@@ -79,6 +83,30 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <body className="min-h-dvh bg-background font-sans">
+        {/* Google Tag Manager noscript fallback — must sit immediately after the
+            opening <body>. */}
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
+        {/* Google Tag Manager — dataLayer init then the async container loader.
+            afterInteractive keeps it off the critical path; the GA4 tag lives in
+            the GTM container, not here. */}
+        <Script id="gtm-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`}
+        </Script>
+        <Script
+          id="gtm-loader"
+          strategy="afterInteractive"
+          src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`}
+        />
         {/* Who we are, what the site is, and what we sell - on every page, so no
             crawler has to find the right one to learn it. */}
         <JsonLd data={graph(organisation, website, service)} />
