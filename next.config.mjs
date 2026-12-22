@@ -3,6 +3,14 @@ import { withSentryConfig } from "@sentry/nextjs/config";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  experimental: {
+    // Inline the site's single Tailwind stylesheet as a <style> tag instead of a
+    // render-blocking <link rel="stylesheet">. PSI flagged that link as the
+    // render-blocking request (~130 ms est.) and the head of the network
+    // dependency chain. Trade-off: the CSS is sent with every HTML response
+    // rather than cached once, which is fine at this stylesheet's size.
+    inlineCss: true,
+  },
   async redirects() {
     return [
       {
