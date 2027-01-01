@@ -10,7 +10,7 @@ import { people, personSchema } from "@/lib/people";
 
 export const metadata: Metadata = {
   title: "Data, AI and operations advisors: the people behind Acta Data",
-  description: `Acta Data's advisors - data and AI, technology, operations and strategy - with the careers behind them. Book any of them by the day, from ${advisoryDayRateLabel}, or as fractional leadership.`,
+  description: `Meet the Acta Data advisors: data and AI, technology, operations and strategy. Book by the day, from ${advisoryDayRateLabel}, or as fractional leadership.`,
   alternates: { canonical: "/advisors" },
 };
 

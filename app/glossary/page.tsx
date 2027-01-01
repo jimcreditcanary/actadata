@@ -10,7 +10,7 @@ import { glossary } from "@/lib/glossary";
 export const metadata: Metadata = {
   title: "Data and AI glossary: the terms we use, defined",
   description:
-    "Plain-English definitions of the data and AI terms we use - AI readiness, data layer, event history, metric tree, AI agents, marketing mix modelling and more - with our position on each.",
+    "Plain-English definitions of the data and AI terms we use: AI readiness, data layer, metric tree, AI agents, MMM and more, with our position on each.",
   alternates: { canonical: "/glossary" },
 };
 

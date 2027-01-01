@@ -18,7 +18,9 @@ import {
 
 export const metadata: Metadata = {
   title: "Acta Data in brief: who we are, what we do, what it costs",
-  description: ONE_LINE,
+  // SERP-length paraphrase of ONE_LINE (which stays as the on-page and llms.txt line).
+  description:
+    "UK data and AI consultancy. We build the data layer a business runs on, in its own Google Cloud, then put Claude and AI agents to work on top of it.",
   alternates: { canonical: "/facts" },
 };
 

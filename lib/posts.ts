@@ -591,7 +591,7 @@ const insightPosts: Post[] = [
     excerpt:
       "They sound like two ways of answering one question. They answer two different questions - and most marketing teams only ever measure the first.",
     metaDescription:
-      "Attribution and marketing mix modelling answer different questions: which touch got the credit, and which spend moved revenue. When to use each, and what both need first.",
+      "Attribution and marketing mix modelling answer different questions: which touch got credit, which spend moved revenue. When to use each.",
     published: "2026-12-08",
     readingMinutes: 6,
     author: "Shaun Adams",

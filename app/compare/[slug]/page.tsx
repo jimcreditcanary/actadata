@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!c) return {};
   return {
     title: c.seoTitle,
-    description: c.description,
+    description: c.metaDescription ?? c.description,
     alternates: { canonical: `/compare/${c.slug}` },
   };
 }

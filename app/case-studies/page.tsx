@@ -10,7 +10,7 @@ import { caseStudies, insights } from "@/lib/posts";
 export const metadata: Metadata = {
   title: "Case studies",
   description:
-    "Delivered work written up properly - the situation, what we built, and what changed. Data transformation, fractional COO and CDO advisory, across debt management, training, contact centres and SaaS.",
+    "What we built and what changed: data transformation and fractional COO and CDO advisory in debt management, training, contact centres and SaaS.",
   alternates: { canonical: "/case-studies" },
 };
 

@@ -10,7 +10,7 @@ import { comparisons } from "@/lib/comparisons";
 export const metadata: Metadata = {
   title: "Data and AI options, compared: fractional, full-time, advisory, build",
   description:
-    "Fractional CDO or a full-time hire, a specialist or a big consultancy, advisory or a build, an in-house team or a partner - each answered in a sentence, with the costs side by side.",
+    "Fractional CDO or full-time hire, specialist or big consultancy, advisory or build, in-house team or partner: each answered, with costs side by side.",
   alternates: { canonical: "/compare" },
 };
 
