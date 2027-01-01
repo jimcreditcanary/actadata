@@ -15,7 +15,7 @@ import { getPost } from "@/lib/posts";
 import { people } from "@/lib/people";
 
 export const metadata: Metadata = {
-  title: `Data and AI advisors and fractional leadership, from ${advisoryDayRateLabel} a day`,
+  title: `Data and AI advisors, fractional leaders, from ${advisoryDayRateLabel}/day`,
   description: `Data and AI coaching and advisory by the day. Tell us the problem and we pair you with the advisor whose background fits it - data and AI, technology, operations, marketing or product - as advisory days or fractional leadership. From ${advisoryDayRateLabel} a day, depending on the advisor and the role.`,
   alternates: { canonical: "/advisory" },
 };
