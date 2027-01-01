@@ -62,7 +62,7 @@ export const comparisons: Comparison[] = [
   {
     slug: "fractional-cdo-vs-full-time-hire",
     title: "Fractional CDO or a full-time hire?",
-    seoTitle: "Fractional CDO vs full-time Chief Data Officer: cost and fit",
+    seoTitle: "Fractional CDO vs a full-time CDO hire: cost and fit",
     description: `When a fractional Chief Data Officer is the right call, when a full-time hire is, and what each costs - from ${day} a day against about £${seniorHireLoadedK}k a year fully loaded.`,
     answer: `Hire a full-time Chief Data Officer once there is a data team to lead and the work is steady. Before that, a fractional CDO gives you the same senior judgement for a few days a month. From ${day} a day, two days a month starts at £${fractionalYearK(2)}k a year - against about £${seniorHireLoadedK}k a year for a senior data leader hired full-time, fully loaded, before they have hired anyone.`,
     options: [{ name: "Fractional CDO", ours: true }, { name: "Full-time hire" }],
@@ -141,7 +141,7 @@ export const comparisons: Comparison[] = [
   {
     slug: "data-advisor-vs-big-consultancy",
     title: "A specialist data and AI advisor, or a big consultancy?",
-    seoTitle: "Specialist data and AI advisor vs a big consultancy: how to choose",
+    seoTitle: "Specialist data and AI advisor vs a big consultancy",
     description:
       "When a large consultancy is the right choice for data and AI work, when a specialist advisor fits better, and the five questions to ask either.",
     answer: `Choose a large consultancy for a multi-country programme that needs many people at once, or when a board, regulator or investor wants a name they recognise. For a business of 20 to 250 people, a specialist usually fits better: the person you meet is the person who does the work, something is live in the first week rather than after a report, the code and the environment are yours, and the price is published - advisory from ${day} a day, builds from £${entryYearK}k a year.`,
@@ -213,7 +213,7 @@ export const comparisons: Comparison[] = [
   {
     slug: "advisory-vs-build",
     title: "Advisory by the day, or a build?",
-    seoTitle: `Data and AI advisory (from ${day} a day) or a full build: which you need`,
+    seoTitle: "Data and AI advisory or a full build: which you need",
     description: `Advisory from ${day} a day when your team can do the work; a build from £${entryYearK}k a year when nobody can. How to tell which you need.`,
     answer: `Book advisory if you have people who can do the work and want senior judgement alongside them: from ${day} a day, with no commitment beyond the days you book. Choose a build if nobody in the business can build the data layer: we build it in your own Google Cloud - £${entryYearK}k a year for one area, £${wholeBusinessYearK}k for the whole business - and hand it over. Not sure which? Discovery (£${discoveryOneOffK}k, credited in full against a build) gives you the map either way.`,
     options: [{ name: "Advisory", ours: true }, { name: "A build", ours: true }],
