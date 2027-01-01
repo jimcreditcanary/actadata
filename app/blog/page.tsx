@@ -13,7 +13,7 @@ import { graph, ORG_ID, SITE } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Writing: case studies and data & AI insight",
   description:
-    "Case studies from delivered work, and the arguments behind how we build - operational data, attribution, data leadership and putting AI agents into a live business.",
+    "Case studies from delivered work and the arguments behind how we build: operational data, attribution, data leadership and AI agents in a live business.",
   alternates: { canonical: "/blog" },
 };
 

@@ -31,6 +31,8 @@ export type Person = {
   photo?: string;
   /** Two sentences - the author box under every post, and the schema description. */
   bio: string;
+  /** SERP-length (<=160 chars) version of `bio` for the profile's meta description. */
+  metaDescription?: string;
   summary: string[];
   /** What to book this advisor for. Also schema knowsAbout. */
   expertise: string[];
@@ -49,6 +51,8 @@ export const people: Person[] = [
     location: "Manchester, United Kingdom",
     linkedin: "https://www.linkedin.com/in/ssadams86/",
     bio: "Shaun Adams is the founder and principal consultant of Acta Data, and works as a fractional chief technology and data officer. He has headed data, analytics and insight in-house at Auden, Slater and Gordon and Better Bathrooms, and began his career as a geologist - mapping rock before he mapped value streams.",
+    metaDescription:
+      "Shaun Adams, founder of Acta Data and a fractional CTO and CDO. He has headed data, analytics and insight at Auden, Slater and Gordon and Better Bathrooms.",
     summary: [
       "Shaun founded Acta Data in 2022 and is its principal consultant. For the last six years he has worked at the forefront of AI and technology in financial services. He has spent more than 15 years turning data into decisions - as a head of data in-house, as a marketing data scientist in a global media network, and in commercial finance at Booker Group - across mining, retail, wholesale, media, legal services, SaaS and financial services.",
       "He started as a geologist: mapping rock faces underground in Greenland and running a gold exploration programme in the Surinamese rainforest. The habit carried over. He maps how value actually moves through a business before deciding what to measure, organises measurement around the customer, and would rather retire a hundred single-use dashboards and manual reports than add one.",
@@ -130,6 +134,8 @@ export const people: Person[] = [
     location: "United Kingdom",
     linkedin: "https://www.linkedin.com/in/bruno-thompson/",
     bio: "Bruno Thompson is a consultant with Acta Data. A former McKinsey & Company consultant, he has been Head of Operations at Trouva, Chief of Staff to the CEO at flatfair through its Series A, and co-founder and CEO of The Battery Recycling Company.",
+    metaDescription:
+      "Bruno Thompson: ex-McKinsey, Head of Operations at Trouva, Chief of Staff at flatfair, co-founder and CEO of The Battery Recycling Company.",
     summary: [
       "Bruno is an operator and strategist who has worked at every stage of a company: advising large FMCG and retail businesses at McKinsey & Company, scaling two high-growth start-ups, and founding his own. He has consulted independently since 2021, and with Acta Data since 2025.",
       "At Trouva, ranked among Europe's fastest-growing tech businesses, he scaled customer operations - logistics, customer service, payments and fraud prevention - through months of double-digit growth and trading peaks of up to five times normal volume. He took the collection network from 200 points in one country to more than 450 in five, drove NPS above 70, and negotiated the international UPS contract that became the backbone of the business.",

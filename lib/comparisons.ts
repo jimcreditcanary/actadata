@@ -40,7 +40,10 @@ export type Comparison = {
   title: string;
   /** <title> - the question plus the hook, kept SERP-length. */
   seoTitle: string;
+  /** The lede under the H1, and the meta description unless `metaDescription` is set. */
   description: string;
+  /** SERP-length (<=160 chars) meta description, when `description` runs long. */
+  metaDescription?: string;
   /** Answer-first: the paragraph an assistant should be able to quote whole. */
   answer: string;
   /** Column heads. `ours` marks the option Acta Data provides, if either. */
@@ -64,6 +67,7 @@ export const comparisons: Comparison[] = [
     title: "Fractional CDO or a full-time hire?",
     seoTitle: "Fractional CDO vs full-time Chief Data Officer: cost and fit",
     description: `When a fractional Chief Data Officer is the right call, when a full-time hire is, and what each costs - from ${day} a day against about £${seniorHireLoadedK}k a year fully loaded.`,
+    metaDescription: `When a fractional CDO is the right call, when a full-time hire is, and what each costs: from ${day} a day against about £${seniorHireLoadedK}k a year fully loaded.`,
     answer: `Hire a full-time Chief Data Officer once there is a data team to lead and the work is steady. Before that, a fractional CDO gives you the same senior judgement for a few days a month. From ${day} a day, two days a month starts at £${fractionalYearK(2)}k a year - against about £${seniorHireLoadedK}k a year for a senior data leader hired full-time, fully loaded, before they have hired anyone.`,
     options: [{ name: "Fractional CDO", ours: true }, { name: "Full-time hire" }],
     rows: [
