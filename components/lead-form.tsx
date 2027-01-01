@@ -13,6 +13,24 @@ import { FIELD_LIMITS } from "@/lib/lead-input";
 
 type Status = "idle" | "sending" | "done" | "error";
 
+/**
+ * Tell GA4 (via the GTM dataLayer) that a lead came in. Canonical key event per
+ * the tagging spec: `generate_lead` with `lead_type` + `form_location`. No
+ * `value`/`currency` yet - those wait until a lead value is agreed. GTM needs a
+ * Custom Event trigger on `generate_lead` feeding a GA4 Event tag for this to
+ * reach GA4, and the event must be marked as a Key event in GA4 admin.
+ */
+function trackLead() {
+  if (typeof window === "undefined") return;
+  const w = window as unknown as { dataLayer?: Record<string, unknown>[] };
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({
+    event: "generate_lead",
+    lead_type: "call_request",
+    form_location: window.location.pathname,
+  });
+}
+
 const FIELDS = [
   { name: "name", label: "Full name", type: "text", autoComplete: "name", placeholder: "Jane Roberts" },
   { name: "jobTitle", label: "Job title", type: "text", autoComplete: "organization-title", placeholder: "Chief Operating Officer" },
@@ -45,6 +63,7 @@ export function LeadForm() {
         setStatus("error");
         return;
       }
+      trackLead();
       setStatus("done");
     } catch {
       setError("Couldn't reach us just now. Please try again in a moment.");
